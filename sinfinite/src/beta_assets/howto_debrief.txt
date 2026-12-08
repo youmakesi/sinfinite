@@ -1,0 +1,31 @@
+PROTOCOL howto_debrief — executable rules for code comments and debrief files. No prose beyond these rules.
+
+RULE 1 — PURE JS CODE ONLY
+1.1. Delete every explanatory // and /* */ comment in .js source files.
+1.2. Sole exception: one single-line comment of 10 words or fewer documenting a critical runtime, browser, or security workaround.
+1.3. Never delete or alter executable code while stripping comments. Verify with a clean load plus behavior tests.
+
+RULE 2 — EXACT SYMBOL ANCHORING
+2.1. Reference every code location as filename.js -> functionOrObjectName().
+2.2. Forbid line numbers and markers (L1, L8, line 42, ### L147, etc.).
+2.3. Verify each anchor names a symbol that exists in the file.
+
+RULE 3 — FOUR MANDATORY DEBRIEF SECTIONS
+Organize debrief.md strictly under exactly these headings, in this order:
+## System Overview & Data Flow
+## Architectural Decisions & Origin
+## Rejected Alternatives (Do Not Repeat)
+## Fragile Areas & Next Handoff
+
+RULE 4 — 30 KB ACTIVE FILE CAP
+4.1. Keep debrief.md strictly under 30720 bytes.
+4.2. When new entries would exceed the cap, move older resolved notes into debrief_archive.md.
+4.3. debrief_archive.md holds verbatim retired dumps. Never edit a retired dump.
+
+RULE 5 — MIGRATION DUTY
+5.1. Do not discard deleted comments silently: migrate each meaningful comment's intent into debrief.md under the fitting section with its filename.js -> functionOrObjectName() anchor stating where it lived and why the logic exists.
+5.2. Record failed approaches and reverted experiments only in ## Rejected Alternatives (Do Not Repeat).
+
+RULE 6 — TUTORIAL SOURCE RULE
+6.1. debrief.md is the single source of truth for user-facing behavior.
+6.2. Update the on-page tutorial from debrief.md after any behavior change.

@@ -1,0 +1,554 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>Sinfinite™ — DAW & Doll</title>
+<meta name="description" content="Sinfinite is a browser DAW and Doll mascot studio by YouTube artist @DroidShane, in partnership with YouMake AI. Audio-reactive lip-sync, stop-motion, and multi-tier voice, plus the three-tier companion roadmap.">
+<link rel="icon" href="src/1strun_assets/badge.jpg">
+<!-- Pages runs this HTML with src/boot.css, src/style.css, and src/*.js. Perchance lists are main.pjs. Paste-back steps: PERCHANCE.md -->
+<link rel="stylesheet" href="src/boot.css">
+<link rel="stylesheet" href="src/style.css" media="print" onload="this.media='all'">
+<script>try{var __cssL=document.querySelector('link[href="src/style.css"]');if(__cssL){__cssL.addEventListener('load',function(){__cssL.media='all';});setTimeout(function(){try{if(__cssL.media!=='all')__cssL.media='all';}catch(e){}},2000);}}catch(e){}</script>
+</head>
+<body>
+<h1>Sinfinite™ Mascot by <a href="https://www.youtube.com/@DroidShane" target="_blank" rel="noopener noreferrer" style="color:inherit;">@DroidShane</a> <span class="hbadge"><img src="src/1strun_assets/badge.jpg" alt="DroidShane badge"></span></h1>
+
+<canvas id="stage" width="1080" height="1080" aria-label="DroidShane robot mascot"></canvas>
+<button id="poseSkipBtn" type="button" hidden title="Next pose now (skips the 15s wait)">⏭</button>
+<button id="poseBackBtn" type="button" hidden title="Previous pose">⏮</button>
+<button id="pauseBtn" type="button" hidden title="Pause: sway + auto-stepping (music keeps playing)">⏯</button>
+<button id="chatCornerBtn" type="button" hidden title="Chat with this face">🗣️ Chat</button>
+<button id="photoUploadBtn" type="button" hidden title="Upload your pic/s"><svg viewBox="0 0 92 116" width="46" height="58" aria-hidden="true"><defs><linearGradient id="pubBg" x1="0" y1="0" x2="0" y2="1"><stop offset="0" stop-color="#a892e8"/><stop offset="1" stop-color="#8f7bd8"/></linearGradient></defs><rect x="2" y="2" width="88" height="112" rx="14" fill="url(#pubBg)"/><path d="M22 30 L31 15 L40 30 L34 30 L34 52 L28 52 L28 30 Z" fill="#e85d5d"/><path d="M52 30 L61 15 L70 30 L64 30 L64 52 L58 52 L58 30 Z" fill="#e85d5d"/><rect x="18" y="62" width="56" height="44" rx="4" fill="#d99755"/><rect x="23" y="67" width="22" height="15" fill="#bfe0f2"/><rect x="49" y="67" width="22" height="15" fill="#bfe0f2"/><rect x="23" y="86" width="22" height="15" fill="#bfe0f2"/><rect x="49" y="86" width="22" height="15" fill="#bfe0f2"/><polygon points="28,101 44,67 52,67 36,101" fill="#ffffff" opacity="0.45"/><polygon points="56,101 70,67 71,67 63,101" fill="#ffffff" opacity="0.3"/></svg></button>
+<button id="speedCycleBtn" type="button" hidden title="Motion speed: 1M + S8 flow (default) — tap to cycle 0M → 1M → … → 9M">1M</button>
+<button id="speedBackBtn" type="button" hidden title="Motion speed down one step">−M</button>
+<button id="swayBtn" type="button" hidden title="Sway shape: S0 still, S1 across, S2 bob, S3 flow, S4 diagonal, S5 wide, S6 heartbeat, S7 wander, S8 figure-8, S9 orbit">S8</button>
+<button id="guidesToggleBtn" type="button" hidden title="Show the blob + orb indicators">📍</button>
+<button id="photoNagBtn" type="button" hidden title="Upload your pic/s — put yourself in the scene">🖼️</button>
+<button id="autoMakeBtn" type="button" title="Auto Make: dreams a face, puts it on with Avatar orbs, downloads its voice, speaks, then opens play">✨ Auto Make</button>
+<div id="autoProg" hidden><span id="autoProgText"></span></div>
+<div id="autoShield" hidden></div>
+<button id="autoStopBtn" type="button" hidden title="Stop the Auto Make demo and reload the page fresh">⏹ Stop</button>
+<button id="trackToggleBtn" type="button" hidden title="Play the track">▶</button>
+<div id="trackPop" hidden><span id="trackPopText">No audio loaded — pick one:</span><span id="trackPopBtns"><button id="trackPopPlay" type="button" title="Play the current track (or load the hosted MP3 when nothing is loaded)">▶ Play current</button><button id="trackPopUp" type="button" title="Upload an audio file from your device">🎵 Upload Audio</button><button id="trackPopDl" type="button" title="Record the full song and download the video file">📥 Download Video</button><button id="trackPopAi" type="button" title="Open the AI voice maker card">🎙️ AI voice</button></span><button id="trackPopX" type="button" aria-label="dismiss">✕</button></div>
+<button id="lipArrowBtn" type="button" hidden title="Tap to open Lip Sync Fine-Tune"><span class="lipArr" aria-hidden="true">⬇⬇</span><span class="lipTxt">Tap the lips</span></button>
+<button id="scaleLeftBtn" type="button" class="scaleTab" title="Drag to shrink the canvas, tap to step smaller">↔</button>
+<button id="scaleRightBtn" type="button" class="scaleTab" title="Drag to shrink the canvas, tap to step smaller">↔</button>
+<button id="scaleBottomBtn" type="button" class="scaleTab" title="Pull down to zoom into the character, push up to shrink, tap to step">↕</button>
+<div id="btnArray">
+  <div id="hintBar" class="g-hint" hidden><span id="hintText"></span><button id="hintXBtn" type="button" title="Dismiss for this session" aria-label="Dismiss hint">✕</button></div>
+  <div id="menuDrop">
+    <div id="menuDropHead"><span id="menuCardName" aria-live="polite">MENU</span><button id="menuDropToggle" type="button" aria-expanded="false" title="Open the action menu">☰ Menu ▾</button><button id="menuBackBtn" type="button" title="Back to the last card — parks this frame first, so stop-motion progress is kept" aria-label="Back to the last card"><svg viewBox="0 0 24 24" width="28" height="28" aria-hidden="true"><rect x="2" y="2" width="20" height="20" rx="5" fill="#4a90d9"/><path d="M14.5 7 9 12l5.5 5" fill="none" stroke="#fff" stroke-width="2.4" stroke-linecap="round" stroke-linejoin="round"/></svg></button></div>
+    <div id="menuDropBody" hidden>
+      <button id="avatarBtn" type="button" class="g-mode" title="Avatar suite — open the calibrator with motion orbs on your photo">👤 Switch to Avatar</button>
+      <button id="mascotBtn" type="button" class="g-mode active" title="Mascot suite — open the calibrator with the robot visor glow">🤖 Switch to Mascot</button>
+      <button id="chatMenuBtn" type="button" title="Open the chat card">💬 Chat with AI</button>
+      <button id="singMenuBtn" type="button" title="Play choice — play current or upload new">▶ Sing my song</button>
+      <button id="aiPicMenuBtn" type="button" title="Open the picture maker card">🖼️ Make AI image</button>
+      <button id="uploadMenuBtn" type="button" title="Upload your pic/s">📷 Upload your pic</button>
+      <button id="downloadBtn" type="button" title="Record the full song and download the video file">📥 Download the video</button>
+      <button id="aiVoiceToggleBtn" type="button" title="Make an AI voice, then download it or use it as the track">🎙️ Download AI voice</button>
+      <button id="finishBtn" type="button" data-panels="cal" title="Archive everything (points, tweaks, Creator progress) to history and go back to Main without reloading">💾 Archive Project</button>
+    </div>
+  </div>
+  <button id="avatarMainBtn" type="button" class="g-mode">👤 Avatar</button>
+  <button id="mascotMainBtn" type="button" class="g-mode active">🤖 Mascot</button>
+  <button id="chatToggleBtn" type="button" class="g-main">💬 Muse™ Chatbot</button>
+  <button id="singBtn" type="button" class="g-transport">▶ Sing loaded audio</button>
+  <button id="aiPicToggleBtn" type="button" class="g-main">🖼️ FLUX™ AI Gen</button>
+  <button id="uploadCustomBtn" type="button" class="g-main">🖼️ Upload Pic/s</button>
+  <button id="downloadMainBtn" type="button" class="g-transport" title="Record the full song and download the video file">📥 Download Video</button>
+  <button id="aiVoiceMainBtn" type="button" class="g-main" title="Make an AI voice, then download it or use it as the track">🎙️ Download AI Voice</button>
+  <button id="addMusicBtn" type="button" class="g-transport" hidden>🎵 Use Audio</button>
+  <button id="resetBtn" type="button" class="g-transport" hidden>🤖 Back to Main</button>
+  <a class="tile asset g-links" href="https://poe.com/Sinfinite" target="_blank" rel="noopener noreferrer" title="Fable 5.2 SINFINITE Bot"><img src="https://user.uploads.dev/file/88095bc4275a270b4b718cf58cebe2e8.gif" alt="Fable 5.2 SINFINITE Bot"><span>🤖 Fable 5.2<br>Sinfinite Bot</span></a>
+  <a class="tile asset g-links" href="https://www.youtube.com/watch?v=rhKupZ3Hvto" target="_blank" rel="noopener noreferrer" title="Crazy (Remix) on YouTube"><img src="https://user.uploads.dev/file/129f231fe60086a5ec69c4714ee1ea8e.jpg" alt="Crazy (Remix) on YouTube"><span>🎬 Crazy (Remix)<br>on YouTube</span></a>
+  <button id="howtoBtn" type="button" class="g-howto" title="Open the quick step guide">📖 Tutorial — Quick Step Guide <span class="dots" aria-hidden="true">⋯</span></button>
+</div>
+
+<div id="chatPanel" hidden>
+  <h2 id="chatTitle" hidden>Chat with Si</h2>
+  <div class="card">
+    <div class="chatRow" id="chatAudioRow" role="group" aria-label="Track">
+      <button id="chatPlayBtn" type="button" title="Play or pause the current track">▶ Play current</button>
+      <button id="chatAudioBtn" type="button" title="Pick an audio file from your device — chat stays open">🎵 Upload Audio</button>
+      <button id="chatVoiceBtn" type="button" title="Make an AI voice, then load it as the track in one tap">🎙️ Make AI voice</button>
+    </div>
+    <p class="note" id="chatDesc">Si (by artist DroidShane) talks back out loud — say hi, then ask anything, or paste another bot's words and he'll answer live. If you like a reply, download its video.</p>
+    <div class="chatRow"><button id="chatSfwBtn" type="button" data-sfw-btn="chatSfwTip" title="Safe-for-work info — same disclosure as Anime Gold Si">🛡️ SFW?</button></div>
+    <p class="note" id="chatSfwTip" data-sfw-tip hidden>SFW Disclaimer: Even though this generator is designed to be Safe For Work, there may be instances when AI misinterprets prompts and unintentionally provides content that may be inappropriate. Use at your own discretion.</p>
+    <div class="chatRow logRow">
+      <div id="chatLog" aria-live="polite"></div>
+      <button id="siChatBtn" type="button" class="filmstrip mini two" title="Pop out Anime - Gold Si in a new window">Anime -<br>Gold Si</button>
+    </div>
+    <p class="note" id="chatStatus">Waking the voice box… (first load fetches ~20MB, then it's offline)</p>
+    <div class="chatRow msgRow">
+      <textarea id="chatInput" rows="2" maxlength="500" placeholder="Chat message..." autocomplete="off" autocapitalize="sentences" enterkeyhint="send"></textarea>
+      <button id="chatSendBtn">Send</button>
+      <label class="parrotRadio" title="Parrot test: the voice repeats your exact words back, no AI reply — tap again for normal chat"><input type="checkbox" id="chatParrotBtn" aria-label="Parrot test on or off"><span aria-hidden="true">🦜</span></label>
+    </div>
+    <select id="chatVoiceEl" hidden title="Chat voice — synced with the AI voice maker. Device voices play live only, no video clips"><option value="heart">Heart · girl US</option><option value="isabella">Isabella · girl UK</option><option value="puck">Puck · guy US</option><option value="fable">Fable · guy UK</option><option value="robohigh">Robot voice</option><option value="termretro">Terminal · retro female</option><option value="termretrohi">Terminal+ · retro higher</option><option value="retro82">'82 Classic · retro female</option><option value="librarian">Librarian · retro female</option><option value="gemini-aoede">Gemini · Aoede · girl (BYOK)</option><option value="gemini-leda">Gemini · Leda · girl (BYOK)</option><option value="gemini-zephyr">Gemini · Zephyr · girl (BYOK)</option><option value="gemini-kore">Gemini · Kore · girl (BYOK)</option><option value="gemini-puck">Gemini · Puck · guy (BYOK)</option><option value="gemini-charon">Gemini · Charon · guy (BYOK)</option><option value="gemini-fenrir">Gemini · Fenrir · guy (BYOK)</option><option value="sys-fred">Fred</option><option value="sys-sam">Microsoft Sam</option><option value="sys-david">Microsoft David</option><option value="sys-victoria">Victoria</option><option value="sys-agnes">Agnes</option><option value="sys-zira">Microsoft Zira</option><option value="sys-anna">Microsoft Anna</option><option value="sys-mary">Microsoft Mary</option><option value="sys-google-us">Google US English</option></select>
+    <div class="flip-card" id="chatVoiceFlip">
+      <div class="flip-card-front">
+        <div class="daw-voice-grid" id="chatVoiceGrid" role="group" aria-label="Chat voice pads">
+          <button type="button" class="daw-pad" data-voice="heart" title="Heart — girl US neural voice"><span class="pad-ico">💗</span><span class="pad-name">Heart</span><span class="pad-role">Girl US</span></button>
+          <button type="button" class="daw-pad" data-voice="isabella" title="Isabella — girl UK neural voice"><span class="pad-ico">🌹</span><span class="pad-name">Isabella</span><span class="pad-role">Girl UK</span></button>
+          <button type="button" class="daw-pad" data-voice="puck" title="Puck — guy US neural voice"><span class="pad-ico">🎤</span><span class="pad-name">Puck</span><span class="pad-role">Guy US</span></button>
+          <button type="button" class="daw-pad" data-voice="fable" title="Fable — guy UK neural voice"><span class="pad-ico">📖</span><span class="pad-name">Fable</span><span class="pad-role">Guy UK</span></button>
+          <button type="button" class="daw-pad" data-voice="robohigh" title="Robot — old-school synth voice, fully offline"><span class="pad-ico">🤖</span><span class="pad-name">Robot</span><span class="pad-role">Synth</span></button>
+          <button type="button" class="daw-pad" data-voice="termretro" title="Terminal — retro-female synth voice"><span class="pad-ico">💾</span><span class="pad-name">Terminal</span><span class="pad-role">Retro</span></button>
+          <button type="button" class="daw-pad" data-voice="termretrohi" title="Terminal+ — higher retro-female synth voice"><span class="pad-ico">⚡</span><span class="pad-name">Terminal+</span><span class="pad-role">Retro+</span></button>
+          <button type="button" class="daw-pad" data-voice="retro82" title="'82 Classic — retro-female synth voice"><span class="pad-ico">👾</span><span class="pad-name">'82 Classic</span><span class="pad-role">Retro 82</span></button>
+          <button type="button" class="daw-pad" data-voice="librarian" title="Librarian — retro-female synth voice"><span class="pad-ico">📚</span><span class="pad-name">Librarian</span><span class="pad-role">Retro</span></button>
+          <button type="button" class="daw-pad" data-voice="gemini-aoede" title="Gemini Aoede — girl voice, needs a free key"><span class="pad-ico">✨</span><span class="pad-name">Aoede</span><span class="pad-role">Gemini F</span></button>
+          <button type="button" class="daw-pad" data-voice="gemini-leda" title="Gemini Leda — girl voice, needs a free key"><span class="pad-ico">✨</span><span class="pad-name">Leda</span><span class="pad-role">Gemini F</span></button>
+          <button type="button" class="daw-pad" data-voice="gemini-zephyr" title="Gemini Zephyr — girl voice, needs a free key"><span class="pad-ico">✨</span><span class="pad-name">Zephyr</span><span class="pad-role">Gemini F</span></button>
+          <button type="button" class="daw-pad" data-voice="gemini-kore" title="Gemini Kore — girl voice, needs a free key"><span class="pad-ico">✨</span><span class="pad-name">Kore</span><span class="pad-role">Gemini F</span></button>
+          <button type="button" class="daw-pad" data-voice="gemini-puck" title="Gemini Puck — guy voice, needs a free key"><span class="pad-ico">✨</span><span class="pad-name">Puck</span><span class="pad-role">Gemini M</span></button>
+          <button type="button" class="daw-pad" data-voice="gemini-charon" title="Gemini Charon — guy voice, needs a free key"><span class="pad-ico">✨</span><span class="pad-name">Charon</span><span class="pad-role">Gemini M</span></button>
+          <button type="button" class="daw-pad" data-voice="gemini-fenrir" title="Gemini Fenrir — guy voice, needs a free key"><span class="pad-ico">✨</span><span class="pad-name">Fenrir</span><span class="pad-role">Gemini M</span></button>
+        </div>
+      </div>
+      <div class="flip-card-back">
+        <button id="chatPadsBackBtn" type="button" class="flip-btn" title="Back to the voice pads">↩ Back to Voice Pads</button>
+        <p class="note">Greyed-out names with ✕ aren't installed on this device — everything else in the picker works here. 🤖 Android: update Speech Services by Google in the Play Store, then system Settings → Text-to-speech output → Google engine → ⚙ → Install voice data → English US/UK. 🪟 Windows: Settings → Time & Language → Language → English speech pack (unlocks the Microsoft voices; desktop Chrome also fetches Google US English itself when online). 🍎 Fred, Victoria and Agnes are Apple-only and can't be installed anywhere else (Mac: System Settings → Accessibility → Spoken Content; iPhone: Settings → Accessibility → Spoken Content → Voices).</p>
+        <p class="note" data-voice-found></p>
+      </div>
+    </div>
+    <div class="chatRow voiceRow">
+      <button id="chatStopBtn" title="Stop voice audio">⏹ Stop</button>
+    </div>
+    <div class="chatRow" id="chatPhotoRow" role="group" aria-label="New photo for the Avatar">
+      <button id="chatUploadBtn" type="button" title="Upload a new photo from your device — chat stays open on it">📤 Upload Image</button>
+      <button id="chatAiBtn" type="button" title="Open the picture maker tied to chat — dream one up, tap Use for chat, no calibrator detour">🖼️ Make AI Image</button>
+      <button id="chatMissingBtn" type="button" title="Device-voice install steps — flips the voice board over">🔄 Missing Voices?</button>
+    </div>
+  </div>
+</div>
+<div id="assetNote" hidden><span id="assetNoteText"></span><button id="assetNoteX" type="button" title="Dismiss" aria-label="Dismiss">✕</button></div>
+<p id="trackNote" hidden style="margin-top:8px; font-size:15px; font-weight:700; color:#ffd166;">🎵 No music loaded — tap 🎵 Use Audio and pick a file from your device.</p>
+<video id="mp4Preview" controls playsinline hidden style="width:min(calc(100vw - 32px),289px); margin:10px auto 0; display:block; border-radius:12px; border:1px solid #3b2a6e;"></video>
+
+<div id="howtoModal" hidden>
+  <div class="howtoBox" role="dialog" aria-modal="true" aria-labelledby="howtoBoxTitle">
+  <div class="panelHead"><h2 id="howtoBoxTitle">📖 Tutorial — Quick Step Guide</h2><button class="panelXBtn" id="howtoXBtn" title="Close the guide" aria-label="Close">✖️</button></div>
+  <ol>
+    <li>💬 <b>Chat</b> — open Chat and say hi. Every reply talks back with lip-sync, each with its own video download.
+      <details><summary>Chat options</summary>Chat follows the 👤 Avatar / 🤖 Mascot mode. Voices are backlit DAW pads: 9 built-ins (Heart, Isabella, Puck, Fable, Robot, Terminal, Terminal+, '82 Classic, Librarian) plus all 7 ✨ Gemini voices (Aoede, Leda, Zephyr, Kore, Puck, Charon, Fenrir) — and any device voices installed on this phone or computer get their own pads too. Tapping a pad selects it instantly; tapping a ✨ Gemini pad with no key saved jumps to MAKE AI VOICE with the key board flipped open. The built-in voices lip-sync with downloadable video clips; device voices talk back live with moving lips but the browser won't share their audio, so those replies play only (no video clip) and they can't be saved as files. The Track trio sits at the top, like the picture maker's. 📤 Upload Image swaps the face without leaving chat; 🖼️ Make AI Image opens the picture maker tied to chat — dream one up, tap 💬 Use for chat, straight back, no calibrator detour. 🦜 Parrot is the small radio dot after Send: while it's on, Send repeats your exact words back with no AI reply. The first hello is always the same pre-made take, so it plays instantly with no key and no waiting — and the voice pops back to Heart right after, with a brief gold flash on the Heart pad as the reminder.</details></li>
+    <li>🎙️🖼️ <b>AI voice &amp; picture</b> — type words (or ✍️ Write it for me), pick a voice, 🔊 Make voice, then ⬇ Download or one-tap 🎵 Use as my track. For pictures: describe the face, 🪄 polish it, 🖼️ Make image, then use it as your photo, a Creator frame, or the chat face. All eight main buttons live in the card's ☰ Menu dropdown as little squares.
+      <details><summary>Voice &amp; picture details</summary>Neural voices preview and download as MP3; Robot voice, the three Terminal retro presets and Librarian preview and download as WAV — all five lip-sync in chat and takes. Device voices (Fred, Microsoft Sam…) play live in chat only and can't be saved as files. 🎵 Use as my track loads the fresh voice straight into the player with no download dance. New pictures dim with a live ⏳ seconds counter while they generate. The picture card opens with a square Suite trio on top (👤 Avatar / 🤖 Mascot / ✏️ Edit photo in calibrator — each with its own ❔ tip), and a saved frame grows a 🔁 Remake Frame N button right under 🖼️ Make image that swaps in a fresh take of the current frame. Tapping a suite never moves you to another card — only touching the orbs or an Edit button opens the editor — and swapping pictures mid-song never kicks you to the editor.</details> <details><summary>✨ Gemini voices (BYOK)</summary>The voice card opens on the zero-key demos: Avatar · Female and Mascot · Male side by side (leading with your current suite) plus ⬇ Demo MP4, all lip-synced with no key — tapping either demo plays it at once, even mid-play of the other. 🔄 Unlock 7 Gemini AI Voices (Free Key) flips to the key board: ↩ Back to Demos, the Live pill (🟢 On while a key is saved, ⚪ Off without), the Key/Save/Clear bar, and the 4×2 Hollywood Squares grid — 7 Gemini pads plus ▶ Try Sample, which plays the lit pad's pre-rendered MP3 with lip-sync. Saving a free-tier Gemini key in the box verifies it with Google first (fakes are rejected on the spot; it stays in this browser even after a reload — Clear wipes it) then turns Live on automatically and replies speak in the picked voice. No model to choose, no toggles: Live is simply 🟢 while a key is saved, 🔴 without one.</details></li>
+    <li>🖼️ <b>Upload Pic/s</b> — pick a photo, add music with 🎵 Use Audio, then press ▶ Sing.
+      <details><summary>Pose sets</summary>Pick 🖼️ Array in the upload dialog: the photos auto-cycle like the mascot, every 15s of the song. 🎞️ Stop Motion Creator sets a custom pace (down to 0.20s) or snaps steps to the beat, with its own Load-Your-Audio row; step by hand with ◀ ▶ there — or in the Pose row that pops up in the editor — or tap the hovering ⏭ on the canvas corner to jump now. Each frame keeps its own orb spots and photo alignment, 🔒 locks a frame so edits can't touch it, and the History card reuses saved 👤 Avatar / 🤖 Mascot settings.</details>
+      <details><summary>Remove &amp; restore</summary>✕ Remove my photo takes it back off. 🔙 in the menu bar walks back to Main with nothing lost — your photo + track are kept until the browser closes, and this dialog offers ↩ Restore to bring them back. 💾 Archive Project hard-saves everything to history first.</details>
+      <details><summary>🤖 Robot glow (legacy suite)</summary>Uploading a robot? Tap the blue 🤖 Mascot square in the card's ☰ Menu instead: visor mouth, eye glows, color glow-orbs with dances, the full slider wall (Feel / Mouth / Eyes / Orbs), and 💾 Save spots in 5 · View &amp; Safe to remember the box + glow layout per photo.</details></li>
+    <li>🤖👤 <b>Mascot / Avatar</b> — Main first load is the Mascot robot with glow parked. Everywhere else defaults to Avatar (chat included): opening chat, picture, voice, or Stop with no photo yet resolves to the default avatar photo with orbs parked. The Main pills switch between the two built-in faces; tapping Avatar from any card with the bundled mascot showing loads the avatar default. Your own picture is never swapped — flips only change orbs vs glow on it. Tapping a suite never moves you to another card. Drag the orbs into place, then Sing.
+      <details><summary>Suites, editor &amp; Back</summary>Only touching the orbs (morph points) or an ✏️ Edit button opens the editor/calibrator. Menu 🔙 Back out of the editor jumps straight to where your frames live — the AI picture card for frame one, the Stop Motion card for a multi-frame queue (live orb edits are parked and saved first, so nothing strands). With no frames loaded, Back walks the card history as usual. Suite buttons in the Stop card and the frame deck stamp the current frame, so stepping onto it flips the suite automatically.</details>
+      <details><summary>Working the orbs</summary>Cards are generic — any card can drive eyes, hands, feet, anything. Point 1 drives two orbs that move as one. Tap an orb and its card jumps under the Apply bar and stays locked while you drag, pinch, or twist. ⧉ Replicate adds a copy orb on the same card. Drop any orb on the lips and it previews as a mouth — drag it back out and it turns back into what it was; only letting go ON the lips keeps it (it says so and opens its card). ◎ Center on lip cards puts every gauge back to 5 (keeps your shape and mode — a saucer stays a saucer; the Fine-Tune card also re-seats onto the lips). The round canvas 📍 dial owns the guide dots (on the main screen with the original character still in place, the 📍 dial steps aside for a 🖼️ button that opens the photo uploader instead); playing hides the numbers — tap the picture to bring them back. First visit: a bouncing ⬇⬇ marks the lips — tap it (or the lips) to open Lip Sync Fine-Tune (Size / Strength / Master / Corners / Cross / Feather / Saturn / Purse / Widen / Heighten — every lip slider is a 1…10 gauge with 5 the resting default: 6 7 8 9 10 open exposing, 4 3 2 1 closed implosion; step it up to open, down to shut; Master scales all the other sliders at once). Motion speed is the canvas 0M–9M dial (0M stills everything); every play button asks first — one tap shows ▶ Play current vs 🎵 Upload Audio (empty, the top-right dial shows ⏏ and offers 🎵 Hosted MP3 vs 📤 My own), plus 📥 Download Video and 🎙️ AI voice right in the same menu, and tapping while playing pauses, then offers resume.</details> <details><summary>✨ Auto Make demo — watch it work hands-off</summary>✨ Auto Make sits top-middle of the canvas: one tap runs the whole setup — fixed-portrait AI face (no polish run) parked on your 11/27 save's exact points (exact 20:00–23:00 match first, then any 11/27, then newest — stick-checked, and it names what it loaded), voice file downloaded, face-tune tip spoken (that intro video downloads too), the voice loaded as your track, then the play menu. Tap a saved row in Morph points to see its orbs (tap again to hide), \u2190 loads those points onto the face. While it works, a small gold tip under the button ticks through each step (✓ done, → doing, ○ queued) and each prompt box + button in use gets a steady gold border, like a slideshow — no flashing. Hands off while it runs: taps, swipes, scrolls and twists are silently swallowed (no pop-up) so moving an orb can't stop it — or hit ⏹ Stop top-right: it asks, then reloads the page fresh.</details></li>
+    <li>📥 <b>Export</b> — Download Video records from where the song is and saves the file by itself. Tap at the start for the whole song.
+      <details><summary>Credits &amp; chat takes</summary>Bundled-song takes ("Crazy (Remix)") save as DroidShane_Crazy_Remix_timestamp.mp4 with a bottom-center credit + bot badge watermark; takes with your own uploaded track save as userfiles_timestamp_useraudio.mp4 with no watermark. AI voice files save as youmake_si_voice_timestamp.mp3 (chat reply videos: youmake_si_voice_timestamp.mp4). Chat replies each carry their own timestamped video download, holding the whole message with about a second of tail.</details></li>
+  </ol>
+<details><summary>🛡️ Safety &amp; AI disclosures</summary><p class="note">Every AI feature here (chat replies, AI pictures, AI voices, the script writer, prompt polish) runs through the same banned-words safety filter as Anime Gold Si (the word list lives encoded in a tucked-away filter file, never in plain view): unsafe terms are auto-replaced with safe ones and picture prompts are finished as fully-clothed, modest attire — you'll see a "corrected to meet safety guidelines" note whenever that happens. SFW Disclaimer: Even though this generator is designed to be Safe For Work, there may be instances when AI misinterprets prompts and unintentionally provides content that may be inappropriate. Use at your own discretion. The 🛡️ SFW? button on the Chat, AI voice and AI picture cards shows this same notice.</p></details>
+<details><summary>🆕 Latest updates (newest first)</summary>
+    <p class="note"><b>2026-12-03</b> — 🔑 Save key verifies live: hitting Save pings Google with an `x-goog-api-key` header first — any key format goes through the live check (no prefix gate); mistyped or fake keys are rejected on the key card with an error (never saved, Live stays off, no yank back to chat). A verified key shows "Key verified & saved!", turns Live on, and returns you straight to CHAT WITH SI with your picked Gemini pad lit.</p>
+    <p class="note"><b>2026-12-03</b> — ❔ Tip orbs + key box polish: every voice pad and the key controls carry corner ❔ tips (tapping one still selects its pad, so corner taps never get eaten; Gemini pads say where each voice fits, the key tip links straight to Google AI Studio); the key field uses dot-masking that password managers ignore, lands with one centered scroll, rides above the phone keyboard like the chat box, and shows **** once a key is saved. ▶ Try Sample is emerald and unmissable, the footer key link is a full-width pill, and picking a Gemini voice from chat stays in chat with a note instead of yanking you away. The fixed hello lights the Kore pad while it plays, then pops back to Heart (skipped if you switch mid-intro).</p>
+    <p class="note"><b>2026-12-03</b> — 🎛️ Hollywood Squares voice boards: CHAT WITH SI and MAKE AI VOICE use backlit DAW pads instead of dropdowns — 4-column tiles with a purple/amber lit state. 🔄 Missing Voices? flips the chat board to the OS install steps; 🔄 Unlock 7 Gemini AI Voices flips the voice card to the key board with the 4×2 Gemini grid + ▶ Try Sample. Same voices, same wiring, zero-key previews untouched.</p>
+    <p class="note"><b>2026-12-03</b> — 👋 First hello is one fixed pre-made take now: it plays instantly with no key and no waiting, then the voice pops back to Heart with a brief gold flash on the Voice picker.</p>
+    <p class="note"><b>2026-12-03</b> — ✨ Gemini BYOK drawer slimmed down: 7 zero-key ▶ Try Voice samples, no model picker (one working audio model built in), and Live is just a 🟢/🔴 dot — saving a key turns it on, Clear turns it off. 🔙 Back now always steps to the last card, even after a voice pick pulls you to another card.</p>
+    <p class="note"><b>2026-12-03</b> — ⌨️ Chat box rides above the keyboard: it measures the whole message row against the visible area and re-checks while the keyboard slides up, so typing never hides behind it.</p>
+    <p class="note"><b>2026-12-01</b> — 👄 Lip seam + Feather power: the parted rows sample 1.5px clear of the crease and the dark cavity is drawn on top bounded by the displaced seam (shadow-softened), so the red crease line is gone; Feather 1 stays razor-sharp while 10 airbrushes the mouth zone (blur R×0.12, radial-masked) and spreads the warp 0.75×→1.30× with falloff 3.2→0.65.</p>
+    <p class="note"><b>2026-12-01</b> — 👄 Seamless lip-part warp: the mouth region is now a pinned 16×16 skin mesh (edges locked 1:1, zero alpha seam) that parts along a duplicated lip line with the dark cavity drawn first inside the gap — no more floating sticker edge. All lip sliders run the full 1–10 range with no ceiling at 5 (Size 0.55×–1.85×, Strength/Drive unclamped, Corners linear, Saturn 5→10 distinct).</p>
+    <p class="note"><b>2026-12-01</b> — 👄 Opaque double-vignette mouth: the lip edge feathers soft, then backfills with your sampled skin tone, so the rim stays fully opaque while the jaw moves — no background or cavity bleed at wide/tall extremes. 📦 Housekeeping: the debrief files moved to src/beta_assets/ and the code was re-stripped comment-free (all 260 notes extracted verbatim to the debrief with a real parser, so https:// links in the code were left untouched).</p>
+    <p class="note"><b>2026-11-29</b> — 🤖 Main first load is the Mascot robot again (glow parked); everywhere else defaults to Avatar — chat, picture, voice, and Stop cards resolve a fresh bundled mascot to the default avatar photo with orbs parked, and the Avatar pill does the same from any card. Your own picture is still never swapped by a suite tap.</p>
+    <p class="note"><b>2026-11-29</b> — 👤 Avatar was briefly the boot default: fresh loads opened on the default avatar photo with orbs parked — chat, picture, and frame cards all started in Avatar; the Mascot robot stayed one tap away on Main as the legacy fallback. Suite taps still never swapped your photo or moved you. (Superseded same day: Main first load is Mascot again.)</p>
+    <p class="note"><b>2026-11-30</b> — 👄 Lip cards gain Widen + Heighten: 5 keeps your tuned size, 10 doubles it, 1 halves it — widening never touches height and heightening never tilts the lip line. They resample a wider/taller piece of the photo, so pixels never smear or duplicate. Stacked lip layers also share one skin cover now, so wide/tall extremes can't grow rails or double-image beside the mouth.</p>
+    <p class="note"><b>2026-11-29</b> — 🖼️ Suite buttons flip the overlay, not the photo: with your own picture loaded — on Main or any other card — they just flip orbs vs glow on the picture already on screen. With no user photo, the pills switch between the two built-in faces (default avatar / default mascot) from anywhere — tapping a suite never moves you to another card.</p>
+    <p class="note"><b>2026-11-29</b> — 🔙 Back out of the editor jumps to the frame's home: one frame goes back to the AI picture card, a multi-frame queue goes back to the Stop Motion card (live orb edits are parked + saved first). Only orb touches or an Edit button open the editor.</p>
+    <p class="note"><b>2026-11-29</b> — ⬆️ AI picture card opens with the Suite trio: 👤 Avatar / 🤖 Mascot / ✏️ Edit Photo as square two-line buttons with ❔ tip pips, right under the intro.</p>
+    <p class="note"><b>2026-11-29</b> — ⬛ Frame deck goes square: the deck's Suite + Edit buttons are square two-line buttons with ❔ tips (Avatar / Mascot / Edit Photo in Calibrator).</p>
+    <p class="note"><b>2026-11-29</b> — 🎭 Per-frame suite memory: each stop-motion frame remembers Avatar orbs vs Mascot glow — stamp it with the Suite buttons (deck, Stop card, or history apply) and stepping onto it flips the suite automatically, so orb→glow transitions play back hands-free. Grid thumbs carry a 👤/🤖 badge; the suite rides along in session restores and the frame-queue .zip manifest.</p>
+    <p class="note"><b>2026-11-29</b> — 🎞️ Frame deck keeps its suite: the save banner now leads with 🎞️ Back to Stop Motion Card, then 👤/🤖 suite + ✏️ Edit frame — all frame-aware (suite switches park the frame and stay in flow instead of dumping the bundled avatar on screen; Edit opens the calibrator on the current frame with the pose stepper, and menu 🔙 walks back to the deck).</p>
+    <p class="note"><b>2026-11-29</b> — ✕ Remove my photo respects the queue: with unarchived stop-motion frames it opens the "Save this stop motion?" prompt first (download .zip / archive / discard), then clears back to the Main default; photo-only removal keeps the old confirm.</p>
+    <p class="note"><b>2026-11-29</b> — 💾 Back says save first: leaving the Stop card with an unarchived queue pops "Save this stop motion?" — ⬇ Download frame queue (.zip) with every frame + clip + manifest, 💾 Archive + keep going, or continue without saving. Reloads get the same cover via the leave-page prompt.</p>
+    <p class="note"><b>2026-11-29</b> — 🔙 Back steps to the last card now (not straight to Main): the menu-bar back arrow walks the card history, and it parks the current Stop Motion frame + saves progress first — so backing out of frame 3 keeps your frames and orb spots.</p>
+<p class="note"><b>2026-11-29</b> — 📷 One Use Picture button: in normal mode it installs the photo as usual; with a pose set loaded it appends the dream as the next frame (up to 12) and offers 🔁 Remake Frame N under the Make image button plus 🎞️ Back to Stop Motion Card. No more frame picker, nothing overwritten.</p>
+    <p class="note"><b>2026-11-29</b> — 🎞️ Stop Motion walkthrough prompt: after a frame saves, the AI card asks 🎵 Add music to this clip, ✨ next AI frame, or ⏭ Next frame entry — which lands on the Stop card asking 📁 Use my own image here (appends one photo, nothing wiped) or ✨ Another AI draw.</p>
+<p class="note"><b>2026-11-29</b> — 🎛️ Stop Motion is a studio rack now: sample pads (Upload / AI Frame) with a glowing top edge, a flush ◀ ▶ 🔒 transport bar (Lock arms amber), an LCD-style Step readout, rocker toggles with LED pips, and mixer strips for Audio / Playlist. ❔ badges are now tiny corner pips — hover or tap for the TL;DR.</p>
+<p class="note"><b>2026-11-29</b> — 🎞️ Stop Motion Creator is top-to-bottom now: 📁 Upload Pose Set (Batch) and ✨ Generate AI Frame (+1) sit right under the intro with an "or" split (no more 1-2 numbering), the frame grid follows, and Step / Beat / Frame / Align timing controls live below the grid. The intro also gets breathing room so it can't slide under the STOP MOTION menu bar.</p>
+<p class="note"><b>2026-11-29</b> — 🖼️ AI-picture → frame loop closed: after 📷 Use for frame the picker auto-advances to the next frame and the note counts AI frames ("Frame 2 is now your AI picture — 2 of 5 frames are AI…") plus where to go next; a 🎞️ Back to Creator button under the row jumps straight back to park points; dreaming a picture with a pose set loaded now says the same up front.</p>
+<p class="note"><b>2026-11-29</b> — 🎞️ Stop Motion playlist spike: 🎵 Frame audio… puts one audio clip on the current frame (🔊 badge on its thumb). Full-soundtrack mode — stepping onto a clip pauses the global song so two tracks never clash; empty frames keep the last clip playing until a frame with a new clip. Session-only (only clip names are remembered; re-pick files after a reload). Works in Avatar + Mascot. Tap ✕ to clear the current frame's clip; locked frames refuse changes.</p>
+<p class="note"><b>2026-11-28</b> — ✨ Auto Make now uses one fixed shoulders-up prompt (head-and-shoulders, lady with brown hair, green eyes and freckles, lips closed, no teeth, face centered) with no polish run plus a teeth/open-mouth/half-body negative; the picture box is filled with it when the run starts. Your own prompt in the picture box + picture button still polishes as before.</p>
+<p class="note"><b>2026-11-28</b> — Auto Make cannot overwrite saves: a full write lock now covers save stores, session/work/stop progress, pose-frame writes and every late restore while the run is active, and its points step loads the 11/27 21:00 save exactly as-is with a stick-check — exact 20:00–23:00 match first, then any 11/27 save, then newest with points (string dates and UTC clocks count); a mismatch is reported as a bug, never as cache.</p>
+<p class="note"><b>2026-11-28</b> — ✨ Auto Make now parks the default global orb points as its own step between voice and speech (a re-seen photo keeps its own save): the face always runs the saved global layout, never wherever the last session left the orbs.</p>
+<p class="note"><b>2026-11-28</b> — Save points show themselves: loading a photo opens Morph points and flashes the saved list gold (or pulses 💾 Save points when empty); tapping a row opens its orb list (tap again hides it) and \u2190 loads it; the panel + post-save + Auto Make notes all say so.</p>
+<p class="note"><b>2026-11-27</b> — Purse + Saturn no longer double-draw: one width value drives the mouth, and the halo renders under the lips instead of over them — no more sliced/duplicated seam at spread combos like Purse 10 + Saturn 4.</p>
+<p class="note"><b>2026-11-27</b> — Saturn is real force now: gauge 10 implodes the mouth inward horizontally (width collapses hard), 4–2 suck it down, 1 smacks it flat into a pancake. Gauge 5 is true neutral (halo off). The halo ring + guide ticks grow/shrink with the force on Avatar faces.</p>
+<p class="note"><b>2026-11-27</b> — Lips are pure photo now: all painted mouth makeup (fake dark interior, outlines, wrinkle strokes, seam/crease lines, ghost mirror) is gone — the warp just moves her real lips, so no more mustache shadow or dark bar.</p>
+<p class="note"><b>2026-11-27</b> — Lip colors back to neutral: the mouth interior/outline/crease are the pre-red neutral dark again (yesterday's reddish tint reverted) — geometry, Feather mapping and the ~8ms warp caches untouched.</p>
+<p class="note"><b>2026-11-27</b> — Avatar editing lag fixed: the lip warp was doing several full-canvas readbacks + a double warp every frame (46ms a frame — that's why everything felt frozen and timers ran late). The plump is now folded straight into the warp and the static work is cached, so editing runs at ~8ms a frame with the same lips and movement.</p>
+<p class="note"><b>2026-11-27</b> — Chat box is a real text area now (drag-resize, Shift+Enter for a new line) — no more password prompts from the keyboard — and it always parks itself above the keyboard when it opens.</p>
+<p class="note"><b>2026-11-27</b> — Tapping into a prompt just folds an open menu shut, then seats the menu bar under the dock so bar + card sit as one block — no auto-scroll fights, nothing vanishes while you type.</p>
+      <p class="note"><b>2026-11-27</b> — The play menu's 🎙️ AI voice entry opens the AI voice maker card now (it used to re-download the same made voice when one existed — downloading stays on the ⬇ button inside the card).</p>
+      <p class="note"><b>2026-11-27</b> — Lips de-boxed + de-blurred: the Saturn halo is an elliptical feathered ring now (no rectangular slab edges, even at 10), the blurry solid upper-lip block is gone (a pre-warp flatten pass was smearing it sideways into horizontal strip steps — it now leaves the real lip texture alone, wrinkles run up-down verticals), and Feather means what it says: 10 melts soft, 1 keeps the lips sharp and original with no cover pass at all. A mirror-only ghost cover runs solely when the photo's mouth is open but the rendered mouth is shut.</p>
+      <p class="note"><b>2026-11-27</b> — Lips lost the flat solid-color fill: the mouth now magnifies/demagnifies the real lip pixels (voice-reactive plump, feathered edges) with thin wrinkle-contour strokes in the lip's own tone — no more painted-on look, open or shut.</p>
+<p class="note"><b>2026-11-27</b> — Same AI safety as Anime Gold Si: every AI word-path (chat, voices, pictures, polish) passes the shared banned-words filter (auto-replaced + ⚠️ note, pictures finished modest/fully-clothed), with the SFW disclaimer on a 🛡️ SFW? button in each AI card plus a Safety section in this guide. The word list itself is encoded in a tucked-away filter file.</p>
+<p class="note"><b>2026-11-27</b> — Auto Make lock is total: swipe, scroll, tap and twist are all swallowed silently (the "just a demo" pop-up is gone) — and a ⏹ Stop button rides top-right while it runs: tap it, confirm, and the page reloads fresh to the front.</p>
+<p class="note"><b>2026-11-27</b> — Auto Make is hands-off while it demos: a transparent lock covers the page so dragging an orb to the lips (or tapping anything) can't stop it — silent since the total-lock update above (it used to answer with a "just a demo" pop-up). The lock lifts as the play menu opens.</p>
+<p class="note"><b>2026-11-27</b> — Auto Make shows its work while it runs: a small gold tip under the button ticks each step (✓ done, → doing, ○ queued) and every prompt box + button in use gets a steady gold slideshow border — static glow, no flashing.</p>
+<p class="note"><b>2026-11-27</b> — ✨ Auto Make button on the canvas top: one tap dreams a face from the picture prompt (polished), puts it on with Avatar orbs, downloads its voice, speaks the face-tune tip out loud, then opens the play menu. Now it also loads the voice as your track and downloads the intro video (youmake_si_voice_intro_timestamp.mp4).</p>
+<p class="note"><b>2026-11-27</b> — Return flow fixed: the Upload picker and Tutorial now close when you switch cards (no more dialog stranded across cards), menu Back goes straight to Main instead of walking card history, and 🤖 Back to Main is back on the main screen whenever your photo or track is loaded.</p>
+<p class="note"><b>2026-11-27</b> — Download names carry timestamps + watermark only where it's due: bundled song → DroidShane_Crazy_Remix_timestamp.mp4 (credit watermark), your own track → userfiles_timestamp_useraudio.mp4 (clean), AI voice → youmake_si_voice_timestamp.mp3, chat reply videos → youmake_si_voice_timestamp.mp4.</p>
+<p class="note"><b>2026-11-27</b> — Download Video records from where the song already is — no forced replay from the start (tap at the start, or right after it ends, for the whole song).</p>
+<p class="note"><b>2026-11-27</b> — The redundant per-card title + Back bars are gone: the menu bar is the one header (short name, Menu pill, bare back-arrow icon with no pill behind it — an inline SVG, so it renders the same on every device).</p>
+  <p class="note"><b>2026-11-27</b> — The menu bar names its card: short name first, Menu pill in the middle, 🔙 Back on the end (CHAT WITH AVATAR, CALIBRATE PHOTO, MAKE IMAGES…), changing per card.</p>
+  <p class="note"><b>2026-11-27</b> — Menu tiles read one word per line, capitalized (Switch / To / Avatar, Chat / With / AI), one emoji each — live Sing/Download states keep the same style.</p>
+  <p class="note"><b>2026-11-27</b> — Menu tiles are self-aware: the tile of the card you're already on is greyed out and untappable (no more tapping Chat on the chat card and landing back on Main) — the white ring still marks where you are.</p>
+  <p class="note"><b>2026-11-27</b> — The play-choice menu is one wide centered card now: every play button (canvas dial, Sing, chat / picture / voice Play) opens the same mid-screen menu with full labels — no more narrow side popups with clipped buttons.</p>
+  <p class="note"><b>2026-11-27</b> — Menu tiles are draggable: each of the 8 ice squares carries a small ⠿ grip (super-people style) — drag to reorder, saved on this device. 💾 Archive stays pinned as the full-width line at the very bottom, so the tiles always pack a clean 4×2 above it.</p>
+  <p class="note"><b>2026-11-27</b> — Menu tiles went little and complete: all eight main buttons (Avatar, Mascot, Chat, Sing, AI Gen, Upload, Video, Voice) now sit in the card menu as 4×2 frosted ice squares — tap any tile to jump to that card (white ring = where you are, bright fill = current suite). The chat card's Play/Upload/Voice rows are covered by the Sing/Upload/Voice tiles, so every card slims to just the menu.</p>
+  <p class="note"><b>2026-11-27</b> — Main-screen pills restored: 👤 Avatar, 🤖 Mascot, 📥 Download Video and 🎙️ AI Voice are back as pills on the main screen (Avatar/Mascot flip the suite in place — on Main they toggle between the two built-in faces, and they never pull you into the editor). They double as the card menu's square tiles under the canvas — same actions, lit state stays in sync wherever you tap.</p>
+  <p class="note"><b>2026-11-27</b> — Play buttons always ask first: one tap on any play button (canvas dial, Sing, chat / picture / voice Play) pops up the choice — ▶ Play current vs 🎵 Upload Audio (🎵 Hosted MP3 vs 📤 My own when nothing is loaded), plus 📥 Download Video and 🎙️ AI voice in the same menu (opens the AI voice maker card — downloading stays inside the card). Tapping while a track plays pauses it on the spot, then offers ▶ Play current again to resume.</p>
+  <p class="note"><b>2026-11-27</b> — The ☰ Menu is a square tile grid now, not rectangles: color-coded squares (pink 👤 Avatar, blue 🤖 Mascot, orange 📥 Download Video, purple 🎙️ AI voice, green 💾 Archive) that jump to the next card in the flow for that area. Avatar/Mascot moved off the main screen into the menu beside Download Video (⏏️ Save & Play cut — the play popup covers it; Speed stays on the canvas dial only). The menu only appears once you open a card (never on the main screen — the main buttons stay put), docked under the canvas. Each card's own title + Back bar is gone — the menu bar is the single header.</p>
+  <p class="note"><b>2026-11-27</b> — Uploaded songs start playing by themselves: picking a music file loads it straight into the player and plays it, no second tap. Same for the AI voice's 🎵 Use as my track.</p>
+<p class="note"><b>2026-11-25</b> — Missing device voices carry a ✕ tag instead of switching: tapping one pops up the install steps (re-checked when voices load late), plus a 📥 Missing voices? guide under both Voice rows: Android voice-data steps, Windows speech packs, Apple built-ins, desktop-Chrome Google voices.</p>
+  <p class="note"><b>2026-11-25</b> — Three switchable retro Terminal voices join both pickers: Terminal (crisp), Terminal+ (higher) and '82 Classic (1982-manual recipe) — all SAM synth like Robot voice, zero extra download, WAV with lip-sync and takes. Librarian (meSpeak) stays as the premium retro-female.</p>
+  <p class="note"><b>2026-11-25</b> — New Librarian voice (test run): a retro-female formant voice rendered on your device as a real audio file, so unlike the device voices it lip-syncs with video clips and downloads. Same pickers, WAV like Robot.</p>
+  <p class="note"><b>2026-11-25</b> — Classic device voices in both pickers: Fred, Microsoft Sam, Microsoft David, Victoria, Agnes, Microsoft Zira, Microsoft Anna, Microsoft Mary and Google US English, played live through your device with moving lips. They use the voice your device already has (a missing one falls back to your default voice with a note) — and since browsers won't share their audio, those replies play only: no video clip, no file download.</p>
+  <p class="note"><b>2026-11-25</b> — One Robot voice now: the male robot voice is gone, the female 90s computer voice stays, renamed to just Robot voice in both pickers.</p>
+  <p class="note"><b>2026-11-25</b> — Robot voices are real 90s computer voices now: Bolt (computer girl, high) and Rumble (computer guy, low) synthesize directly on your device at normal speed — no more sped-up/slowed-down Heart resample, no scratchy crush. Same pickers, still WAV, still lip-sync and take normally.</p>
+  <p class="note"><b>2026-11-25</b> — English voices restored: Isabella (girl UK), Puck (guy US) and Fable (guy UK) are back alongside Heart, Bolt and Rumble — only the Hindi/French/Spanish voices stay out.</p>
+  <p class="note"><b>2026-11-25</b> — Two old-school robot voices: Bolt (high squeaky) and Rumble (low bassy) join Heart in both voice pickers. They're synthesized on your device from the Heart voice — pitch-shift plus metallic ring-modulation and bit-crush — so they work offline with no extra download, and they lip-sync and record takes exactly like Heart.</p>
+  <p class="note"><b>2026-11-25</b> — Voice pickers are Heart-only now: the non-English voices mangled English words, so both the chat Voice changer and the AI voice maker offer just Heart · girl US.</p>
+  <p class="note"><b>2026-11-25</b> — Dragging an orb over the lips and back off now turns it back into what it was: it used to get stuck as a mouth for the rest of the drag once the lips claimed it. Hovering still previews the mouth live, and only letting go ON the lips makes it a mouth for real (it says so + opens its card).</p>
+  <p class="note"><b>2026-11-25</b> — Reply videos keep the whole message now: every reply used to open a fresh canvas recorder without releasing the old one, so after a few messages the picture ran at half speed and players cut the ending (one clip held ~11s of voice on only ~6s of picture). Each reply releases its recorder when the clip is done, the end-of-message wait listens for real silence (about a second) instead of a fixed 3-second pause, and the lips re-time to the actual voice length if the first measure misses. Full-song Download Video takes got the same silence-based ending plus a final flush before the file is written.</p>
+  <p class="note"><b>2026-11-24</b> — New 🦜 Parrot test switch in the chat message row: while it's ✓ on, Send speaks your exact words back with lip-sync and its own video download — the AI writer is never consulted, so no lead-ins, no commentary, no sign-offs. Tap again for normal chat. Lip fill de-striped (each erased row now copies a horizontally-smoothed skin average instead of one frozen column value) and the shut-state mouth line is shorter/softer, so speech reads smooth, not blocky.</p>
+  <p class="note"><b>2026-11-24</b> — Fixed the voice-warmup failure (jsdelivr encoder download): the MP3 encoder now loads from the same reliable host as the rest of the voice, so chat → AI Maker → polish no longer trips the importScripts error.</p>
+  <p class="note"><b>2026-11-24</b> — New 🗣️ Chat button on the canvas corner while you tune: single photo shows a 🗣️ Chat pill in the ⏭️ spot, multiple photos show a compact 🗣️ beside ⏭/⏮ — one tap jumps straight into chat with the face you just fixed. Chat reply videos now record the canvas first (no more empty clips), match the main download's quality, and play smooth instead of choppy.</p>
+  <p class="note"><b>2026-11-24</b> — Lip edges fully blended: the pink is smooth ellipses now (no pointed tips or corner dots that drew vertical seams), the erased zone copies real textured skin instead of a flat gradient (no more solid bands or strip steps), and a light melt softens every painted lip edge.</p>
+  <p class="note"><b>2026-11-24</b> — Your tuned Avatar save is the new gauge-5 middle (Size 0.082, Strength 2.5, Corners -1, Cross 0.8, Feather 12, Saturn -0.4, Purse/Press 0, Master 1). Inner lips de-boxed: the pink is a sheer tint so your photo's texture shows through, the mouth shadow is feathered and halved, and the dark-hole fill keeps its depth instead of pasting pink. ◎ Center restores the same middle.</p>
+  <p class="note"><b>2026-11-24</b> — Lip defaults back to the originals on gauge 5 straight down the card (Size 0.065, Strength 2.5, Corners 0, Cross 0, Feather 2, Saturn/Purse/Press 0, Master 1 — orb parked on the lip line). Sliding up stretches the mouth outward, sliding down implodes it inward each step. ◎ Center restores the same middle.</p>
+  <p class="note"><b>2026-11-24</b> — Make-images rebuilt: roomier card, draggable prompt box with the wand attached, one-line Make image button, polish status types inside the box. New pictures dim the old one with a live ⏳ seconds counter. Swapping the picture mid-song no longer kicks you to the editor. Drop any orb on the lips and it becomes a mouth — drag it back out and it turns back. No more white flash while the page loads.</p>
+  <p class="note"><b>2026-11-23</b> — Tutorial rewritten for the current flow. Speed dial runs 0M–9M with a rewind button. Smoother single-drift motion, and the ⏯ docker pauses motion but never the music. Buttons renamed (Muse Chatbot, FLUX AI Gen). Nothing overlaps the canvas controls anymore. Prompt boxes accept up to 8000 characters.</p>
+  </details>
+  </div>
+</div>
+
+<div id="uploadChoiceModal" hidden>
+  <div class="howtoBox" role="dialog" aria-modal="true" aria-labelledby="uploadChoiceTitle">
+  <div class="panelHead"><h2 id="uploadChoiceTitle">🖼️ Upload Pic/s</h2><button class="panelXBtn" id="uploadChoiceXBtn" title="Close" aria-label="Close">✖️</button></div>
+  <div class="srow"><button id="soloUploadBtn" type="button" title="Upload one photo">📷 Solo — one photo</button></div>
+  <p class="note">One picture: parked orbs ride it for the whole song.</p>
+  <div class="srow"><button id="arrayUploadBtn" type="button" title="Upload several photos as a pose set">🖼️ Array — several photos</button></div>
+  <p class="note">A pose set: photos step one-by-one every 15s of the song (◀ ▶ steps by hand, ⏭ on the canvas jumps now).</p>
+  <div class="srow"><button id="stopMotionBtn" type="button" title="Stop Motion Creator — frame grid + step timer for your pose set">🎞️ Stop Motion Creator</button></div>
+  <div class="srow" id="removePhotoRow" hidden><button id="removePhotoBtn" type="button" title="Remove your photo and go Back to Main">✕ Remove my photo — back to Main</button></div>
+  <div class="srow" id="restoreSessionRow" hidden><button id="restoreSessionBtn" type="button" title="Bring back this session's photo + track (kept until the browser closes, even across the ✕ reset)">↩ Restore last session photo</button></div>
+  <div class="srow" id="deleteSessionRow" hidden><button id="deleteSessionBtn" type="button" title="Forget this session's saved photo + track">🗑 Delete last session</button></div>
+  </div>
+</div>
+
+<div id="stopSaveModal" hidden>
+  <div class="howtoBox" role="dialog" aria-modal="true" aria-labelledby="stopSaveTitle">
+  <div class="panelHead"><h2 id="stopSaveTitle">💾 Save this stop motion?</h2><button class="panelXBtn" id="stopSaveXBtn" title="Stay on this card" aria-label="Stay">✖️</button></div>
+  <p class="note" id="stopSaveText">Your frames only live in this page — going back strands them here. Download the whole queue as one .zip, or archive it to history first.</p>
+  <div class="srow"><button id="stopSaveDlBtn" type="button" title="Download every frame + clip + a manifest as one .zip file">⬇ Download frame queue (.zip)</button></div>
+  <div class="srow"><button id="stopSaveArchiveBtn" type="button" title="Archive everything to history, then keep going back">💾 Archive + keep going</button></div>
+  <div class="srow"><button id="stopSaveBackBtn" type="button" title="Go back without saving">Continue back without saving</button></div>
+  </div>
+</div>
+
+<input type="file" id="customImageInput" accept="image/*" style="display:none">
+<input type="file" id="customPosesInput" accept="image/*" multiple style="display:none">
+<input type="file" id="customAudioInput" accept="audio/*" style="display:none">
+<input type="file" id="customFrameAudioInput" accept="audio/*" style="display:none">
+<input type="file" id="picFrameClipInput" accept="audio/*" style="display:none">
+<input type="file" id="stopSingleFrameInput" accept="image/*" style="display:none">
+
+<div id="calPanel" hidden>
+    <div class="card">
+    <div id="orbMods">
+    <div class="mod" data-mod="poses" hidden>
+    <div class="mod-body">
+    <div class="srow" id="poseStepRow" hidden><span>Pose</span><div id="poseStepBtns"><button id="posePrevBtn" type="button" title="Previous photo in the set">◀</button><button id="poseNextBtn" type="button" title="Next photo in the set">▶</button></div><output id="poseIdxOut"></output></div>
+    </div>
+    </div>
+    <div class="mod" data-mod="morphs">
+    <h3 class="mod-head">Morph points — drag them on the picture</h3>
+    <div class="mod-body">
+    <p class="note">Orbs live on the picture — Point 1 drives two orbs that move as one, Point 3 rides the crown of the head, and the Lip Sync Fine-Tune card drives the lips. Drag an orb to move it, pinch to resize, twist with two fingers to turn its arrow. Tap an orb to tune its own card here — On/Off, motion, arrow, size, strength. Cards are generic: park them on eyes, hands, feet, anything.</p>
+    <div id="morphList"></div>
+    <div class="saveFullRow"><button id="savePointsBtn" class="archiveBtn" type="button" title="Save these point positions for this photo">💾 Save points</button></div>
+    <div id="slotList"></div>
+    <div class="srow"><span>History</span><button id="wipeHistoryBtn" type="button" title="Delete every saved layout and temp file this page stored on this device">🧹 Delete My History</button><output></output></div>
+    <p class="note">🧹 Delete My History wipes everything you made — saved layouts, typed prompts and temp files on this device/browser only — then reloads fresh. One starter safe point per suite (bundled Avatar + mascot defaults) is pinned first, always visible, and cannot be deleted. It can't clear browser history, other sites' data, or anything on Perchance's servers. Tap twice to confirm.</p>
+    <p class="note">Drag a point on the picture — tap one to tune it here. 💾 Save points remembers the layout for this photo. Tap a saved row to see its orbs, \u2190 to load those points onto the current photo.</p>
+    </div>
+    </div>
+    </div>
+    <div id="legacyMods" hidden>
+    <div class="mod" data-mod="feel">
+    <h3 class="mod-head">1 · Feel of the motion</h3>
+    <div class="mod-body">
+    <div class="srow"><span>Mode</span><select id="modeEl"><option value="robot">Robot visor mouth</option><option value="human">Human face warp</option></select><span></span></div>
+    <div class="srow"><span>Sensitivity</span><input id="sensEl" type="range" min="0" max="3" step="0.01" value="1.6"><output id="sensVal">1.60</output></div>
+    <div class="srow"><span>Smoothing</span><input id="smoothEl" type="range" min="0" max="0.95" step="0.01" value="0.55"><output id="smoothVal">0.55</output></div>
+    <div class="srow"><span>Head groove</span><input id="grooveEl" type="range" min="0" max="2" step="0.01" value="1"><output id="grooveVal">1.00</output></div>
+    <div class="srow"><span>Glow boost</span><input id="glowEl" type="range" min="0" max="3" step="0.01" value="1"><output id="glowVal">1.00</output></div>
+    <div class="srow"><span>Dance energy</span><input id="energyEl" type="range" min="0" max="2.5" step="0.05" value="1" title="Global strength: how hard every dance + the mouth moves. 0 = still, 1 = normal, 2.5 = max."><output id="energyVal">1.00</output></div>
+    <div class="srow"><span>Show guides</span><input id="guidesEl" type="checkbox" style="width:auto;justify-self:start;"><output></output></div>
+    <div class="srow"><span>🔒 Lock positions</span><input id="lockEl" type="checkbox" style="width:auto;justify-self:start;"><output></output></div>
+    <div class="srow"><span>↺ Positions</span><button id="posResetBtn" style="grid-column:2 / 5;">Reset mouth + eyes to bot fit</button></div>
+    </div>
+    </div>
+    <div class="mod" data-mod="mouth">
+    <h3 class="mod-head">2 · Mouth — drag, pinch &amp; twist it on the picture</h3>
+    <div class="mod-body">
+    <div class="srow"><span>Mouth on</span><input id="mouthOnEl" type="checkbox" checked style="width:auto;justify-self:start;" title="Off = mouth warp + box can't be grabbed, so eye/orb work never moves it"><output></output></div>
+    <p class="note">Tip: with guides on, drag the MOUTH box, the eye circles, and the white dot (mouth width) right on the picture — one finger slides, two fingers pinch to resize and twist to tilt. Nothing warps until you place each part: first touch wakes it up. Lock positions when it sits right. Switch Mouth/Eyes off to isolate the other part while you tune.</p>
+    <div class="srow has-nudge"><span>Mouth X</span><input id="mxEl" type="range" min="0" max="1" step="0.001" value="0.4955"><span class="nudges"><button data-n="mxEl:-1" aria-label="mouth left">−</button><button data-n="mxEl:+1" aria-label="mouth right">+</button></span><output id="mxVal">0.50</output></div>
+    <div class="srow has-nudge"><span>Mouth Y</span><input id="myEl" type="range" min="0" max="1" step="0.001" value="0.5083"><span class="nudges"><button data-n="myEl:-1" aria-label="mouth up">−</button><button data-n="myEl:+1" aria-label="mouth down">+</button></span><output id="myVal">0.50</output></div>
+    <div class="srow has-nudge"><span>Mouth width</span><input id="mwEl" type="range" min="0.04" max="0.5" step="0.005" value="0.1484"><span class="nudges"><button data-n="mwEl:-1" aria-label="narrower">−</button><button data-n="mwEl:+1" aria-label="wider">+</button></span><output id="mwVal">0.10</output></div>
+    <div class="srow has-nudge"><span>Mouth angle°</span><input id="mrotEl" type="range" min="-45" max="45" step="0.5" value="0"><span class="nudges"><button data-n="mrotEl:-1" aria-label="rotate left">−</button><button data-n="mrotEl:+1" aria-label="rotate right">+</button></span><output id="mrotVal">0.0°</output></div>
+    <div class="srow"><span>Mouth set</span><select id="msetEl" title="Mouth sets — color + morph presets for the robot mouth"><option>Cyan Signal</option><option>Magenta Pop</option><option>Amber Bot</option><option>Lime Circuit</option><option>Ghost White</option><option>Red Alert</option></select><span></span></div>
+    <div class="srow"><span>Lip art</span><select id="mlipEl" title="Neon lip art — transparent overlays drawn over the robot mouth (None keeps the classic pill)"><option value="none">None (pill only)</option><option value="lip1">1 · Line Pout</option><option value="lip2">2 · Armor Plates</option><option value="lip3">3 · Grill Teeth</option><option value="lip4">4 · Waveform</option><option value="lip5">5 · Blade Smile</option><option value="lip6">6 · Visor Eye</option><option value="lip7">7 · LED Matrix</option><option value="lip8">8 · Razor Grin</option><option value="lip9">9 · Pixel Wave</option></select><span></span></div>
+    <div class="srow"><span>Pose</span><select id="mposeEl" title="Mouth pose — Auto follows the voice, or force a viseme"><option value="auto">Auto (voice)</option><option value="open" selected>Open</option><option value="spread">Spread</option><option value="round">Round</option><option value="purse">Purse</option><option value="closed">Closed</option><option value="rest">Rest</option></select><canvas id="mposeIcon" width="72" height="60" title="Preview of the current lip pose"></canvas></div>
+    <div class="srow"><span>Tint</span><input id="mtintEl" type="color" value="#78f0ff" title="Robot mouth glow tint"><span></span></div>
+    <div class="srow"><span>Corners</span><input id="mcornerEl" type="range" min="-2" max="2" step="0.01" value="-0.7" title="Fan the edge bars in/out + sweep the width — mirrors lip Corners"><output id="mcornerVal">0.00</output></div>
+    <div class="srow"><span>Cross</span><input id="mcrossEl" type="range" min="-1" max="1" step="0.01" value="0" title="Top/bottom bar-energy balance — mirrors lip Cross"><output id="mcrossVal">0.00</output></div>
+    <div class="srow"><span>Inside</span><input id="minnerEl" type="range" min="0" max="1" step="0.01" value="0.655" title="Pill interior darkness — mirrors lip Inside"><output id="minnerVal">0.70</output></div>
+    <div class="srow"><span>Feather</span><input id="mfeatherEl" type="range" min="0" max="12" step="0.1" value="2" title="Edge glow softness — mirrors lip Feather"><output id="mfeatherVal">2.00</output></div>
+    <div class="srow"><span>Press</span><input id="mpressEl" type="range" min="0" max="1" step="0.01" value="0" title="Flatten the pill shut — mirrors lip Press"><output id="mpressVal">0.75</output></div>
+    <div class="srow"><span>Mouth size</span><input id="msizeEl" type="range" min="0.04" max="2.5" step="0.005" value="0.46"><output id="msizeVal">1.00</output></div>
+    <div class="srow"><span>Mouth height</span><input id="mheightEl" type="range" min="0.03" max="2.5" step="0.005" value="1" title="Robot mouth height — taller or flatter pill"><output id="mheightVal">1.00</output></div>
+    <div class="srow"><span>Rainbow</span><select id="mrainEl" title="Rainbow lips — a happy smile or frown arc over the live mouth (works with Auto voice)"><option value="off">Off</option><option value="smile" selected>Happy 😊</option><option value="frown">Frown 🙁</option></select><span></span></div>
+    <div class="srow" hidden><span>Lip color</span><input id="mcolEl" type="color" value="#5a0f14"><output></output></div>
+    <div class="srow" hidden><span>Lip type</span><select id="lipTypeEl"><option value="natural">Natural</option><option value="full">Full</option><option value="thin">Thin</option><option value="pout">Pout</option><option value="smile">Smile</option><option value="heart">Heart</option></select><span></span></div>
+    <div class="srow" hidden><span>Lip fullness</span><input id="lipfEl" type="range" min="0.6" max="1.6" step="0.01" value="1"><output id="lipfVal">1.00</output></div>
+    <div class="srow" hidden><span>Mouth haze</span><input id="mhzEl" type="range" min="0" max="2" step="0.01" value="1.2"><output id="mhzVal">1.20</output></div>
+    </div>
+    </div>
+    <div class="mod" data-mod="eyes">
+    <h3 class="mod-head">3 · Eyes</h3>
+    <div class="mod-body">
+    <div class="srow"><span>Eyes on</span><input id="eyeOnEl" type="checkbox" checked style="width:auto;justify-self:start;" title="Off = eye warp + circles can't be grabbed, so mouth/orb work never moves them"><output></output></div>
+    <div class="srow has-nudge"><span>Eyes X · both</span><input id="exxEl" type="range" min="-0.2" max="0.2" step="0.001" value="0"><span class="nudges"><button data-n="exxEl:-1" aria-label="both eyes left">−</button><button data-n="exxEl:+1" aria-label="both eyes right">+</button></span><output id="exxVal">0.00</output></div>
+    <div class="srow has-nudge"><span>Eye L Y</span><input id="elyEl" type="range" min="0" max="1" step="0.001" value="0.458"><span class="nudges"><button data-n="elyEl:-1" aria-label="left eye up">−</button><button data-n="elyEl:+1" aria-label="left eye down">+</button></span><output id="elyVal">0.46</output></div>
+    <div class="srow has-nudge"><span>Eye R Y</span><input id="eryEl" type="range" min="0" max="1" step="0.001" value="0.456"><span class="nudges"><button data-n="eryEl:-1" aria-label="right eye up">−</button><button data-n="eryEl:+1" aria-label="right eye down">+</button></span><output id="eryVal">0.46</output></div>
+    <div class="srow has-nudge"><span>Eye L X</span><input id="elxEl" type="range" min="0" max="1" step="0.001" value="0.436"><span class="nudges"><button data-n="elxEl:-1" aria-label="left eye left">−</button><button data-n="elxEl:+1" aria-label="left eye right">+</button></span><output id="elxVal">0.44</output></div>
+    <div class="srow has-nudge"><span>Eye R X</span><input id="erxEl" type="range" min="0" max="1" step="0.001" value="0.562"><span class="nudges"><button data-n="erxEl:-1" aria-label="right eye left">−</button><button data-n="erxEl:+1" aria-label="right eye right">+</button></span><output id="erxVal">0.56</output></div>
+    <div class="srow has-nudge"><span>Eye size</span><input id="esEl" type="range" min="0.01" max="0.15" step="0.001" value="0.028"><span class="nudges"><button data-n="esEl:-1" aria-label="eyes smaller">−</button><button data-n="esEl:+1" aria-label="eyes bigger">+</button></span><output id="esVal">0.03</output></div>
+    <div class="srow"><span>Eye shape</span><input id="eshEl" type="range" min="0.6" max="1.6" step="0.01" value="1"><output id="eshVal">1.00</output></div>
+    <div class="srow"><span>Eye bob/poke</span><input id="ebobEl" type="range" min="0" max="2" step="0.01" value="0.8"><output id="ebobVal">0.80</output></div>
+    </div>
+    </div>
+    <div class="mod collapsed" data-mod="orbs">
+    <h3 class="mod-head">4 · Glow orbs — pick a dance, drag the glow</h3>
+    <div class="mod-body">
+    <div class="srow"><span>Pink orb</span><input id="pinkOrbEl" type="checkbox" checked style="width:auto;justify-self:start;"><output></output></div>
+    <div class="srow" hidden><span>Pink haze</span><input id="hazeOnEl" type="checkbox" checked style="width:auto;justify-self:start;"><output></output></div>
+    <p class="note">Pink orb = the antenna glow (robot) — drag it on the picture to move it. Extra glows are stickers: add one, pick a dance, then drag the glow on the picture — the photo tugs under it on the beat. 🔗 Sync makes every glow dance as one. Tip: just drag the glow itself; sliders are Plan B.</p>
+    <div id="orbList"></div>
+    <p class="note" id="orbEmpty">No extra glows yet — add one, pick a dance, then drag it onto the face.</p>
+    <p class="note">Pick a dance, then drag the glow on the picture.</p>
+    <div class="srow"><span>🔗 Sync moves</span><input id="orbSyncEl" type="checkbox" style="width:auto;justify-self:start;"><output></output></div>
+    <div class="srow"><span>Extra orbs</span><button id="orbAddBtn" style="grid-column:2 / 5;">＋ Add glow orb</button></div>
+    </div>
+    </div>
+    <div class="mod collapsed" data-mod="view">
+    <h3 class="mod-head">5 · View &amp; Safe</h3>
+    <div class="mod-body">
+    <p class="note">Drag the boxes onto your robot, tune the sliders live against the song — what you hear is what you get. ▶ Sing plays it from here.</p>
+    <div class="saveFullRow"><button id="saveGlowBtn" class="archiveBtn" type="button" title="Save these box and glow positions for this photo">💾 Save spots</button></div>
+    <div id="glowSlotList"></div>
+    <p class="note">💾 Save spots remembers the visor boxes + glow positions for this photo — re-upload it and they come back; tap a saved row to load it onto any photo.</p>
+    <div class="srow"><span>History</span><button id="wipeGlowHistoryBtn" type="button" title="Delete every saved layout and temp file this page stored on this device">🧹 Delete My History</button><output></output></div>
+    <p class="note">🧹 Delete My History wipes everything you made — saved layouts, typed prompts and temp files on this device/browser only — then reloads fresh. One starter safe point per suite (bundled Avatar + mascot defaults) is pinned first, always visible, and cannot be deleted. It can't clear browser history, other sites' data, or anything on Perchance's servers. Tap twice to confirm.</p>
+    </div>
+    </div>
+    </div>
+  </div>
+</div>
+
+<div id="stopPanel" hidden>
+  <div class="card">
+    <p class="note">Your pose-set frames, one tap apart. They auto-pop on the timer while the song plays — or tap a frame, ◀ ▶, or the ⏭ on the canvas corner to jump now. Each frame keeps its own guides: fresh frames open on your parked/history orb or glow set (or the default-start set when there's no history yet) — park them, 🔒 Lock the frame, step to the next. Flip Align on and drag each photo itself (pinch to zoom) so every face sits under the same parked indicators.</p>
+    <div class="srow srcFull"><button id="stopUploadBtn" type="button" title="Pick up to 12 photos to cycle through">📁 Upload Pose Set (Batch)</button><output id="stopCountOut"></output></div>
+    <div class="orDiv" aria-hidden="true"><span>or</span></div>
+    <div class="srow srcFull srcSingle"><button id="stopPicBtn" type="button" title="Make an AI picture and drop it onto any frame — one at a time">✨ Generate AI Frame (+1)</button></div>
+    <div id="stopEntryChoice" hidden>
+      <p class="note" id="stopEntryChoiceText"></p>
+      <div class="srow"><span>Own</span><button id="stopEntryOwnBtn" type="button" title="Pick one photo from your device — it appends as the next frame, nothing wiped">📁 Use my own image here</button></div>
+      <div class="srow"><span>AI</span><button id="stopEntryAiBtn" type="button" title="Dream the next frame with the AI picture maker">✨ Another AI draw</button></div>
+    </div>
+    <div class="srow"><span>Suite</span><div class="speedPick" role="group" aria-label="Array motion suite"><button type="button" class="speedBtn" id="stopAvatarBtn" title="Drive the array with Avatar morph orbs">👤 Avatar orbs</button><button type="button" class="speedBtn" id="stopMascotBtn" title="Drive the array with the Mascot visor + glow boxes">🤖 Mascot glow</button></div></div>
+    <div class="srow"><span>Audio</span><button id="stopAudioBtn" type="button" title="Load your own track — frames step to its timer and beats">🎵 Load Your Audio</button><output id="stopAudioOut">bundled track</output></div>
+    <div class="srow"><span>Playlist</span><button id="stopFrameAudioBtn" type="button" title="Pick an audio clip for THIS frame — empty frames keep the last clip playing">🎵 Frame audio…</button><span class="frameAudOut"><output id="stopFrameAudioOut">no frame clips</output><button id="stopFrameAudioClearBtn" type="button" title="Clear this frame's clip">✕</button></span></div>
+    <div id="stopGrid"></div>
+    <div class="srow"><span>Step</span><input id="stopStepInput" type="text" inputmode="decimal" maxlength="6" value="15.00" title="Seconds between frame pops — e.g. 1.00"><output id="stopStepOut">15.00s</output></div>
+    <div class="srow"><span>Beat</span><button id="stopBeatBtn" type="button" title="Snap frame steps to the bass kicks instead of the timer">Snap: off</button></div>
+    <div class="srow"><span>Frame</span><div id="stopStepBtns"><button id="stopPrevBtn" type="button" title="Previous frame">◀</button><button id="stopNextBtn" type="button" title="Next frame">▶</button><button id="stopLockBtn" type="button" title="Lock this frame's guides in place — stepping away and back restores exactly these positions">🔒 Lock</button></div><output id="stopIdxOut"></output></div>
+    <div class="srow"><span>Align</span><div id="stopAlignBtns"><button id="stopAlignBtn" type="button" title="Align mode: drag the photo itself under the parked indicators, pinch to zoom — per frame">Align photo: off</button><button id="stopAlignResetBtn" type="button" title="Recenter this frame's photo">Reset</button></div><output id="stopAlignOut"></output></div>
+    <div class="srow"><span>Done</span><button id="stopFinishBtn" type="button" title="Archive everything (frame, pace, beat, points) to history and go back to Main without reloading">💾 Archive Project</button></div>
+  </div>
+  <div class="card">
+    <h3 class="mod-head">History — reuse saved settings</h3>
+    <p class="note">Saved Avatar + Mascot layouts work here too. Use drops the newest onto this frame (and flips to that suite) — or pick any saved row. Locked frames stay put until you 🔓 unlock them.</p>
+    <div class="srow"><span>Avatar</span><button id="stopUseAvatarBtn" type="button" title="Use the newest saved Avatar orb layout on this frame">👤 Use Avatar settings</button><output id="stopAvatarHistOut"></output></div>
+    <div id="stopAvatarHistList"></div>
+    <div class="srow"><span>Mascot</span><button id="stopUseMascotBtn" type="button" title="Use the newest saved Mascot glow layout on this frame">🤖 Use Mascot settings</button><output id="stopMascotHistOut"></output></div>
+    <div id="stopGlowHistList"></div>
+  </div>
+</div>
+
+<div id="aiVoicePanel" hidden>
+  <div class="card">
+    <p class="note">Type the words (your prompt), pick a voice, make the MP3 — then download it, one-tap it as your track, or add your own music with the Track row right here.</p>
+    <div class="chatRow"><button id="voiceSfwBtn" type="button" data-sfw-btn="voiceSfwTip" title="Safe-for-work info — same disclosure as Anime Gold Si">🛡️ SFW?</button></div>
+    <p class="note" id="voiceSfwTip" data-sfw-tip hidden>SFW Disclaimer: Even though this generator is designed to be Safe For Work, there may be instances when AI misinterprets prompts and unintentionally provides content that may be inappropriate. Use at your own discretion.</p>
+    <div class="chatRow" id="voiceAudioRow" role="group" aria-label="Track">
+      <button id="voicePlayBtn" type="button" title="Play or pause the current track">▶ Play current</button>
+      <button id="voiceAudioBtn" type="button" title="Pick an audio file from your device — stays in this panel">🎵 Upload Audio</button>
+    </div>
+    <p class="note" id="voiceTrackOut">no track loaded yet</p>
+    <div id="voicePop" hidden><span id="voicePopText">No track loaded — load a music file first, or play stays unavailable.</span><button id="voicePopLoad" type="button" title="Pick an audio file from your device">🎵 Load audio file</button><button id="voicePopPlay" type="button" disabled title="Play is unavailable until a track is loaded">▶ Play</button><button id="voicePopX" type="button" aria-label="dismiss">✕</button></div>
+    <textarea id="aiScriptEl" rows="4" placeholder="Type what the voice should say…"></textarea>
+    <div class="srow"><span>Voice</span><select id="aiVoiceEl"><option value="heart">Heart · girl US</option><option value="isabella">Isabella · girl UK</option><option value="puck">Puck · guy US</option><option value="fable">Fable · guy UK</option><option value="robohigh">Robot voice</option><option value="termretro">Terminal · retro female</option><option value="termretrohi">Terminal+ · retro higher</option><option value="retro82">'82 Classic · retro female</option><option value="librarian">Librarian · retro female</option><option value="gemini-aoede">Gemini · Aoede · girl (BYOK)</option><option value="gemini-leda">Gemini · Leda · girl (BYOK)</option><option value="gemini-zephyr">Gemini · Zephyr · girl (BYOK)</option><option value="gemini-kore">Gemini · Kore · girl (BYOK)</option><option value="gemini-puck">Gemini · Puck · guy (BYOK)</option><option value="gemini-charon">Gemini · Charon · guy (BYOK)</option><option value="gemini-fenrir">Gemini · Fenrir · guy (BYOK)</option><option value="sys-fred">Fred</option><option value="sys-sam">Microsoft Sam</option><option value="sys-david">Microsoft David</option><option value="sys-victoria">Victoria</option><option value="sys-agnes">Agnes</option><option value="sys-zira">Microsoft Zira</option><option value="sys-anna">Microsoft Anna</option><option value="sys-mary">Microsoft Mary</option><option value="sys-google-us">Google US English</option></select><span></span></div>
+    <details class="voiceHelp"><summary>📥 Missing voices? Get them</summary><p class="note">Greyed-out names with ✕ aren't installed on this device — everything else in the picker works here. 🤖 Android: update Speech Services by Google in the Play Store, then system Settings → Text-to-speech output → Google engine → ⚙ → Install voice data → English US/UK. 🪟 Windows: Settings → Time & Language → Language → English speech pack (unlocks the Microsoft voices; desktop Chrome also fetches Google US English itself when online). 🍎 Fred, Victoria and Agnes are Apple-only and can't be installed anywhere else (Mac: System Settings → Accessibility → Spoken Content; iPhone: Settings → Accessibility → Spoken Content → Voices).</p><p class="note" data-voice-found></p></details>
+    <div class="srow"><span>Idea</span><input id="aiTopicInput" type="text" maxlength="500" placeholder="e.g. midnight snacks"><span></span></div>
+    <div class="srow"><span>Script</span><button id="aiScriptBtn">✍️ Write it for me</button></div>
+    <div class="srow"><span>Audio</span><button id="aiVoiceBtn">🔊 Make voice</button></div>
+    <p class="note" id="aiVoiceStatus" hidden></p>
+    <audio id="aiVoiceAudio" controls hidden style="width:100%"></audio>
+    <div class="srow mp3row"><span>MP3</span><button id="aiDlBtn" hidden>⬇ Download MP3</button><button id="aiTrackBtn" hidden>🎵 Use as my track</button></div>
+    <p class="note" id="aiVoiceNext" hidden>🎵 Use as my track loads it straight into the player — no download dance. Or ⬇ Download the file and pick it via 🎵 Use Audio.</p>
+    <div class="flip-card" id="geminiFlip">
+      <div class="flip-card-front">
+    <div class="chatRow" id="geminiDemoRow" role="group" aria-label="Gemini voice demo">
+      <button id="geminiDemoF" type="button" class="active" title="Preview the Avatar intro with the female Gemini voice">Avatar · Female (Aoede)</button>
+      <button id="geminiDemoM" type="button" title="Preview the Mascot intro with the male Gemini voice">Mascot · Male (Puck)</button>
+    </div>
+    <div class="chatRow" id="geminiDemoDlRow" role="group" aria-label="Download the selected demo video">
+      <button id="geminiDemoDlBtn" type="button" title="Download the selected demo MP4">⬇ Demo MP4</button>
+    </div>
+    <video id="geminiDemoVid" controls playsinline preload="metadata" src="src/1strun_assets/sinfinite-intro-female.mp4" style="width:100%;max-height:190px;border-radius:10px;border:1px solid #2d2054;background:#000;margin-top:7px;display:block;"></video>
+    <p class="note" id="geminiDemoNote">Zero-key preview — both demos are pre-rendered with lip-sync. Paste your own free-tier key below (<a href="https://aistudio.google.com/api-keys" target="_blank" rel="noopener">aistudio.google.com/api-keys</a>) to speak new replies with Gemini.</p>
+        <button id="geminiUnlockBtn" type="button" class="flip-btn" title="Open the Gemini key board — 7 voices, zero key needed to preview">🔄 Unlock 7 Gemini AI Voices (Free Key)</button>
+      </div>
+      <div class="flip-card-back">
+        <div class="chatRow gem-toprow">
+          <button id="geminiDemoBackBtn" type="button" class="flip-btn" title="Back to the zero-key demos">↩ Back to Demos</button>
+          <span id="gemini-live-state" class="live-pill" role="status" aria-label="Gemini Live off" title="Green while a Gemini key is saved — saving a key turns Live on automatically">⚪ Off</span>
+        </div>
+        <div class="keybar">
+          <input type="text" id="gemini-key-input" autocomplete="off" data-1p-ignore="true" data-lpignore="true" data-bwignore="true" autocapitalize="none" autocorrect="off" spellcheck="false" aria-label="Gemini API key" placeholder="Paste your free-tier API key here..." style="flex:1;min-width:0;background:#100a20;color:#fff;border:1px solid #6d4bd0;border-radius:8px;padding:8px;box-sizing:border-box;-webkit-text-security:disc;text-security:disc;">
+          <button id="save-gemini-key" type="button">Save</button>
+          <button id="clear-gemini-key" type="button">Clear</button>
+        </div>
+        <select id="gemini-voice-select" hidden><option value="Aoede">Aoede · girl</option><option value="Leda">Leda · girl</option><option value="Zephyr">Zephyr · girl</option><option value="Kore">Kore · girl</option><option value="Puck">Puck · guy</option><option value="Charon">Charon · guy</option><option value="Fenrir">Fenrir · guy</option></select>
+        <div class="daw-voice-grid" id="geminiPadGrid" role="group" aria-label="Gemini voices">
+          <button type="button" class="daw-pad" data-gvoice="Aoede" title="Aoede — Gemini girl voice"><span class="pad-ico">✨</span><span class="pad-name">Aoede</span><span class="pad-role">Female</span></button>
+          <button type="button" class="daw-pad" data-gvoice="Leda" title="Leda — Gemini girl voice"><span class="pad-ico">✨</span><span class="pad-name">Leda</span><span class="pad-role">Female</span></button>
+          <button type="button" class="daw-pad" data-gvoice="Zephyr" title="Zephyr — Gemini girl voice"><span class="pad-ico">✨</span><span class="pad-name">Zephyr</span><span class="pad-role">Female</span></button>
+          <button type="button" class="daw-pad" data-gvoice="Kore" title="Kore — Gemini girl voice"><span class="pad-ico">✨</span><span class="pad-name">Kore</span><span class="pad-role">Female</span></button>
+          <button type="button" class="daw-pad" data-gvoice="Puck" title="Puck — Gemini guy voice"><span class="pad-ico">✨</span><span class="pad-name">Puck</span><span class="pad-role">Male</span></button>
+          <button type="button" class="daw-pad" data-gvoice="Charon" title="Charon — Gemini guy voice"><span class="pad-ico">✨</span><span class="pad-name">Charon</span><span class="pad-role">Male</span></button>
+          <button type="button" class="daw-pad" data-gvoice="Fenrir" title="Fenrir — Gemini guy voice"><span class="pad-ico">✨</span><span class="pad-name">Fenrir</span><span class="pad-role">Male</span></button>
+          <button id="gemini-try-voice" type="button" class="daw-pad daw-try" title="Play a zero-key sample of the lit Gemini voice — the face lip-syncs, no API key needed"><span class="pad-ico">▶</span><span class="pad-name">Try Sample</span><span class="pad-role" id="gemini-try-sub">Aoede</span></button>
+        </div>
+      <audio id="geminiSampleAudio" preload="none" hidden></audio>
+      <p class="note" id="gemini-key-status" role="status"></p>
+        <a class="flip-btn gem-link-btn" href="https://aistudio.google.com/apikey" target="_blank" rel="noopener">🔑 Get a Free Gemini API Key (No Billing)</a>
+      </div>
+    </div>
+  </div>
+</div>
+
+<div id="aiPicPanel" hidden>
+  <div class="card">
+    <p class="note">Describe the face, make the picture — then use it as the photo, no upload needed. AI photos never play the bundled song: add your own music with the Track row right here, then ▶ plays it.</p>
+    <div class="srow"><span>Suite</span><div class="frameDeckBtns" role="group" aria-label="Editor suite"><button type="button" id="picAvatarBtn" title="Avatar morph-orb editor (blobs)">👤 Avatar<br>Orbs</button><button type="button" id="picMascotBtn" title="Mascot robot-glow editor (visor boxes)">🤖 Mascot<br>Glow</button><button id="aiEditBtn" type="button" title="Open this picture in the calibrator editor — park the orbs / visor boxes, then Sing">✏️ Edit Photo<br>In Calibrator</button></div></div>
+    <div class="chatRow"><button id="picSfwBtn" type="button" data-sfw-btn="picSfwTip" title="Safe-for-work info — same disclosure as Anime Gold Si">🛡️ SFW?</button></div>
+    <p class="note" id="picSfwTip" data-sfw-tip hidden>SFW Disclaimer: Even though this generator is designed to be Safe For Work, there may be instances when AI misinterprets prompts and unintentionally provides content that may be inappropriate. Use at your own discretion.</p>
+    <div class="chatRow" id="picAudioRow" role="group" aria-label="Track">
+      <button id="picPlayBtn" type="button" title="Play or pause the current track">▶ Play current</button>
+      <button id="picAudioBtn" type="button" title="Pick an audio file from your device — picture stays put">🎵 Upload Audio</button>
+      <button id="picVoiceBtn" type="button" title="Make an AI voice, then load it as the track in one tap">🎙️ Make AI voice</button>
+    </div>
+    <p class="note" id="picTrackOut">no track loaded yet</p>
+    <div class="srow promptRow"><span>Looks</span><textarea id="aiPicInput" name="aiPicPrompt" rows="2" maxlength="8000" placeholder="e.g. neon robot girl portrait"></textarea><button id="aiPolishBtn" type="button" title="Rewrite your prompt into the Flux dual-pass format">🪄</button></div>
+    <p class="note" id="aiPicTokNote">≈0 tokens — the model reads at most ~1024.</p>
+    <div class="srow actRow makeRow"><span>Picture</span><button id="aiPicBtn" type="button">🖼️ Make image</button></div>
+    <div class="srow" id="picRemakeRow" hidden><span>Frame</span><button id="picRemakeFrameBtn" type="button" title="Dream up a replacement for the current frame — 📷 Use Picture swaps it in instead of adding a new frame">🔁 Remake Frame 2</button></div>
+    <p class="note" id="aiPicStatus" hidden></p>
+    <img id="aiPicEl" hidden alt="AI picture preview — tap to edit it in the calibrator" title="Tap to open this picture in the calibrator editor" style="width:100%;border-radius:12px;display:block;cursor:pointer;">
+    <div class="srow"><span>Photo</span><button id="aiUsePicBtn" hidden title="Use this picture — installs it as your photo, or appends it as a Stop Motion frame when a pose set is loaded">📷 Use Picture</button></div>
+    <div id="picFrameChoice" hidden>
+      <p class="note" id="picFrameChoiceText"></p>
+      <div class="srow"><span>Card</span><button id="picGoStopBtn" type="button" title="Back to the Stop Motion Creator — your new frame is on the grid">🎞️ Back to Stop Motion Card</button></div>
+      <div class="srow"><span>Suite</span><div class="frameDeckBtns" role="group" aria-label="Frame suite and editor"><button type="button" id="picFrameAvatarBtn" title="Drive this frame with Avatar morph orbs — stays in the frame flow">👤 Avatar<br>Orbs</button><button type="button" id="picFrameMascotBtn" title="Drive this frame with the Mascot visor + glow boxes — stays in the frame flow">🤖 Mascot<br>Glow</button><button type="button" id="picFrameEditBtn" title="Open this frame in the calibrator — menu Back walks straight back to this frame deck">✏️ Edit Photo<br>In Calibrator</button></div></div>
+      <div class="srow"><span>Music</span><button id="picAddMusicBtn" type="button" title="Pick an audio clip for the frame you just saved — empty frames keep playing it">🎵 Add music to this clip</button></div>
+      <div class="srow"><span>Entry</span><button id="picNextEntryBtn" type="button" title="Back to the Stop Motion card to choose the next frame: your own image or another AI draw">⏭ Next frame entry…</button></div>
+    </div>
+    <div class="srow" id="picChatRow" hidden><span>Chat</span><button id="picChatBtn" type="button" title="Use this picture as the chat face and jump back to chat — no calibrator, no guides popup, no auto-play">💬 Use for chat</button></div>
+    <div class="srow"><span>Gold</span><button id="agcBtn" type="button" title="Pop out Anime Gold Chat in a new window">💫 Try Gold Chat SI 👨‍🎨</button></div>
+  </div>
+</div>
+
+<audio id="songEl" src="src/1strun_assets/track.m4a" preload="none" style="display:none"></audio>
+<audio id="frameAudioEl" preload="auto" style="display:none"></audio>
+<audio id="chatEl" preload="auto" style="display:none"></audio>
+
+<script src="src/pages-host.js"></script>
+<script src="src/bot.js?v=20261218"></script>
+<script src="src/streaming.js"></script>
+<script src="src/session.js"></script>
+<script src="src/panels.js"></script>
+<script src="src/uploads.js"></script>
+<script src="src/mascot-pool-defaults.js"></script>
+<script src="src/stopmotion.js"></script>
+<script src="src/calibrate.js?v=20261202"></script>
+<script src="src/mouth-vignette.js"></script>
+<script src="src/mouth-sync.js"></script>
+<script src="src/page.js"></script>
+<script src="src/canvas-scale.js"></script>
+<script src="src/memory.js"></script>
+<script src="src/beta_assets/proprietary_filter/filter.js"></script>
+<script src="src/voice.js"></script>
+<script src="src/chat.js"></script>
+<script src="src/glow-core.js"></script>
+<script src="src/glow-orbs.js"></script>
+<script src="src/glow-draw.js"></script>
+<script src="src/glow-ui.js"></script>
+<script src="src/glow-slots.js"></script>
+<script src="src/glow-gestures.js"></script>
+<script src="src/glow-frame.js"></script>
+<script src="src/auto.js"></script>
+<script src="src/help-tips.js"></script>
+<hr>
+<footer>
+  <center>
+    <a href="https://poe.com/youmakeai" style="background:#4299E1; color:white; padding: 8px 12px; border-radius:4px; text-decoration:none; font-size: 12px; font-weight: bold;" rel="noopener noreferrer" target="_blank">WWW•YOUMAKE•AI</a>
+    <br>
+    <hr style="border-color: #444;"><br>
+    <button type="button" style="background-color: #38A169; color: white; padding: 12px 20px; border: none; border-radius: 5px; cursor: pointer; font-size: 12px;">
+    <a href="https://poe.com/Corporate-Coder" style="color: white; text-decoration: none;" rel="noopener noreferrer" target="_blank">\[ Corporate Coder \]</a>
+    </button>
+    <br><br>
+    <strong>Not Getting The AI Art You Wanted?</strong><br>
+    Try the Prompt support on our <a href="https://poe.com/youmakeai" rel="noopener noreferrer" target="_blank"><strong><u>POE</u></strong></a>
+    <br>
+    <sub style="color: #999;">This is an AI fan site; we are NOT endorsed by,<br>NOR affiliated with any of the following companies:</sub>
+    <h4 style="font-size: 12px; font-weight: normal; margin-top: 1rem; color: #999;">
+    <a href="https://perchance.org/privacy-policy" rel="noopener noreferrer" target="_blank">Perchance Privacy</a> |
+    <a href="https://poe.com/pages/privacy" rel="noopener noreferrer" target="_blank">Poe Privacy</a><br>
+    <a href="https://facebook.com/policies_center/" rel="noopener noreferrer" target="_blank">Meta TOS</a> |     <a href="https://openai.com/policies/terms-of-use/" rel="noopener noreferrer" target="_blank">OpenAI TOS</a> |
+    <a href="https://stability.ai/tos-api-ds" rel="noopener noreferrer" target="_blank">Stability AI TOS</a><br>
+    <a href="https://bfl.ai/legal/terms-of-service" rel="noopener noreferrer" target="_blank">BFL/Flux TOS</a>
+    </h4>
+    <hr style="border-color: #444; margin-top: 1rem;">
+    <p style="color: #999;">License → <a href="LICENSE">MIT</a> for this demo's source · <a href="https://youmake.si/" rel="noopener noreferrer" target="_blank">YouMake.si</a></p>
+    <p id="cc0">The demo source is under the <a href="LICENSE">MIT License</a>. The Sinfinite™ mascot, its trade dress, and the song “Crazy (Remix)” are not in that license and are not free to reuse. A downloaded clip is for personal viewing: please do not re-upload the bot or the music as your own.</p>
+  </center>
+</footer>
+<br>
+</body>
+</html>

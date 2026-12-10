@@ -2,17 +2,28 @@
 <html lang="en">
 <head>
 <meta charset="utf-8">
-<meta name="viewport" content="width=device-width, initial-scale=1">
-<title>Sinfinite™ — DAW & Doll</title>
-<meta name="description" content="Sinfinite is a browser DAW and Doll mascot studio by YouTube artist @DroidShane, in partnership with YouMake AI. Audio-reactive lip-sync, stop-motion, and multi-tier voice, plus the three-tier companion roadmap.">
+<title>Sinfinite Lip-Sync Mascot</title>
+<meta name="description" content="Sinfinite is a browser lip-sync mascot studio by DroidShane, in partnership with YouMake AI.">
 <link rel="icon" href="src/1strun_assets/badge.jpg">
-<!-- Pages runs this HTML with src/boot.css, src/style.css, and src/*.js. Perchance lists are main.pjs. Paste-back steps: PERCHANCE.md -->
-<link rel="stylesheet" href="src/boot.css">
-<link rel="stylesheet" href="src/style.css" media="print" onload="this.media='all'">
-<script>try{var __cssL=document.querySelector('link[href="src/style.css"]');if(__cssL){__cssL.addEventListener('load',function(){__cssL.media='all';});setTimeout(function(){try{if(__cssL.media!=='all')__cssL.media='all';}catch(e){}},2000);}}catch(e){}</script>
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<style>
+html{background:#0d0716;color-scheme:dark}
+body{background:#0d0716;color:#efe9ff;display:flex;flex-direction:column;align-items:center}
+body>h1{font-size:20px;line-height:1.3;margin:10px auto 6px;padding:0 8px;max-width:476px}
+.hbadge{display:inline-block;width:.95em;height:.95em;vertical-align:-.15em;border-radius:50%;overflow:hidden}
+.hbadge img{width:100%;height:100%;display:block;border-radius:50%}
+#stage{width:calc(100vw - 32px);max-width:408px;aspect-ratio:1/1;object-fit:cover;border-radius:20px;border:1px solid #3b2a6e;display:block;margin:0 auto;background:#000}
+#btnArray{display:grid;grid-template-columns:1fr 1fr;gap:10px;margin:19px auto 0;width:calc(100vw - 32px);max-width:391px;box-sizing:border-box}
+#btnArray button,#btnArray a.tile{display:flex;align-items:center;justify-content:center;min-height:54px;padding:12px 16px;box-sizing:border-box;border-radius:999px;font-size:13px;font-weight:700;color:#f2ecff;background:#241843;border:1px solid #54408a;text-align:center}
+#btnArray .g-howto{grid-column:span 2}
+[hidden]{display:none!important}
+</style>
 </head>
 <body>
-<h1>Sinfinite™ Mascot by <a href="https://www.youtube.com/@DroidShane" target="_blank" rel="noopener noreferrer" style="color:inherit;">@DroidShane</a> <span class="hbadge"><img src="src/1strun_assets/badge.jpg" alt="DroidShane badge"></span></h1>
+<h1>Sinfinite Lip-Sync Mascot by <a href="https://www.youtube.com/@DroidShane" target="_blank" rel="noopener noreferrer" style="color:inherit;">DroidShane</a> <span class="hbadge"><img src="src/1strun_assets/badge.jpg" alt="DroidShane badge"></span></h1>
+
+<link rel="stylesheet" href="src/style.css" media="print" onload="this.media='all'">
+<script>try{var __cssL=document.querySelector('link[href="src/style.css"]');if(__cssL){__cssL.addEventListener('load',function(){__cssL.media='all';});setTimeout(function(){try{if(__cssL.media!=='all')__cssL.media='all';}catch(e){}},2000);}}catch(e){}</script>
 
 <canvas id="stage" width="1080" height="1080" aria-label="DroidShane robot mascot"></canvas>
 <button id="poseSkipBtn" type="button" hidden title="Next pose now (skips the 15s wait)">⏭</button>
@@ -545,8 +556,8 @@
     <a href="https://bfl.ai/legal/terms-of-service" rel="noopener noreferrer" target="_blank">BFL/Flux TOS</a>
     </h4>
     <hr style="border-color: #444; margin-top: 1rem;">
-    <p style="color: #999;">License → <a href="LICENSE">MIT</a> for this demo's source · <a href="https://youmake.si/" rel="noopener noreferrer" target="_blank">YouMake.si</a></p>
-    <p id="cc0">The demo source is under the <a href="LICENSE">MIT License</a>. The Sinfinite™ mascot, its trade dress, and the song “Crazy (Remix)” are not in that license and are not free to reuse. A downloaded clip is for personal viewing: please do not re-upload the bot or the music as your own.</p>
+    <p style="color: #999;">🌑cc0 - Policy→\{<a href="https://youmake.si/" rel="noopener noreferrer" target="_blank">YouMake.si</a>\}←Opensource</p>
+    <p id="cc0">This page's code is free to reuse under <a href="https://creativecommons.org/publicdomain/zero/1.0/">CC0 1.0</a>. DroidShane SINFINITE™ mascot and the song “Crazy (Remix)” are mine — not free to reuse. Your WebM download is for personal viewing only: please do not re-upload my bot or my music as your own.</p>
   </center>
 </footer>
 <br>

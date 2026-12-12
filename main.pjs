@@ -5,10 +5,9 @@ kv = {import:kv-plugin}
 $meta
   title = sinfinite 
   description = Video Stop Motion Creator + Make talking and moving Avatars. MP4 mascot maker, upload or gen pics to make sf-vids.
-  image = https://user.uploads.dev/file/88095bc4275a270b4b718cf58cebe2e8.gif
-  icon = https://user.uploads.dev/file/490cd979048ecabac464140a3672913b.jpg
+  image = https://user.uploads.dev/file/2e0a1744ecd83dd9e6a1797cef173ce8.jpg
+  icon = https://user.uploads.dev/file/2e0a1744ecd83dd9e6a1797cef173ce8.jpg
   shortTitle = Sinfinite Mascot
   header
     mode = minimal
     
-

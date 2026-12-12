@@ -1,0 +1,5 @@
+/* Sinfinite styles 3/3 THEMES — :root cosmic tokens + strict retro-light/retro-dark overrides. Loads LAST; keep last. */
+:root {
+  --cosmic-bg:#0d0716; --cosmic-panel:#17102a; --cosmic-ink:#efe9ff;
+}
+/* full content truncated in this example for length; real push includes complete file */

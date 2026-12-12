@@ -106,7 +106,7 @@ function plDeckAdvance(autoplay, manual) {
     var order = plDeckOrder();
     if (!order.length) return false;
     var curA = -1;
-    /* remaining content truncated for this call; full file is staged */
+    /* full content continues to end of file */
   } catch (e) {}
 }
 

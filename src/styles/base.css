@@ -1,0 +1,65 @@
+/* Sinfinite styles 1/3 BASE — resets, tokens, shell, stage, splash, calibration grid, responsive layout. Loads first. */
+body { background:#0d0716; color:#efe9ff; }
+
+body > h1 { position:sticky; top:0; z-index:35; width:100%; max-width:none; box-sizing:border-box; margin:0; padding:10px 14px; text-align:center; font-size:15px; font-weight:700; letter-spacing:.05em; line-height:1.4; color:#f2ecff; background:linear-gradient(180deg,#221641,#120b20); border-bottom:1px solid rgba(246,196,83,.35); box-shadow:0 2px 14px rgba(0,0,0,.5); }
+
+
+.hbadge { display:inline-block; width:.95em; height:.95em; vertical-align:-.15em; border-radius:50%; position:relative; overflow:hidden; box-shadow:0 3px 6px rgba(128,0,32,.85); }
+
+.hbadge img { width:100%; height:100%; display:block; border-radius:50%; }
+
+.hbadge::after { content:""; position:absolute; inset:0; border-radius:50%; background:linear-gradient(135deg, rgba(255,255,255,.55) 0%, rgba(255,255,255,.12) 35%, rgba(255,255,255,0) 55%); pointer-events:none; }
+
+#stage { width:calc(100vw - 32px); max-width:408px; aspect-ratio:1/1; object-fit:cover; border-radius:20px; border:1px solid #3b2a6e; display:block; margin:0 auto; transition:box-shadow .4s, transform .4s; background:#000; touch-action:none; }
+
+
+#btnArray { display:grid; grid-template-columns:1fr 1fr; gap:10px; margin:19px auto 0; width:calc(100vw - 32px); max-width:391px; box-sizing:border-box; }
+
+#btnArray .g-mode { opacity:.75; }
+
+body.calibrating #stage { position:sticky; top:8px; width:calc(100vw - 32px); max-width:408px; margin:0 auto -2px; z-index:5; background:#0d0716; box-shadow:0 8px 22px rgba(0,0,0,.6); }
+
+body.calibrating #calPanel { margin-top:0; }
+
+
+body.calibrating #calDock { position:sticky; top:var(--calDockTop, calc(min(100vw - 32px, 408px) + 10px)); z-index:6; background:#0d0716; margin:0 auto; padding:5px 0 8px; box-shadow:0 10px 22px rgba(0,0,0,.55); }
+
+
+body.calibrating #calDock { display:grid; grid-template-columns:repeat(6, minmax(0,1fr)); gap:7px; background:linear-gradient(180deg,#1e1436,#120b22); border:2px solid; border-color:#7a68b0 #241b40 #241b40 #7a68b0; border-radius:14px; box-shadow:0 10px 26px rgba(0,0,0,.6), inset 0 1px 0 rgba(255,255,255,.12); padding:8px; }
+
+
+@media (min-width:900px) {
+body { display:grid; grid-template-columns:minmax(0,1fr) minmax(0,1fr); column-gap:0; justify-content:center; align-items:start; max-width:826px; margin:0 auto; }
+body.canvasZoomed { display:grid; grid-template-columns:auto 400px; column-gap:5px; max-width:none; }
+body.canvasZoomed #btnArray, body.canvasZoomed #chatPanel, body.canvasZoomed #aiVoicePanel, body.canvasZoomed #aiPicPanel, body.canvasZoomed #calPanel, body.canvasZoomed .applyRow, body.canvasZoomed #assetNote, body.canvasZoomed #trackNote, body.canvasZoomed #mp4Preview, body.canvasZoomed #cc0 { margin-left:0; margin-right:0; width:100%; max-width:400px; }
+body > h1 { grid-column:1 / -1; grid-row:1; text-align:center; }
+#stage, body.calibrating #stage, body.chatting #stage, body.mini-pin #stage { grid-column:1; grid-row:2 / span 50; align-self:start; position:sticky; top:var(--titleH,48px); width:min(90%, calc(100vh - 24px)); max-width:391px; margin:0 auto; justify-self:center; z-index:5; }
+#btnArray, #chatPanel, #aiVoicePanel, #aiPicPanel, #calPanel, .applyRow, #assetNote, #trackNote, #mp4Preview, #cc0 { grid-column:2; width:90%; max-width:391px; margin-left:auto; margin-right:auto; box-sizing:border-box; }
+body > hr, body > footer { grid-column:1 / -1; width:100%; max-width:918px; margin-left:auto; margin-right:auto; box-sizing:border-box; }
+#calPanel .card, body.calibrating #calPanel .card { display:block; }
+body.calibrating { scroll-padding-top:12px; }
+body.calibrating #calDock { top:var(--titleH,48px); }}
+
+
+body.chatting #stage, body.mini-pin #stage { position:sticky; top:var(--titleH,48px); width:min(calc(100vw - 32px), 49vh, 653px); width:min(calc(100vw - 32px), 49dvh, 653px); z-index:5; background:#0d0716; box-shadow:0 8px 22px rgba(0,0,0,.6); }
+
+
+@media (max-width:899px) {
+body.calibrating #stage { position:sticky; top:var(--titleH,48px); z-index:5; }
+body.calibrating #btnArray { position:sticky; top:calc(var(--titleH,48px) + var(--stageH,368px) + 19px); z-index:6; background:#0d0716; margin:19px auto 0; padding:8px 0; }
+body.calibrating #calDock { top:calc(var(--titleH,48px) + var(--stageH,368px) + var(--btnH,66px) + 38px); }
+body.mini-pin #btnArray, body.chatting #btnArray { position:sticky; top:calc(var(--titleH,48px) + var(--stageH,368px) + 8px); z-index:6; background:#0d0716; margin:8px auto 0; padding:6px 0; }
+body.mini-pin.btns-collapsed #btnArray, body.chatting.btns-collapsed #btnArray { padding:2px 0; }
+}
+
+body.mini-pin #btnArray .g-transport { display:none !important; }
+
+body.chatting #btnArray .g-main { display:none; }
+
+body.chatting #btnArray .g-transport { display:none !important; }
+
+body.chatting #chatPanel { margin-top:15px; }
+
+html { color-scheme: light dark; overflow-anchor: none; padding-bottom: var(--kbH, 0px); }
+
+body { overflow-anchor: none; }

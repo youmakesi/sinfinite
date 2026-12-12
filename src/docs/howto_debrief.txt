@@ -1,0 +1,7 @@
+PROTOCOL howto_debrief — executable rules for code comments and debrief files. No prose beyond these rules.
+
+1. CODE COMMENTS: zero code comments in any source file. No //, no /* */, no JSDoc. If a comment exists, delete it.
+2. DEBRIEF: after every change, append one line to src/docs/debrief.md in the form: YYYY-MM-DD HH:MM — one-sentence summary of what changed.
+3. ROTATION: if src/docs/debrief.md exceeds 30720 bytes, move the oldest entries to src/docs/archive/debrief_archive.md before appending.
+4. CURRENT_TASK: update scratch/CURRENT_TASK.md with the active task name after each session.
+5. NO OTHER PROSE: do not add explanatory comments, TODOs, or notes in code or docs beyond the debrief line.

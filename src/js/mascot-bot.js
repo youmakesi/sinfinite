@@ -88,6 +88,5 @@ ctx.strokeStyle = "rgba(120,240,255,.95)"; ctx.lineWidth = Math.max(5, er * 0.12
 ctx.beginPath(); ctx.moveTo(exR - er * 0.85, eyR); ctx.lineTo(exR + er * 0.85, eyR); ctx.stroke();
 ctx.restore();
 }
-/* full content continues; this is the complete file from the archive */
 }
 requestAnimationFrame(frame);

@@ -79,7 +79,17 @@ try { bh = Math.max(30, b.offsetHeight || 34); } catch (eH) {}
 var gy = r.bottom - 14;
 var y = gy - 2 - bh;
 y = Math.min(window.innerHeight - bh - 4, Math.max(4, y));
-b.style.left = "50%";
+/* center on the stage's real horizontal center (the viewport center only matches it
+   when the stage sits in the middle of the viewport) */
+var scx = r.left + r.width / 2;
+try {
+var cbEl = b.offsetParent;
+if (cbEl && cbEl !== document.body && cbEl !== document.documentElement) {
+var cbr = cbEl.getBoundingClientRect();
+scx -= cbr.left + (cbEl.clientLeft || 0);
+}
+} catch (eCB) {}
+b.style.left = (Math.round(scx * 10) / 10) + "px";
 b.style.top = Math.round(y) + "px";
 b.style.transform = "translateX(-50%)";
 try { b.style.whiteSpace = "nowrap"; } catch (eW) {}
@@ -126,6 +136,17 @@ window.addEventListener("resize", function () { try { positionRetroBtn(); syncRe
 if (window.visualViewport) window.visualViewport.addEventListener("resize", function () { try { positionRetroBtn(); } catch (e) {} });
 } catch (eL) {}
 try { setInterval(function () { try { positionRetroBtn(); } catch (e) {} }, 1500); } catch (eI) {}
+try {
+if (typeof ResizeObserver === "function") {
+var retroRO = new ResizeObserver(function () { try { positionRetroBtn(); } catch (eRO) {} });
+var retroStage = document.getElementById("stage");
+if (retroStage) retroRO.observe(retroStage);
+retroRO.observe(document.documentElement);
+if (document.body) retroRO.observe(document.body);
+}
+window.addEventListener("orientationchange", function () { try { positionRetroBtn(); } catch (eOC) {} });
+window.addEventListener("load", function () { try { positionRetroBtn(); } catch (eLD) {} });
+} catch (eRO2) {}
 try {
 if (document.readyState === "complete") { try { repinCanvasUI(); } catch (eRL) {} }
 else window.addEventListener("load", function () { try { repinCanvasUI(); } catch (eRL2) {} });

@@ -1,5 +1,269 @@
 /* Sinfinite styles 3/3 THEMES — :root cosmic tokens + strict retro-light/retro-dark overrides. Loads LAST; keep last. */
 :root {
-  --cosmic-bg:#0d0716; --cosmic-panel:#17102a; --cosmic-ink:#efe9ff;
+  --cosmic-bg:#0d0716; --cosmic-panel:#17102a; --cosmic-ink:#efe9ff; --cosmic-line:#6d4bd0;
+  --retro-radius:2px;
 }
-/* full content truncated in this example for length; real push includes complete file */
+
+body.retro-light #btnArray #hintXBtn, body.retro-dark #btnArray #hintXBtn { background:transparent !important; border-color:transparent !important; color:inherit !important; box-shadow:none !important; text-shadow:none !important; }
+
+body.retro-light #btnArray .g-hint { color:#111111 !important; border-color:#000000 !important; background:transparent !important; box-shadow:none !important; }
+
+body.retro-dark #btnArray .g-hint { color:#ffffff !important; border-color:#ffffff !important; background:transparent !important; box-shadow:none !important; }
+
+body.retro-light #btnArray #menuDropBody .menu-grip, body.retro-dark #btnArray #menuDropBody .menu-grip { background:transparent !important; border-color:transparent !important; box-shadow:none !important; }
+
+body.retro-light { background:#ffffff !important; background-image:none !important; color:#111111 !important; min-height:100vh; }
+
+body.retro-light > h1 { background:#ffffff !important; background-image:none !important; color:#111111 !important; border-bottom:1px solid #000000 !important; box-shadow:none !important; text-shadow:none !important; }
+
+body.retro-light a { color:#111111 !important; }
+
+body.retro-light .hbadge { box-shadow:none !important; }
+
+body.retro-light #stage { border-color:#000000 !important; box-shadow:none !important; }
+
+body.retro-light.calibrating #stage, body.retro-light.chatting #stage, body.retro-light.mini-pin #stage, body.retro-light.calibrating #btnArray, body.retro-light.mini-pin #btnArray, body.retro-light.chatting #btnArray { background:#ffffff !important; background-image:none !important; box-shadow:none !important; }
+
+body.retro-light.calibrating #calDock { background:#ffffff !important; background-image:none !important; border-color:#000000 !important; box-shadow:none !important; }
+
+body.retro-light .card, body.retro-light #calPanel .card, body.retro-light #stopPanel .card, body.retro-light #aiVoicePanel .card, body.retro-light #aiPicPanel .card, body.retro-light #chatPanel .card, body.retro-light #btnArray #menuDrop, body.retro-light #trackPop, body.retro-light #trackPopHead, body.retro-light #trackPopRow1, body.retro-light #trackPopDeck, body.retro-light #trackPopFoot, body.retro-light #trackPopList, body.retro-light #howtoModal .howtoBox, body.retro-light #uploadChoiceModal .howtoBox, body.retro-light #stopSaveModal .howtoBox, body.retro-light #trackSaveModal .howtoBox, body.retro-light .clipTrimBox, body.retro-light #helpTip, body.retro-light #voicePop, body.retro-light #chatLog .msg, body.retro-light #chatLog .msg-you, body.retro-light #chatLog .msg-bot, body.retro-light .morph, body.retro-light .orb, body.retro-light #slotList .slot, body.retro-light #glowSlotList .slot, body.retro-light #stopAvatarHistList .slot, body.retro-light #stopGlowHistList .slot, body.retro-light #stopGrid .audBadge, body.retro-light #stopGrid .suiteBadge, body.retro-light #clipWaveWrap, body.retro-light .morph.selected, body.retro-light .orb.selected { background:#ffffff !important; background-image:none !important; border-color:#000000 !important; color:#111111 !important; box-shadow:none !important; text-shadow:none !important; }
+
+body.retro-light #trackPopList .trow { background:#ffffff !important; background-image:none !important; border-color:#000000 !important; color:#111111 !important; box-shadow:none !important; }
+
+body.retro-light #trackPopList .trow.active { background:#e8e8e8 !important; background-image:none !important; border-color:#000000 !important; color:#111111 !important; box-shadow:none !important; }
+
+body.retro-light #trackPopList .ttitle, body.retro-light #trackPopList .tdur, body.retro-light #menuDropHead #menuCardName, body.retro-light .slotName, body.retro-light #howtoModal summary, body.retro-light summary { color:#111111 !important; }
+
+body.retro-light #trackPopList .tnum, body.retro-light #trackPopList .tuser { color:#ffffff !important; background:#000000 !important; background-image:none !important; border-color:#000000 !important; box-shadow:none !important; }
+
+body.retro-light #trackPopList .texplicit, body.retro-light #trackPopList .explicit-badge { color:#111111 !important; border-color:#000000 !important; background:#ffffff !important; background-image:none !important; width:14px !important; height:14px !important; min-width:14px !important; aspect-ratio:1 / 1 !important; padding:0 !important; flex-shrink:0 !important; }
+
+body.retro-light button, body.retro-light #btnArray a.tile, body.retro-light #chatPanel details.voiceHelp > summary, body.retro-light #aiVoicePanel details.voiceHelp > summary { background:#000000 !important; background-image:none !important; color:#ffffff !important; border:1px solid #000000 !important; box-shadow:none !important; text-shadow:none !important; }
+
+body.retro-light #btnArray a.tile span, body.retro-light #chatLog .takeRow .takeHint { color:#ffffff !important; }
+
+body.retro-light #btnArray a.tile.asset img { border-color:#000000 !important; }
+
+
+body.retro-light #trackPopAutoLab, body.retro-light #builtInToggleLab, body.retro-light #shuffleToggleLab, body.retro-light #trackPopDeck button, body.retro-light .live-pill, body.retro-light .flip-card .flip-btn, body.retro-light #stopPanel .orDiv span, body.retro-light .orDiv span { background:#000000 !important; background-image:none !important; color:#ffffff !important; border:1px solid #000000 !important; box-shadow:none !important; text-shadow:none !important; }
+
+body.retro-light #trackPopHead .speed-corner-pip { background:#000000 !important; background-image:none !important; color:#ffffff !important; border:1.5px solid #ffffff !important; border-radius:50% !important; box-shadow:none !important; text-shadow:none !important; }
+
+body.retro-light #trackPopHead .speed-corner-pip svg { display:block !important; }
+
+body.retro-light #trackPopAutoLab input, body.retro-light #builtInToggleLab input, body.retro-light .clipPresets input, body.retro-light input[type=checkbox] { accent-color:#000000 !important; }
+
+body.retro-light #hintXBtn, body.retro-light .panelXBtn, body.retro-light #menuDropBody .menu-grip, body.retro-light #menuBackBtn, body.retro-light #assetNoteX, body.retro-light #voicePopX, body.retro-light #photoUploadBtn { background:transparent !important; background-image:none !important; border-color:transparent !important; color:#111111 !important; box-shadow:none !important; text-shadow:none !important; }
+
+/* retro-light artwork stays full color: no fill/stroke/filter overrides */
+
+body.retro-light #photoUploadBtn { border:1px solid #000000 !important; }
+
+body.retro-light #btnArray #menuDropBody .menu-grip { background:transparent !important; border-color:transparent !important; color:#111111 !important; box-shadow:none !important; }
+
+body.retro-light #btnArray #singBtn.gold-club, body.retro-light #btnArray #singBtn.nudge.gold-club { border-color:#000000 !important; box-shadow:none !important; animation:none !important; }
+
+body.retro-light .gold-club, body.retro-light .nudge, body.retro-light .bootpulse, body.retro-light .gold-remind, body.retro-light .armed, body.retro-light .glow-white, body.retro-light .working, body.retro-light .autoSpot { animation:none !important; border-color:#000000 !important; box-shadow:none !important; outline-color:#000000 !important; }
+
+body.retro-light #chatVoiceEl.gold-remind, body.retro-light select.gold-remind { border-color:#000000 !important; box-shadow:none !important; animation:none !important; }
+
+body.retro-light .picked, body.retro-light .lit, body.retro-light .on, body.retro-light .now, body.retro-light .selected, body.retro-light .selfHere, body.retro-light .starter, body.retro-light .onCard { border-color:#000000 !important; box-shadow:none !important; background-image:none !important; outline-color:#000000 !important; }
+
+body.retro-light .on::after, body.retro-light .picked::after { background:#ffffff !important; box-shadow:none !important; }
+
+body.retro-light #trackPopList .eq i { background:#000000 !important; }
+
+body.retro-light #clipPlayhead { background:#000000 !important; box-shadow:none !important; }
+
+body.retro-light #clipWin { border-top-color:#000000 !important; border-bottom-color:#000000 !important; background:rgba(0,0,0,.08) !important; box-shadow:none !important; }
+
+body.retro-light #clipHandleL { border-left-color:#000000 !important; background:rgba(0,0,0,.25) !important; }
+
+body.retro-light #clipHandleR { border-right-color:#000000 !important; background:rgba(0,0,0,.25) !important; }
+
+body.retro-light #clipHandleL::after, body.retro-light #clipHandleR::after { background:#000000 !important; }
+
+body.retro-light #clipBufOverlay { background:rgba(255,255,255,.9) !important; color:#111111 !important; }
+
+body.retro-light #clipBufOverlay .clipSpin { border-color:rgba(0,0,0,.25) !important; border-top-color:#000000 !important; }
+
+body.retro-light input[type=text], body.retro-light textarea, body.retro-light select, body.retro-light output, body.retro-light input[type=color], body.retro-light #stopStepInput, body.retro-light #chatPanel #chatInput { background:#ffffff !important; background-image:none !important; color:#111111 !important; border:1px solid #000000 !important; box-shadow:none !important; text-shadow:none !important; }
+
+body.retro-light input[type=range] { accent-color:#000000 !important; }
+
+body.retro-light input[type=range]::-webkit-slider-thumb { background:#000000 !important; border:1px solid #000000 !important; }
+
+body.retro-light input[type=range]::-moz-range-thumb { background:#000000 !important; border:1px solid #000000 !important; }
+
+body.retro-light #chatPanel #chatParrotBtn { background:#ffffff !important; border:2px solid #000000 !important; box-shadow:none !important; }
+
+body.retro-light #chatPanel #chatParrotBtn:checked { background:#000000 !important; background-image:none !important; border-color:#000000 !important; box-shadow:none !important; }
+
+body.retro-light #trackPopList { scrollbar-color:#000000 #ffffff !important; }
+
+body.retro-light #trackPopList::-webkit-scrollbar-track { background:#ffffff !important; }
+
+body.retro-light #trackPopList::-webkit-scrollbar-thumb { background:#000000 !important; }
+
+body.retro-light #chatLog .chatDl, body.retro-light #helpTip a, body.retro-light #cc0 a { color:#111111 !important; }
+
+body.retro-light #aiVoicePanel .gem-link-btn:visited { color:#ffffff !important; }
+
+body.retro-light #picFrameChoice, body.retro-light #stopEntryChoice, body.retro-light #aiPicPanel .srow.actRow { border-top-color:#000000 !important; }
+
+body.retro-light .orDiv::before, body.retro-light .orDiv::after { background:#000000 !important; }
+
+body.retro-light #autoProg { background:#ffffff !important; background-image:none !important; border:1px dashed #000000 !important; color:#111111 !important; box-shadow:none !important; }
+
+body.retro-light .autoSpot { outline:2px solid #000000 !important; box-shadow:none !important; }
+
+body.retro-light #assetNote.rec { background:#000000 !important; background-image:none !important; border-color:#000000 !important; color:#ffffff !important; box-shadow:none !important; animation:none !important; }
+
+body.retro-light #assetNote.rec #assetNoteX { color:#ffffff !important; border-color:#ffffff !important; background:transparent !important; }
+
+body.retro-light #splashSilo { box-shadow:none !important; }
+
+body.retro-light *:focus-visible { outline-color:#000000 !important; }
+
+/* RETRO INNER-ELEMENT ENFORCEMENT (light): every span/label/icon/svg inside a black button inherits mono */
+body.retro-light button span, body.retro-light button label, body.retro-light #btnArray a.tile span, body.retro-light #btnArray a.tile label, body.retro-light .live-pill span, body.retro-light .flip-card .flip-btn span, body.retro-light .daw-pad span, body.retro-light #stopPanel .orDiv span { background:transparent !important; background-image:none !important; color:#ffffff !important; text-shadow:none !important; border-color:#ffffff !important; }
+body.retro-light a[href*="poe.com/youmakeai"] { background:#000000 !important; background-image:none !important; color:#ffffff !important; border:1px solid #000000 !important; box-shadow:none !important; text-shadow:none !important; }
+
+body.retro-dark { background:#000000 !important; background-image:none !important; color:#f2f2f2 !important; min-height:100vh; }
+
+body.retro-dark > h1 { background:#000000 !important; background-image:none !important; color:#ffffff !important; border-bottom:1px solid #ffffff !important; box-shadow:none !important; text-shadow:none !important; }
+
+body.retro-dark a { color:#ffffff !important; }
+
+body.retro-dark .hbadge { box-shadow:none !important; }
+
+body.retro-dark #stage { border-color:#ffffff !important; box-shadow:none !important; }
+
+body.retro-dark.calibrating #stage, body.retro-dark.chatting #stage, body.retro-dark.mini-pin #stage, body.retro-dark.calibrating #btnArray, body.retro-dark.mini-pin #btnArray, body.retro-dark.chatting #btnArray { background:#000000 !important; background-image:none !important; box-shadow:none !important; }
+
+body.retro-dark.calibrating #calDock { background:#000000 !important; background-image:none !important; border-color:#ffffff !important; box-shadow:none !important; }
+
+body.retro-dark .card, body.retro-dark #calPanel .card, body.retro-dark #stopPanel .card, body.retro-dark #aiVoicePanel .card, body.retro-dark #aiPicPanel .card, body.retro-dark #chatPanel .card, body.retro-dark #btnArray #menuDrop, body.retro-dark #trackPop, body.retro-dark #trackPopHead, body.retro-dark #trackPopRow1, body.retro-dark #trackPopDeck, body.retro-dark #trackPopFoot, body.retro-dark #trackPopList, body.retro-dark #howtoModal .howtoBox, body.retro-dark #uploadChoiceModal .howtoBox, body.retro-dark #stopSaveModal .howtoBox, body.retro-dark #trackSaveModal .howtoBox, body.retro-dark .clipTrimBox, body.retro-dark #helpTip, body.retro-dark #voicePop, body.retro-dark #chatLog .msg, body.retro-dark #chatLog .msg-you, body.retro-dark #chatLog .msg-bot, body.retro-dark .morph, body.retro-dark .orb, body.retro-dark #slotList .slot, body.retro-dark #glowSlotList .slot, body.retro-dark #stopAvatarHistList .slot, body.retro-dark #stopGlowHistList .slot, body.retro-dark #stopGrid .audBadge, body.retro-dark #stopGrid .suiteBadge, body.retro-dark #clipWaveWrap, body.retro-dark .morph.selected, body.retro-dark .orb.selected { background:#000000 !important; background-image:none !important; border-color:#ffffff !important; color:#ffffff !important; box-shadow:none !important; text-shadow:none !important; }
+
+body.retro-dark #trackPopList .trow { background:#000000 !important; background-image:none !important; border-color:#ffffff !important; color:#ffffff !important; box-shadow:none !important; }
+
+body.retro-dark #trackPopList .trow.active { background:#222222 !important; background-image:none !important; border-color:#ffffff !important; color:#ffffff !important; box-shadow:none !important; }
+
+body.retro-dark #trackPopList .ttitle, body.retro-dark #trackPopList .tdur, body.retro-dark #menuDropHead #menuCardName, body.retro-dark .slotName, body.retro-dark #howtoModal summary, body.retro-dark summary { color:#ffffff !important; }
+
+body.retro-dark #trackPopList .tnum, body.retro-dark #trackPopList .tuser { color:#000000 !important; background:#ffffff !important; background-image:none !important; border-color:#ffffff !important; box-shadow:none !important; }
+
+body.retro-dark #trackPopList .texplicit, body.retro-dark #trackPopList .explicit-badge { color:#ffffff !important; border-color:#ffffff !important; background:#000000 !important; background-image:none !important; width:14px !important; height:14px !important; min-width:14px !important; aspect-ratio:1 / 1 !important; padding:0 !important; flex-shrink:0 !important; }
+
+body.retro-dark button, body.retro-dark #btnArray a.tile, body.retro-dark #chatPanel details.voiceHelp > summary, body.retro-dark #aiVoicePanel details.voiceHelp > summary { background:#ffffff !important; background-image:none !important; color:#000000 !important; border:1px solid #ffffff !important; box-shadow:none !important; text-shadow:none !important; }
+
+body.retro-dark #btnArray a.tile span, body.retro-dark #chatLog .takeRow .takeHint { color:#000000 !important; }
+
+body.retro-dark #btnArray a.tile.asset img { border-color:#ffffff !important; }
+
+
+body.retro-dark #trackPopAutoLab, body.retro-dark #builtInToggleLab, body.retro-dark #shuffleToggleLab, body.retro-dark #trackPopDeck button, body.retro-dark .live-pill, body.retro-dark .flip-card .flip-btn, body.retro-dark #stopPanel .orDiv span, body.retro-dark .orDiv span { background:#ffffff !important; background-image:none !important; color:#000000 !important; border:1px solid #ffffff !important; box-shadow:none !important; text-shadow:none !important; }
+
+body.retro-dark #trackPopHead .speed-corner-pip { background:#ffffff !important; background-image:none !important; color:#000000 !important; border:1.5px solid #000000 !important; border-radius:50% !important; box-shadow:none !important; text-shadow:none !important; }
+
+body.retro-dark #trackPopHead .speed-corner-pip svg { display:block !important; }
+
+body.retro-dark #trackPopAutoLab input, body.retro-dark #builtInToggleLab input, body.retro-dark .clipPresets input, body.retro-dark input[type=checkbox] { accent-color:#ffffff !important; }
+
+body.retro-dark #hintXBtn, body.retro-dark .panelXBtn, body.retro-dark #menuDropBody .menu-grip, body.retro-dark #menuBackBtn, body.retro-dark #assetNoteX, body.retro-dark #voicePopX, body.retro-dark #photoUploadBtn { background:transparent !important; background-image:none !important; border-color:transparent !important; color:#ffffff !important; box-shadow:none !important; text-shadow:none !important; }
+
+/* retro-dark artwork stays full color: no fill/stroke/filter overrides */
+
+body.retro-dark #photoUploadBtn { border:1px solid #ffffff !important; }
+
+body.retro-dark #btnArray #menuDropBody .menu-grip { background:transparent !important; border-color:transparent !important; color:#ffffff !important; box-shadow:none !important; }
+
+body.retro-dark #btnArray #singBtn.gold-club, body.retro-dark #btnArray #singBtn.nudge.gold-club { border-color:#ffffff !important; box-shadow:none !important; animation:none !important; }
+
+body.retro-dark .gold-club, body.retro-dark .nudge, body.retro-dark .bootpulse, body.retro-dark .gold-remind, body.retro-dark .armed, body.retro-dark .glow-white, body.retro-dark .working, body.retro-dark .autoSpot { animation:none !important; border-color:#ffffff !important; box-shadow:none !important; outline-color:#ffffff !important; }
+
+body.retro-dark #chatVoiceEl.gold-remind, body.retro-dark select.gold-remind { border-color:#ffffff !important; box-shadow:none !important; animation:none !important; }
+
+body.retro-dark .picked, body.retro-dark .lit, body.retro-dark .on, body.retro-dark .now, body.retro-dark .selected, body.retro-dark .selfHere, body.retro-dark .starter, body.retro-dark .onCard { border-color:#ffffff !important; box-shadow:none !important; background-image:none !important; outline-color:#ffffff !important; }
+
+body.retro-dark .on::after, body.retro-dark .picked::after { background:#000000 !important; box-shadow:none !important; }
+
+body.retro-dark #trackPopList .eq i { background:#ffffff !important; }
+
+body.retro-dark #clipPlayhead { background:#ffffff !important; box-shadow:none !important; }
+
+body.retro-dark #clipWin { border-top-color:#ffffff !important; border-bottom-color:#ffffff !important; background:rgba(255,255,255,.08) !important; box-shadow:none !important; }
+
+body.retro-dark #clipHandleL { border-left-color:#ffffff !important; background:rgba(255,255,255,.25) !important; }
+
+body.retro-dark #clipHandleR { border-right-color:#ffffff !important; background:rgba(255,255,255,.25) !important; }
+
+body.retro-dark #clipHandleL::after, body.retro-dark #clipHandleR::after { background:#ffffff !important; }
+
+body.retro-dark #clipBufOverlay { background:rgba(0,0,0,.9) !important; color:#ffffff !important; }
+
+body.retro-dark #clipBufOverlay .clipSpin { border-color:rgba(255,255,255,.25) !important; border-top-color:#ffffff !important; }
+
+body.retro-dark input[type=text], body.retro-dark textarea, body.retro-dark select, body.retro-dark output, body.retro-dark input[type=color], body.retro-dark #stopStepInput, body.retro-dark #chatPanel #chatInput { background:#000000 !important; background-image:none !important; color:#ffffff !important; border:1px solid #ffffff !important; box-shadow:none !important; text-shadow:none !important; }
+
+body.retro-dark input[type=range] { accent-color:#ffffff !important; }
+
+body.retro-dark input[type=range]::-webkit-slider-thumb { background:#ffffff !important; border:1px solid #ffffff !important; }
+
+body.retro-dark input[type=range]::-moz-range-thumb { background:#ffffff !important; border:1px solid #ffffff !important; }
+
+body.retro-dark #chatPanel #chatParrotBtn { background:#000000 !important; border:2px solid #ffffff !important; box-shadow:none !important; }
+
+body.retro-dark #chatPanel #chatParrotBtn:checked { background:#ffffff !important; background-image:none !important; border-color:#ffffff !important; box-shadow:none !important; }
+
+body.retro-dark #trackPopList { scrollbar-color:#ffffff #000000 !important; }
+
+body.retro-dark #trackPopList::-webkit-scrollbar-track { background:#000000 !important; }
+
+body.retro-dark #trackPopList::-webkit-scrollbar-thumb { background:#ffffff !important; }
+
+body.retro-dark #chatLog .chatDl, body.retro-dark #helpTip a, body.retro-dark #cc0 a { color:#ffffff !important; }
+
+body.retro-dark #aiVoicePanel .gem-link-btn:visited { color:#000000 !important; }
+
+body.retro-dark #picFrameChoice, body.retro-dark #stopEntryChoice, body.retro-dark #aiPicPanel .srow.actRow { border-top-color:#ffffff !important; }
+
+body.retro-dark .orDiv::before, body.retro-dark .orDiv::after { background:#ffffff !important; }
+
+body.retro-dark #autoProg { background:#000000 !important; background-image:none !important; border:1px dashed #ffffff !important; color:#ffffff !important; box-shadow:none !important; }
+
+body.retro-dark .autoSpot { outline:2px solid #ffffff !important; box-shadow:none !important; }
+
+body.retro-dark #assetNote.rec { background:#ffffff !important; background-image:none !important; border-color:#ffffff !important; color:#000000 !important; box-shadow:none !important; animation:none !important; }
+
+body.retro-dark #assetNote.rec #assetNoteX { color:#000000 !important; border-color:#000000 !important; background:transparent !important; }
+
+body.retro-dark #splashSilo { background:#000000 !important; box-shadow:none !important; }
+
+body.retro-dark *:focus-visible { outline-color:#ffffff !important; }
+
+/* RETRO INNER-ELEMENT ENFORCEMENT (dark): every span/label/icon/svg inside a white button inherits mono */
+body.retro-dark button span, body.retro-dark button label, body.retro-dark #btnArray a.tile span, body.retro-dark #btnArray a.tile label, body.retro-dark .live-pill span, body.retro-dark .flip-card .flip-btn span, body.retro-dark .daw-pad span, body.retro-dark #stopPanel .orDiv span { background:transparent !important; background-image:none !important; color:#000000 !important; text-shadow:none !important; border-color:#000000 !important; }
+body.retro-dark a[href*="poe.com/youmakeai"] { background:#ffffff !important; background-image:none !important; color:#000000 !important; border:1px solid #ffffff !important; box-shadow:none !important; text-shadow:none !important; }
+
+/* GLOBAL BUTTONS/CARDS SWEEP (light): every button, anchor-button, pill, toggle, calibration control, card wrapper */
+body.retro-light footer, body.retro-light footer center, body.retro-light footer sub, body.retro-light footer h4, body.retro-light footer p, body.retro-light footer strong, body.retro-light #cc0, body.retro-light #btnArray, body.retro-light #calDock, body.retro-light #menuDropBody, body.retro-light .panel, body.retro-light .panelHead, body.retro-light .srow, body.retro-light .chatRow, body.retro-light .saveFullRow, body.retro-light .clipPresets, body.retro-light .clipRow, body.retro-light #poseStepBtns, body.retro-light #stopStepBtns, body.retro-light #stopAlignBtns, body.retro-light .speedPick, body.retro-light .flip-card-front, body.retro-light .flip-card-back, body.retro-light #chatLog .takeRow { background:#ffffff !important; background-image:none !important; color:#111111 !important; border-color:#000000 !important; box-shadow:none !important; text-shadow:none !important; }
+body.retro-light footer hr { border-color:#000000 !important; background:#000000 !important; background-image:none !important; box-shadow:none !important; }
+body.retro-light footer sub, body.retro-light footer h4, body.retro-light footer p, body.retro-light footer strong, body.retro-light #cc0, body.retro-light footer center { color:#111111 !important; }
+body.retro-light footer a, body.retro-light footer button, body.retro-light a.tile, body.retro-light a[href*="poe.com"], body.retro-light a[href*="youmake"], body.retro-light a[href*="privacy"], body.retro-light a[href*="policies"], body.retro-light a[href*="terms-of-use"], body.retro-light a[href*="tos"], body.retro-light a[href*="creativecommons"], body.retro-light [role="button"], body.retro-light .pill, body.retro-light .toggle, body.retro-light summary, body.retro-light #trackPopAutoLab, body.retro-light #builtInToggleLab, body.retro-light #shuffleToggleLab, body.retro-light #trackPopDeck button { background:#000000 !important; background-image:none !important; color:#ffffff !important; border:1px solid #000000 !important; box-shadow:none !important; text-shadow:none !important; }
+body.retro-light footer button a, body.retro-light footer a strong, body.retro-light footer a u, body.retro-light footer a sub, body.retro-light button a, body.retro-light button strong, body.retro-light button u, body.retro-light button em, body.retro-light button i, body.retro-light button span, body.retro-light button label, body.retro-light button output, body.retro-light #btnArray a.tile *, body.retro-light a[href*="poe.com"] *, body.retro-light a[href*="youmake"] *, body.retro-light .pill *, body.retro-light .live-pill *, body.retro-light .flip-btn *, body.retro-light .daw-pad *, body.retro-light summary * { background:transparent !important; background-image:none !important; color:#ffffff !important; border-color:#ffffff !important; box-shadow:none !important; text-shadow:none !important; }
+/* retro-light media stays full color: no svg/img filter or fill/stroke overrides */
+
+/* GLOBAL BUTTONS/CARDS SWEEP (dark): mirrored — every button, anchor-button, pill, toggle, calibration control, card wrapper */
+body.retro-dark footer, body.retro-dark footer center, body.retro-dark footer sub, body.retro-dark footer h4, body.retro-dark footer p, body.retro-dark footer strong, body.retro-dark #cc0, body.retro-dark #btnArray, body.retro-dark #calDock, body.retro-dark #menuDropBody, body.retro-dark .panel, body.retro-dark .panelHead, body.retro-dark .srow, body.retro-dark .chatRow, body.retro-dark .saveFullRow, body.retro-dark .clipPresets, body.retro-dark .clipRow, body.retro-dark #poseStepBtns, body.retro-dark #stopStepBtns, body.retro-dark #stopAlignBtns, body.retro-dark .speedPick, body.retro-dark .flip-card-front, body.retro-dark .flip-card-back, body.retro-dark #chatLog .takeRow { background:#000000 !important; background-image:none !important; color:#ffffff !important; border-color:#ffffff !important; box-shadow:none !important; text-shadow:none !important; }
+body.retro-dark footer hr { border-color:#ffffff !important; background:#ffffff !important; background-image:none !important; box-shadow:none !important; }
+body.retro-dark footer sub, body.retro-dark footer h4, body.retro-dark footer p, body.retro-dark footer strong, body.retro-dark #cc0, body.retro-dark footer center { color:#ffffff !important; }
+body.retro-dark footer a, body.retro-dark footer button, body.retro-dark a.tile, body.retro-dark a[href*="poe.com"], body.retro-dark a[href*="youmake"], body.retro-dark a[href*="privacy"], body.retro-dark a[href*="policies"], body.retro-dark a[href*="terms-of-use"], body.retro-dark a[href*="tos"], body.retro-dark a[href*="creativecommons"], body.retro-dark [role="button"], body.retro-dark .pill, body.retro-dark .toggle, body.retro-dark summary, body.retro-dark #trackPopAutoLab, body.retro-dark #builtInToggleLab, body.retro-dark #shuffleToggleLab, body.retro-dark #trackPopDeck button { background:#ffffff !important; background-image:none !important; color:#000000 !important; border:1px solid #ffffff !important; box-shadow:none !important; text-shadow:none !important; }
+body.retro-dark footer button a, body.retro-dark footer a strong, body.retro-dark footer a u, body.retro-dark footer a sub, body.retro-dark button a, body.retro-dark button strong, body.retro-dark button u, body.retro-dark button em, body.retro-dark button i, body.retro-dark button span, body.retro-dark button label, body.retro-dark button output, body.retro-dark #btnArray a.tile *, body.retro-dark a[href*="poe.com"] *, body.retro-dark a[href*="youmake"] *, body.retro-dark .pill *, body.retro-dark .live-pill *, body.retro-dark .flip-btn *, body.retro-dark .daw-pad *, body.retro-dark summary * { background:transparent !important; background-image:none !important; color:#000000 !important; border-color:#000000 !important; box-shadow:none !important; text-shadow:none !important; }
+/* retro-dark media stays full color: no svg/img filter or fill/stroke overrides */
+
+/* FOOTER INLINE-LINK OVERRIDES (light): beat #cc0/#helpTip ID rules so no invisible text */
+body.retro-light footer #cc0 a, body.retro-light #cc0 a, body.retro-light footer #helpTip a, body.retro-light footer p a, body.retro-light footer h4 a, body.retro-light footer sub a { background:#000000 !important; background-image:none !important; color:#ffffff !important; border:1px solid #000000 !important; box-shadow:none !important; text-shadow:none !important; }
+
+/* FOOTER INLINE-LINK OVERRIDES (dark): mirrored */
+body.retro-dark footer #cc0 a, body.retro-dark #cc0 a, body.retro-dark footer #helpTip a, body.retro-dark footer p a, body.retro-dark footer h4 a, body.retro-dark footer sub a { background:#ffffff !important; background-image:none !important; color:#000000 !important; border:1px solid #ffffff !important; box-shadow:none !important; text-shadow:none !important; }

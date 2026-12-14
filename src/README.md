@@ -4,25 +4,40 @@ Talk-back avatar: chat + sing + export + visitor custom mode. No quote rotation.
 
 - `main.pjs`: title + plugin imports only (quotes removed).
 - `index.html`: page structure only (canvas, buttons, panels, footer) + twenty
-  script tags + one stylesheet link. All code lives in `src/` (classic scripts
+  script tags + three stylesheet links. All code lives in `src/` (classic scripts
   sharing window globals, shipped comment-free — every note extracted verbatim
-  to `src/beta_assets/debrief.md`; load order bot → streaming → session → panels →
+  to `src/docs/debrief.md`; load order bot-core → avatar-bot → mascot-bot → streaming → session → panels →
   uploads → stopmotion → calibrate → mouth-sync → page → memory →
   proprietary_filter → voice →
   chat → glow-core → glow-orbs → glow-draw → glow-ui → glow-slots →
   glow-gestures → glow-frame):
-  - `src/session.js` — session stash + sweeps (photo/track stash, stop + work
+  - `src/js/session.js` — session stash + sweeps (photo/track stash, stop + work
     progress holds, blob-URL hold/release, ↩ Restore-row sync).
-  - `src/panels.js` — exclusive panels (show/home/back), parkOnPanel,
-    Mascot/Avatar mode + suite toggle, guides preference, cal dock offset.
-  - `src/uploads.js` — 🖼️ Upload Pic/s (Solo/Array pickers, audio hookup,
+  - `src/js/panels.js` — exclusive panels (show/home/back), parkOnPanel,
+    Mascot/Avatar mode + suite toggle, guides preference, cal dock offset,
+    Playlist Builder drawer (rows, queue, trim, Auto/Built-in, save/restore).
+  - `src/js/playlist.js` — Playlist transport deck (Row 2: ⏮ Back,
+    ⏭ Next, `#shuffleToggle` checkbox, icon-only Mute 🔊/🔇) + live countdown ticker. Owns the
+    queue-first advance order by wrapping `playlistNext`: checking Shuffle
+    Fisher-Yates shuffles the visible rows via `applyShuffleOrder()` (never
+    hides — `#builtInToggle` alone controls visibility), unchecking restores
+    canonical 01–10 order; Next/Back/Auto step sequentially through the
+    rendered screen order. Persists `sinfinite.shuffle.v1`; muted lip-sync is
+    kept alive by the mute-drive branch in `bot-core.js -> analyze()`.
+    24px circular speed cookie on Preview (inline SVG `×>>`/`×>>>`/`×>` vectors
+    cycling 1.0x → 1.5x → 2.0x, persisted, isolated via stopPropagation). Reads trim end bounds via
+    `clipBoundsForEl()`. Output safety: track switches never revoke a `blob:` URL
+    still referenced by a playlist entry (`releaseOrphanUrl()`), dead user URLs
+    re-hydrate from IndexedDB (`idbUserTrackGet()`), every load re-asserts
+    `song.muted = window.isMuted` and resumes a suspended `AudioContext`.
+  - `src/js/uploads.js` — 🖼️ Upload Pic/s (Solo/Array pickers, audio hookup,
     reset/remove, ↩ Restore + 🗑 Delete-last-session rows). Pose-set upload
     captures both seeds AFTER releasePoseSet (release clears them): parked
     Avatar morphs (non-pristine) → poseSeedMorphs, parked Mascot glow
     (mouth/eye/pink placed or extra orbs) → poseSeedGlow; kv prefills only
     fill frames still empty and the frame-0 live apply is skipped if the
     user parked since (dirtiness-guarded).
-  - `src/stopmotion.js` — pose engine + 🎞️ Stop Motion Creator grid,
+  - `src/js/stopmotion.js` — pose engine + 🎞️ Stop Motion Creator grid,
     decimal step-timer, beat-snap, per-frame orb swapping + photo Align,
     corner ⏭ skip, History card (👤 Use Avatar settings / 🤖 Use Mascot
     settings + newest-12 saved rows per suite, lock-guarded). Fresh Mascot
@@ -37,7 +52,7 @@ Talk-back avatar: chat + sing + export + visitor custom mode. No quote rotation.
     button) loads those points onto the current photo; photo loads and
     fresh saves flash the list gold (the save button when empty); the
     Morph-points note and Auto Make's closing note point at it. Each bundled mascot photo opens on
-    YOUR exact saved setup: src/mascot-pool-defaults.js bakes all 10 saved
+    YOUR exact saved setup: src/js/mascot-pool-defaults.js bakes all 10 saved
     pool layouts verbatim (visor, mouth incl. lip art, rainbow, eyes, pink,
     orbs) and showMascot + boot apply the photo's own baked layout before
     the async kv backfill (newer saves still win on top). The main-page
@@ -57,24 +72,28 @@ Talk-back avatar: chat + sing + export + visitor custom mode. No quote rotation.
     (history had a different lip on each of 8 photos — no consensus) and
     eyeSet stays true (history's false is a robot-mode artifact; false
     would hide human-mode eyes until touched).
-  - `src/calibrate.js` — morph card builder, ⧉ Replicate, card open/park/pop,
+  - `src/js/calibrate.js` — morph card builder, ⧉ Replicate, card open/park/pop,
     touch tips.
-  - `src/mouth-sync.js` — Lip Sync helpers (Fine-Tune card index, lip arrow)
+  - `src/js/mouth-sync.js` — Lip Sync helpers (Fine-Tune card index, lip arrow)
     + pointer/drag-pinch-twist gesture engine. (Robot mouth mirror
     `robotMouthDrive`, Mouth sets/Tint and pink-glob drag stay in
-    `src/glow-core.js` beside the glow renderer; photo Source/Delete-My-History
+    `src/js/glow-core.js` beside the glow renderer; photo Source/Delete-My-History
     wipe stay in their home files — see code headers.)
-  - `src/bot.js` — live canvas engine (audio graph, analyser, frame loop,
-    face warps, guides, glow, one-tick-per-frame orb clock).
-  - `src/streaming.js` — one-take song recorder (canvas+song capture,
+  - `src/js/bot-core.js` — shared state, Web Audio graph (`ensureGraph`,
+    analyser, frame loop), take/export hooks, voice backend.
+  - `src/js/avatar-bot.js` — human calibration coords, morph engine, avatar
+    rendering (`drawMorph`/`drawMorphs`, visemes, Fine-Tune).
+  - `src/js/mascot-bot.js` — mascot frames, EQ/eye/antenna glow, mascot
+    rendering (`drawMascotFx`, rotation), frame-loop kickoff.
+  - `src/js/streaming.js` — one-take song recorder (canvas+song capture,
     native MP4 where supported, 1 s timeslices, auto-download).
-  - `src/page.js` — slim main entry: main-screen bindings (sing button,
+  - `src/js/page.js` — slim main entry: main-screen bindings (sing button,
     how-to, back/finish buttons, mode pills) + boot calls.
-  - `src/voice.js` — Download AI Voice (Paradee neural TTS → MP3 preview,
+  - `src/js/voice.js` — Download AI Voice (Paradee neural TTS → MP3 preview,
     download, re-upload as track) + Make AI image (text-to-image → photo
     slot) panels and their exclusive toggles; chat/AI voice selectors share
     one synced voice.
-  - `src/chat.js` — talk-back chat with Si (the bot; DroidShane is the artist):
+  - `src/js/chat.js` — talk-back chat with Si (the bot; DroidShane is the artist):
     toggle panel, generateText persona (reads other bots' pasted words, chats
     back live), Paradee TTS through chatEl → same analyser so the mouth moves
     in sync, per-reply MP4/WebM takes with download links (recorder starts
@@ -82,13 +101,13 @@ Talk-back avatar: chat + sing + export + visitor custom mode. No quote rotation.
     dead-air tail so the ending isn't lost), greeting + wink. Opening Chat
     lands on the Avatar; guides follow the same flow as every other module
     (guides preference + round canvas 📍 dial — no forced hide, takes
-    hide while he talks and restore after per preference). A track row sits
+    hide while it talks and restore after per preference). A track row sits
     under the status line: ▶ Play current (same hardened play path as the
     canvas dial + Sing, label follows playback) / 🎵 Upload Audio (device
     picker, chat stays open) / 🎙️ Make AI voice (voice panel, 🔙 returns).
     Voice changer synced both ways with the AI voice maker (change one, all
     follow) + ⏹ Stop beside it; greeting is re-made if the voice changed.
-    The first hello is a fixed pre-rendered take (src/beta_assets/audio/chat-intro-kore.mp3)
+    The first hello is a fixed pre-rendered take (src/assets/audio/chat-intro-kore.mp3)
     for every voice, so it never needs generating; later replies generate as before.
     After the hello the shared voice pops back to Heart with a brief gold flash
     on the chat voice picker as a reminder.
@@ -101,21 +120,21 @@ Talk-back avatar: chat + sing + export + visitor custom mode. No quote rotation.
     no guides popup, no auto-play — straight back to chat.
     Chat follows the main 👤 Avatar / 🤖 Mascot mode; the hello plays
     automatically on open (no Say hi button).
-  - `src/glow-core.js`, `glow-orbs.js`, `glow-draw.js`, `glow-ui.js`,
+  - `src/js/glow-core.js`, `glow-orbs.js`, `glow-draw.js`, `glow-ui.js`,
     `glow-slots.js`, `glow-gestures.js`, `glow-frame.js` — the retired
     Robot-glow suite split seven ways (was one 104KB `legacy.js`): flags +
     tunables + mouth drive + colors; orb engine; soft-blend + human warps;
     cal bindings + orb list UI + resets; save spots; gesture engine;
-    first-frame paint + suite switch + legacyDrawFrame. `src/1strun_assets/lips/` holds
+    first-frame paint + suite switch + legacyDrawFrame. `src/assets/lips/` holds
     nine transparent neon lip-art PNGs (Line Pout … Pixel Wave) drawn over
     the robot mouth via the Lip art row (None = classic pill).
-  - `src/style.css` — all page CSS (dark/purple theme, buttons, panel).
+  - `src/styles/` — all page CSS in load order: `base.css` (resets, tokens, shell, stage, splash, calibration grid, responsive layout), `components.css` (pills, panels, menus, playlist drawer, trimmer, voice, modals, keyframes), `themes.css` (cosmic tokens + strict `retro-light`/`retro-dark` overrides, loads last).
   Classic scripts sharing window globals; cross-file calls are runtime-only.
   Details below (features described by file):
-- 1080×1080 live canvas (random `src/1strun_assets/mascot-*.jpg` pose each load +
+- 1080×1080 live canvas (random `src/assets/mascot/mascot-*.jpg` pose each load +
 - audio-reactive visor mouth, eye glow,
     antenna plasma, head groove). 💬 Chat sits in the 4th button slot.
-- `▶ Sing loaded audio` (`<audio src/1strun_assets/track.m4a>` + AudioContext analyser fft 2048,
+- `Playlist Builder` (was ▶ Sing loaded audio — one tap opens the DAW playlist drawer: 01–10 bundled tracks plus your saved 11+ device tracks with durations, USER pills and per-row ✕; drop audio files anywhere onto the drawer card or tap + Add Audio — every row has + Queue and ✂️ Trim pills into the waveform trimmer). Track source: `<audio src/assets/audio/fill_in_the_blank_Mastered.mp3>` + AudioContext analyser fft 2048,
     bass 20–150 Hz / vocals 300–3000 Hz; bot-fit calibration (see panel defaults).
 - `📥 Download Video`: one-take flow — records from the song's current spot
 -    (no forced rewind; restarts from 0 only if the song already ended), canvas
@@ -126,7 +145,7 @@ Talk-back avatar: chat + sing + export + visitor custom mode. No quote rotation.
     the button stays live as ⏹ Stop Take for the whole recording — tapping
     it ends the take early and downloads your clip so far. Otherwise a
     "keep this tab open and listen" note, auto-downloads
-    `DroidShane_Crazy_Remix_<timestamp>.mp4` (or `.webm`, bundled song, watermarked) or `userfiles_<timestamp>_useraudio.mp4` (or `.webm`, your own track, clean) at the end. No conversion step —
+    `DroidShane_Fill_In_The_Blank_<timestamp>.mp4` (or `DroidShane_Crazy_Remix_<timestamp>.mp4` when Crazy is loaded, or `.webm`, bundled song, watermarked) or `userfiles_<timestamp>_useraudio.mp4` (or `.webm`, your own track, clean) at the end. No conversion step —
     the file arrives ready to keep or upload elsewhere.
     Casual Sing/Stop just listens
     (no surprise downloads). Recorder runs on 1-second timeslices
@@ -143,18 +162,16 @@ Talk-back avatar: chat + sing + export + visitor custom mode. No quote rotation.
     is a local blob), fixed by a local upload; autoplay block → allow autoplay.
     A stall watchdog covers the silent case (hosted track only, 5s grace, once
     per track). Source map (measured live in the preview): bundled song =
-    hosted src/1strun_assets/track.m4a via the preview service worker — Range answered with
+    hosted src/assets/audio/fill_in_the_blank_Mastered.mp3 (primary; src/assets/audio/crazy-remix_mastered.mp3 is the Crazy alternate) via the preview service worker — Range answered with
     a full-file 200 (application/octet-stream, no accept-ranges), so strict
     browsers may refuse it or stall seeks; device uploads, TTS/chat speech and
     AI-voice previews are blob: URLs (no worker, no CORS, full seeking) and
     play everywhere; the neural-voice module + model are cross-origin fetches
-    (tracker-block exposed, untouched by media-range handling). Main-page
-    hello whistle: a catcall dip-then-climb (1600 down to 1200, one
-    continuous note stretching from the base of the peak up to ~1830 and
-    holding flat — ~0.55s total, playHelloWhistle in bot.js) fires once per
-    page open — immediately if audio runs, else on the first tap via
-    armHelloWhistle (autoplay-safe, 30s arming). Contour is original
-    synthesis, not a user sample.
+    (tracker-block exposed, untouched by media-range handling). Startup
+    whistle: the splash whistle in src/js/splash.js (throwaway AudioContext,
+    fires with the silhouette on load + first gesture) is the only intro
+    tone — the old main-page hello catcall (playHelloWhistle/armHelloWhistle
+    in bot.js) was removed 2026-12-12.
 - `🖼️ Upload Pic/s`: choose Solo (one image) or Array (several — a pose
 -    set that steps every 15s), then the revealed `🎵 Add your music` button
     for their track (browsers block auto-opened second dialogs). To take the
@@ -209,7 +226,7 @@ Talk-back avatar: chat + sing + export + visitor custom mode. No quote rotation.
 -    scrolling; Suite (👤/🤖) + ✏️ Edit photo rows jump straight to the
 -    calibrator, and tapping the preview does the same (only orb touches
 -    or an Edit button move you — suite taps never leave the card). Together: an AI
--    image gets an AI voice with zero user files. All in `src/voice.js`.
+-    image gets an AI voice with zero user files. All in `src/js/voice.js`.
 - `🤖 Mascot / 👤 Avatar` toggle (under the main buttons) — two separate
 -    editors, never mixed. Main first load is the Mascot robot with glow
 -    parked; everywhere else defaults to Avatar (chat included): opening
@@ -223,7 +240,7 @@ Talk-back avatar: chat + sing + export + visitor custom mode. No quote rotation.
 -    👤 Avatar opens the morph-orb editor: the 6 morph orbs on 5 generic
 -    cards (Point 1 drives two orbs that move as one; cards are NOT face
 -    parts — any card can park on eyes, hands, feet)
--    deform the picture — the bundled avatar photo (src/1strun_assets/avatar.jpg) until
+-    deform the picture — the bundled avatar photo (src/assets/branding/avatar.jpg) until
 -    you upload a photo or make an AI image — with no visor and no glows.
 -    Uploading a photo, making an AI image, or loading a pose set stays in
 -    whichever mode the toggle shows: Mascot keeps the visor + Robot-glow
@@ -348,7 +365,7 @@ Talk-back avatar: chat + sing + export + visitor custom mode. No quote rotation.
     then reloads fresh. It can't clear browser history, other sites' data,
     or anything on Perchance's servers.
     Nothing is hidden: no Feel/Mouth/Eyes/Orbs
-    sections anymore (old systems archived in `src/backup.old`).
+    sections anymore (old systems retired; legacy `backup.old` removed, Git history covers it).
     Touching the picture mid-song flashes the guides for 10 seconds so you
     can watch the grabbed point work, then they hide again on their own.
     Speed dial (canvas bottom-left, opposite the ⏭, always on): 1M + S8
@@ -388,8 +405,8 @@ Talk-back avatar: chat + sing + export + visitor custom mode. No quote rotation.
     Shrink/Stretch
     breathe with the beat; all motion scales with per-point Strength and
     follows one shared music clock and one shared beat, so the orbs move
-    together instead of sporadically. The bundled Avatar default (her photo)
-    ships parked on her features via herDemoMorphs (matched circles on the
+    together instead of sporadically. The bundled Avatar default (its photo)
+    ships parked on its features via herDemoMorphs (matched circles on the
     pair / brow tube / pyramid apex-up on the nose / saucer split +
     oval Fine-Tune on the mouth at baked tune (saucer str 5, Fine-Tune
     str 4) / circle pull at the neck bottom (mirror of the brow circle)),
@@ -468,7 +485,7 @@ Talk-back avatar: chat + sing + export + visitor custom mode. No quote rotation.
     uploaded. The one exception is 💾 saved orb layouts, which live in
     IndexedDB via kv-plugin (this device only, never uploaded). Entering
     Avatar always parks the default layout — saved points wait in history
-    until she taps one to restore them. Reload = bot defaults otherwise.
+    until those are tapped to restore them. Reload = bot defaults otherwise.
     Leaving the page revokes all blob
     URLs (photo, track, AI voice, takes, MP4 preview) and sweeps our
     storage namespace; the one sessionStorage key present belongs to the
@@ -492,7 +509,7 @@ Talk-back avatar: chat + sing + export + visitor custom mode. No quote rotation.
   - AI voice loads straight into the player: 🎵 Use as my track feeds the
     fresh MP3 through the normal audio-upload flow (stashed + restored like
     a device file); ⬇ Download MP3 stays for keeping the file. AI photos never play the bundled song:
-    using one clears src/1strun_assets/track.m4a to silence (a visitor's own track, if
+    using one clears src/assets/audio/fill_in_the_blank_Mastered.mp3 to silence (a visitor's own track, if
     already loaded, is kept), and Sing with no track says to add music
     instead of silently doing nothing. The Make-images panel carries the
     same audio trio as chat (▶ Play current / 🎵 Upload Audio / 🎙️ Make AI
@@ -511,32 +528,32 @@ Talk-back avatar: chat + sing + export + visitor custom mode. No quote rotation.
     purple audio button stays on offer through custom mode — "🎵 Use Audio"
     first, "🎵 Reupload Audio" once a device file plays (re-upload always
     available; reset hides both). syncTrackUI() owns all of it. The bundled
-    src/1strun_assets/track.m4a stays the global default for Upload Pic/s; on a fresh custom
+    src/assets/audio/fill_in_the_blank_Mastered.mp3 stays the global default for Upload Pic/s (src/assets/audio/crazy-remix_mastered.mp3 "Crazy (Remix)" is the alternate bundled track); on a fresh custom
     photo the audio button throbs ~10s (6 nudge pulses, then rests highlighted)
     until the first song play (photoNeedsPlay flag, cleared on song play /
     reset).
     Song-take downloads built on the bundled track burn in a bottom-center
-    credit — "Artist: DroidShane   Song: Crazy (Remix)" plus the
-    src/1strun_assets/watermark.png bot badge at 50% translucency, triple-sized (120px)
-    sticker overlapping the end of the line (drawExportWatermark in
-    bot.js, called from both frame loops; gated on EXPORT_SONG_TAKE, set only
-    by the streaming.js download flow, so chat voice replies stay clean and
+    credit — "Artist: DroidShane   Song: Fill In The Blank" (or "Crazy (Remix)" when Crazy is loaded) plus the
+    src/assets/branding/watermark.png bot badge at 50% translucency, triple-sized (120px)
+    sticker overlapping the end of the line (`bot-core.js -> drawExportWatermark`,
+    called from both frame loops; gated on EXPORT_SONG_TAKE, set only
+    by the `streaming.js` download flow, so chat voice replies stay clean and
     custom-track takes stay clean). Filenames: bundled =
-    `DroidShane_Crazy_Remix_<timestamp>.mp4`/`.webm`, custom =
+    `DroidShane_Fill_In_The_Blank_<timestamp>.mp4`/`_Crazy_Remix_` when Crazy is loaded/`.webm`, custom =
     `userfiles_<timestamp>_useraudio.mp4`/`.webm`, AI voice =
     `youmake_si_voice_<timestamp>.mp3`/`.wav`, chat reply videos =
     `youmake_si_voice_<kind>_<timestamp>.mp4`/`.webm`
     (`youmake_avatar_voice_…` in Avatar mode).
     Old systems (Feel/Mouth/Eyes/Glow-orbs panels + mouth/eye/orb warp math)
-    are archived in full in `src/backup.old` — restore from there if needed.
+    were archived in full (legacy `backup.old` removed; use Git history to restore if needed).
     Sing never
     hides the points: the song keeps playing while points stay draggable,
     so the live canvas is the real preview.
     Recording a WebM hides the points for a clean take (hideGuidesForTake)
     and puts them back afterwards (manual taps cancel the restore).
-- License line (page footer): page CODE is CC0 1.0; DroidShane character + "Crazy
+- License line (page footer): page CODE is CC0 1.0; DroidShane character + "Fill In The Blank" (+ "Crazy
     (Remix)" are NOT free — WebM download is personal-viewing only.
-- `🛡️ AI safety (same as Anime Gold Si)`: every AI word-path (chat replies, AI pictures from either card, AI voices, script writer, prompt polish, Auto demo) runs through the shared banned-words filter (`src/beta_assets/proprietary_filter/filter.js` — the word list is base64-encoded in a tucked-away file, never plain text): unsafe terms auto-replace with safe ones + a ⚠️ correction note, picture prompts finished as fully-clothed modest attire. The SFW disclaimer (AI can misread prompts — use at your discretion) sits on a 🛡️ SFW? button in each AI card + a Safety section in the tutorial. Parrot echo + device-voice live playback stay verbatim (your own words, no AI output).
+- `🛡️ AI safety (same as Anime Gold Si)`: every AI word-path (chat replies, AI pictures from either card, AI voices, script writer, prompt polish, Auto demo) runs through the shared banned-words filter (`src/assets/proprietary_filter/filter.js` — the word list is base64-encoded in a tucked-away file, never plain text): unsafe terms auto-replace with safe ones + a ⚠️ correction note, picture prompts finished as fully-clothed modest attire. The SFW disclaimer (AI can misread prompts — use at your discretion) sits on a 🛡️ SFW? button in each AI card + a Safety section in the tutorial. Parrot echo + device-voice live playback stay verbatim (your own words, no AI output).
 - `⬇ Download MP4` / MP4 conversion: REMOVED per user request — takes
     record native MP4/WebM directly, and anything else can be uploaded
     elsewhere for conversion. (`src/converter.js` deleted; the MP4 button,
@@ -548,12 +565,12 @@ Talk-back avatar: chat + sing + export + visitor custom mode. No quote rotation.
     .bootpulse intro on EVERY reload no matter what (unconditional —
     bypasses reduced-motion by owner request; Mascot's pulse still respects
     it) and both take a stronger same-hue glow while selected), Chat +
-    Sing loaded audio, Make AI image + Download AI Voice, Upload Pic/s +
-    Download Video (Sing is
-    primary: bold, purple→cyan gradient, glow, hover lift). Poe/YouTube
+    Playlist Builder, Make AI image + Download AI Voice, Upload Pic/s +
+    Download Video (all six share the one flat button style — no primary
+    gradient fill). Poe/YouTube
     links smaller (12px, dimmed, pushed down).
 - Canvas dials: ⏭ bottom-right steps the pose set; 0M/1M/…/9M bottom-left cycles motion speed (1M + S8 flow by default, 0M stills everything); round 📍 top-left flips the blob + orb indicators (📍 on, 🫆 greyed off) — on the main screen with no uploaded photo that corner is a 🖼️ button that opens 🖼️ Upload Pic/s instead; ▶/⏸/⏏ top-right is multi-sensing — ▶/⏸ plays/pauses the track (green glow while playing), and with no track loaded it shows ⏏ whose tap opens the media picker directly (same as 🎵 Use Audio; the "No Audio Loaded Yet" bubble is only the picker-missing fallback). All four pin to the stage corners across scroll/resize/panels. Three shrink tabs ride the stage edges (↔ left/right middle, ↕ bottom center): drag toward the canvas to shrink it down to 0.45× (steps 1/.8/.6/.45 — the old 0.3 step is gone because the corner dials touched the side tabs at that size), never past full size — but the bottom tab breaks the rule: pull it DOWN to zoom straight into the character up to 2× (mascot fills the screen edge-to-edge but never leaves it), push it up to shrink, tap to step down (tap while zoomed jumps back to full size). Tabs never touch anything: side tabs hide while zoomed past 1×, whenever the page is scrolled, while a modal is open, or while the canvas is off-screen (bottom tab hides with them when scrolled/modal/off-screen too); the track bubble nudges clear of any visible tab. All four corner dials re-pin to the resized frame. ✨ Auto Make rides top-center
-    (src/auto.js): one tap runs picture -> voice -> intro speech -> play menu —
+    (src/js/auto.js): one tap runs picture -> voice -> intro speech -> play menu —
     polishes the picture prompt (or a default face), generates + installs it
     with Avatar orbs parked at the global default tune (herDemoMorphs — re-parked
     as its own explicit step between voice and speech; since 11/28 that step
@@ -580,15 +597,15 @@ Talk-back avatar: chat + sing + export + visitor custom mode. No quote rotation.
 - Button animations are GPU-only: every attention keyframe (addMusicNudge, avatar/mascotBootPulse, btnShutGlow, robotGlowNudge, wipeArmPulse, modflash, lipArrowBob) animates transform + opacity only — no box-shadow/margin/background/positional keyframes, so no reflow/repaint flop. Static border-color highlights still mark the state. Reduced-motion disables them entirely.
 - Pose skip ⏭: a hovering button over the canvas bottom-right corner — one tap jumps to the next photo NOW and restarts the 15s song clock. Shows only when something cycles: the bundled mascot pool on main, or an uploaded multi-picture array (never on an empty front). New canvas upload button (#photoUploadBtn, same corner spot, mutually exclusive with ⏭): your lavender tile artwork as inline SVG (red double-arrows over the 4-pane window, 46×58, measured-pin positioning) — shows only on the Avatar front with no user photo loaded, and its tap opens 🖼️ Upload Pic/s. The 👤 Avatar pill itself never auto-pops the dialog.
 - 🎞️ Stop Motion Creator (verified live): sandbox panel for uploaded pose sets — thumbnail grid (tap any frame to jump), step-timer TEXT input in decimal seconds (15.00 default, down to 0.20 — verified 1.00s stepping 0→1→2→0 live on the track), beat-snap toggle (frame steps quantize to bass kicks, ≥0.45s apart — verified stepping on live kicks with the timer bypassed), and an Avatar/Mascot suite switch so the array drives in either editor with its guides. A 🎵 Load Your Audio row feeds the same track slot as Use Audio (label + current-track readout mirror it). Corner ⏭ stays the manual stepper in both suites. Each frame keeps its OWN orb spots: a fresh frame pastes your parked/history orb set (the photo's own saved slot wins when it has one; otherwise the default-start 1·1·2·2·3·4·5·6 set — never raw unparked defaults), then stepping swaps layouts per frame — verified live: paste 9-orb seed onto fresh frame, per-frame park 0.31/0.99 independence, raw-stored migration to 8, timer rotation snapshot+restore) plus its OWN photo align: Align mode drags that frame's photo under the parked indicators, pinch zooms it (verified +291px shift, 1.5× cover) — indicators stay parked, photos move. Both ride the session hold and 💾 Save keys per frame photo. Phase 1 playlist (spike, verified live): 🎵 Frame audio… assigns one audio clip to the current frame (session-only blob URL, 🔊 badge on the thumb); empty frames keep the last clip playing until a frame with a new clip (carry-forward search back with wrap); stepping onto a clip pauses the global song so two tracks never clash; only clip names ride the session hold (re-pick files after reload); locked frames refuse assigns/clears.
-- Robot mouth mirror (verified live): the visor LED pill in BOTH renderers (bundled-mascot frame + glow-suite legacyDrawFrame) now takes mouth poses + morph — viseme poses from the chat schedule like the lip splits (or a forced Pose: Auto/Open/Spread/Round/Purse/Closed/Rest), Corners (edge-bar fan + width sweep), Cross (top/bottom bar-energy balance), Inside (pill interior darkness), Feather (edge glow softness), Press (flatten-to-seal via one shared robotMouthDrive helper), Mouth height (pill taller/flatter, lip-art overlays scale with it). Mouth sets (Cyan Signal, Magenta Pop, Amber Bot, Lime Circuit, Ghost White, Red Alert) recolor edge/bar/fill + set the morph in one tap (Red Alert verified on the visor); Tint input re-hues live; the Pose row carries a live preview icon of the current lip shape (follows forced poses + Auto voice + Rainbow arc + Tint); Rainbow (last row: Off/Happy/Frown) arcs the bars AND the pill shell into a smile ∪ or frown ∩ over the live voice (verified: contained grin vs straight off) and persists per photo like Pose. Lip art row (under Mouth set: None + 9 transparent neon lips split from the user's sheet — Line Pout, Armor Plates, Grill Teeth, Waveform, Blade Smile, Visor Eye, LED Matrix, Razor Grin, Pixel Wave, in `src/1strun_assets/lips/`) draws the chosen art over the mouth instead of the pill in all three robot renderers (voice-scaled height, MROT-tilted, MEDGE glow; verified Waveform on main + Visor Eye in the glow suite, UI change-event wiring verified, all 9 load at native pixels) and persists per photo in glow slots like Pose. All persisted per photo in glow slots with input sync (round-trip verified). The pink antenna glob drags on the picture like any other indicator (PINK dashed guide ring; spot rides cover/drift/zoom + photo Align, saved per photo, ↺ Positions parks it back).
-- `src/`: `bot.js`, `streaming.js`, `session.js`, `panels.js`, `uploads.js`,
-    `mascot-pool-defaults.js`, `stopmotion.js`, `calibrate.js`, `mouth-vignette.js`, `mouth-sync.js`, `page.js`, `memory.js`,
-    `beta_assets/proprietary_filter/filter.js` (encoded banned-words safety filter + SFW disclosure wiring),
-    `voice.js`, `chat.js`, `glow-core.js`, `glow-orbs.js`, `glow-draw.js`,
-    `glow-ui.js`, `glow-slots.js`, `glow-gestures.js`, `glow-frame.js`,
-    `chat.js`, `style.css`, `1strun_assets/mascot-1..10.jpg` (mascot poses, cycled in order),
-    `1strun_assets/avatar.jpg` (avatar default),
-    `1strun_assets/track.m4a` (2:37.3), this README, `src/beta_assets/debrief.md` (Part 1: pinned pre-strip
+- Robot mouth mirror (verified live): the visor LED pill in BOTH renderers (bundled-mascot frame + glow-suite legacyDrawFrame) now takes mouth poses + morph — viseme poses from the chat schedule like the lip splits (or a forced Pose: Auto/Open/Spread/Round/Purse/Closed/Rest), Corners (edge-bar fan + width sweep), Cross (top/bottom bar-energy balance), Inside (pill interior darkness), Feather (edge glow softness), Press (flatten-to-seal via one shared robotMouthDrive helper), Mouth height (pill taller/flatter, lip-art overlays scale with it). Mouth sets (Cyan Signal, Magenta Pop, Amber Bot, Lime Circuit, Ghost White, Red Alert) recolor edge/bar/fill + set the morph in one tap (Red Alert verified on the visor); Tint input re-hues live; the Pose row carries a live preview icon of the current lip shape (follows forced poses + Auto voice + Rainbow arc + Tint); Rainbow (last row: Off/Happy/Frown) arcs the bars AND the pill shell into a smile ∪ or frown ∩ over the live voice (verified: contained grin vs straight off) and persists per photo like Pose. Lip art row (under Mouth set: None + 9 transparent neon lips split from the user's sheet — Line Pout, Armor Plates, Grill Teeth, Waveform, Blade Smile, Visor Eye, LED Matrix, Razor Grin, Pixel Wave, in `src/assets/lips/`) draws the chosen art over the mouth instead of the pill in all three robot renderers (voice-scaled height, MROT-tilted, MEDGE glow; verified Waveform on main + Visor Eye in the glow suite, UI change-event wiring verified, all 9 load at native pixels) and persists per photo in glow slots like Pose. All persisted per photo in glow slots with input sync (round-trip verified). The pink antenna glob drags on the picture like any other indicator (PINK dashed guide ring; spot rides cover/drift/zoom + photo Align, saved per photo, ↺ Positions parks it back).
+- `src/`: `js/bot-core.js`, `js/avatar-bot.js`, `js/mascot-bot.js`, `js/streaming.js`, `js/session.js`, `js/panels.js`, `js/uploads.js`,
+    `js/mascot-pool-defaults.js`, `js/stopmotion.js`, `js/calibrate.js`, `js/mouth-vignette.js`, `js/mouth-sync.js`, `js/page.js`, `js/memory.js`,
+    `assets/proprietary_filter/filter.js` (encoded banned-words safety filter + SFW disclosure wiring),
+    `js/voice.js`, `js/chat.js`, `js/glow-core.js`, `js/glow-orbs.js`, `js/glow-draw.js`,
+    `js/glow-ui.js`, `js/glow-slots.js`, `js/glow-gestures.js`, `js/glow-frame.js`,
+    `js/chat.js`, `styles/base.css` + `styles/components.css` + `styles/themes.css` (loaded in that order; themes last), `assets/mascot/mascot-1..10.jpg` (mascot poses, cycled in order),
+    `assets/branding/avatar.jpg` (avatar default),
+    `assets/audio/fill_in_the_blank_Mastered.mp3` (primary default) + `assets/audio/crazy-remix_mastered.mp3` (Crazy alternate, 2:37.3; replaced `track.m4a` 2026-12-12), this README, `src/docs/debrief.md` (Part 1: pinned pre-strip
     comment archive; Part 2: live comment extract + tutorial copy + main.pjs —
     read-in-one-place, code untouched),
     archived handoff notes.

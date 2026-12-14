@@ -1,7 +1,7 @@
 var RETRO_THEME_KEY = "sinfinite.retroTheme.v2";
 var RETRO_THEME_OLD_KEY = "sinfinite.retroTheme.v1";
 var RETRO_STATES = ["default", "light", "dark"];
-var RETRO_LABELS = { "default": "◐ Retro", "light": "◑ Invert", "dark": "○ Original" };
+var RETRO_LABELS = { "default": "◐ Retro", "light": "◑ Invert", "dark": "◯ Original" };
 function retroThemeState() {
 try {
 if (document.body.classList.contains("retro-dark")) return "dark";
@@ -122,6 +122,13 @@ try { syncRetroBtn(); } catch (eS) {}
 try { repinCanvasUI(); } catch (eRP0) {}
 try {
 window.addEventListener("scroll", function () { try { positionRetroBtn(); } catch (e) {} }, { passive: true });
-window.addEventListener("resize", function () { try { positionRetroBtn(); } catch (e) {} });
+window.addEventListener("resize", function () { try { positionRetroBtn(); syncRetroBtn(); } catch (e) {} });
+if (window.visualViewport) window.visualViewport.addEventListener("resize", function () { try { positionRetroBtn(); } catch (e) {} });
 } catch (eL) {}
+try { setInterval(function () { try { positionRetroBtn(); } catch (e) {} }, 1500); } catch (eI) {}
+try {
+if (document.readyState === "complete") { try { repinCanvasUI(); } catch (eRL) {} }
+else window.addEventListener("load", function () { try { repinCanvasUI(); } catch (eRL2) {} });
+setTimeout(function () { try { repinCanvasUI(); } catch (eRT) {} }, 800);
+} catch (eL2) {}
 })();

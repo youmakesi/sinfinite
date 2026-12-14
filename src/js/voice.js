@@ -1471,3 +1471,4 @@ if (img) { img.src = url; img.hidden = false; }
 var use = document.getElementById("aiUsePicBtn");
 if (use) use.hidden = false;
 })();
+

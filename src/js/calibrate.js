@@ -581,3 +581,4 @@ function stagePoint(e) {
 var r = stage.getBoundingClientRect();
 return { x: (e.clientX - r.left) / r.width * W, y: (e.clientY - r.top) / r.height * H };
 }
+

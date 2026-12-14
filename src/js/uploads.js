@@ -623,3 +623,4 @@ return;
 try { if (!confirm("Clear your photo and points setup and go Back to Main?")) return; } catch (e) {}
 try { resetToMainDefault(); } catch (eR) {}
 });
+

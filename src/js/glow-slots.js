@@ -489,3 +489,4 @@ try { if (typeof backfillMascotPool === "function" && typeof mascotIdx === "numb
 try { if ((typeof kvStore === "function") && !kvStore() && tries < 10) { tries++; setTimeout(boot, 1000); } } catch (e) {}
 })();
 })();
+

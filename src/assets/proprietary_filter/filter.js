@@ -100,3 +100,4 @@ for (var k = 0; k < all.length; k++) { try { all[k].hidden = true; } catch (e) {
 } catch (e) {}
 }
 try { initSfwTips(); } catch (e) {}
+

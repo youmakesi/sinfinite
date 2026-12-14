@@ -361,3 +361,4 @@ if (typeof setAvatarMode === "function") setAvatarMode(glow, { keepPanel: true }
 });
 try { syncPhotoStyleUI(); } catch (e) {}
 })();
+

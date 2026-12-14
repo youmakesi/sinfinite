@@ -190,3 +190,4 @@ function getCachedOpaqueVignette(mouthSource, featherPct, skinRgb) {
 function invalidateMouthVignetteCache() {
   try { _mouthVignCache.key = null; _mouthVignCache.canvas = null; } catch (e) {}
 }
+

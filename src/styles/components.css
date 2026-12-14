@@ -1311,3 +1311,4 @@ select { width:100%; background:#100a20; color:#fff; border:1px solid #6d4bd0; b
 #stopPanel .srow:has(#stopClipTrimBtn) { grid-template-columns:78px 1fr auto; }
 
 #stopClipOut { overflow:hidden; text-overflow:ellipsis; white-space:nowrap; max-width:130px; }
+

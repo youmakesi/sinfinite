@@ -2482,3 +2482,4 @@ try { if (clipTrim.open && clipTrim.previewing && !clipTrim.srcIsFrame) { clipTr
 }
 try { if (typeof wireClipTrimmer === "function") wireClipTrimmer(); } catch (eW0) {}
 try { if (typeof syncClipOut === "function") syncClipOut(); } catch (eS0) {}
+

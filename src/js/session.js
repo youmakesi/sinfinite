@@ -688,3 +688,4 @@ try { note("↩ Last session photo back" + (photos.length > 1 ? " (" + photos.le
 return true;
 } catch (e) { try { note("Couldn't restore that photo."); } catch (e2) {} return false; }
 }
+

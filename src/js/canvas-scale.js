@@ -211,3 +211,4 @@ try { window.addEventListener("scroll", function () { try { positionScaleTabs();
 try { window.addEventListener("resize", function () { try { syncTitleH(); } catch (eT) {} try { refreshCanvasScale(); } catch (eR) {} }); } catch (e) {}
 try { if (window.visualViewport) window.visualViewport.addEventListener("resize", function () { try { syncTitleH(); } catch (eT2) {} try { refreshCanvasScale(); } catch (eV) {} }); } catch (e) {}
 })();
+

@@ -474,3 +474,4 @@ try { autoProgHide(); } catch (eH3) {}
 try { autoClearSpot(); } catch (eC3) {}
 try { autoLockHide(); } catch (eL3) {}
 })();
+

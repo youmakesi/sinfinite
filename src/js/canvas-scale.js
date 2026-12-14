@@ -125,7 +125,6 @@ if (!r || r.width < 10) { hideAll(); return; }
 if (tabsModalOpen()) { hideAll(); return; }
 var vh = 500;
 try { vh = window.innerHeight || 500; } catch (eV) {}
-if (r.bottom < 80 || r.top > vh - 80) { hideAll(); return; }
 var showSides = true;
 try { if (typeof canvasScale === "number" && canvasScale > 1.02) showSides = false; } catch (eZ) {}
 if (r.height < 150) showSides = false;
@@ -139,9 +138,7 @@ try { tuck = (typeof canvasScale === "number" && canvasScale > 1.02) ? 18 : 0; }
 function pin(el, x, y) {
 try {
 x = Math.min(window.innerWidth - 20, Math.max(20, x));
-y = Math.min(window.innerHeight - 16, Math.max(16, y));
-el.style.left = Math.round(x) + "px";
-el.style.top = Math.round(y) + "px";
+sfPlace(el, x, y);
 } catch (e) {}
 }
 if (L) pin(L, r.left + tuck, my);

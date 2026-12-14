@@ -1,3 +1,27 @@
+/* Canvas overlay anchoring. Overlay controls are positioned from the stage rect. When the stage scrolls with
+   the page they are placed in document coordinates (position:absolute) so they scroll with the canvas; when the stage
+   is sticky or fixed (desktop grid, calibrating/chatting/mini-pin) they stay position:fixed in viewport coordinates
+   so they stay glued to the pinned stage. */
+function sfOverlayMode() {
+try {
+var st = document.getElementById("stage");
+var p = st ? (window.getComputedStyle(st).position || "") : "";
+if (p === "sticky" || p === "fixed" || p === "-webkit-sticky") return { fixed: true, dx: 0, dy: 0 };
+} catch (e) {}
+var sx = 0, sy = 0;
+try { sx = window.pageXOffset || document.documentElement.scrollLeft || 0; sy = window.pageYOffset || document.documentElement.scrollTop || 0; } catch (e2) {}
+return { fixed: false, dx: sx, dy: sy };
+}
+function sfPlace(el, x, y, frac) {
+try {
+var m = sfOverlayMode();
+if (el.style.position !== (m.fixed ? "" : "absolute")) el.style.position = m.fixed ? "" : "absolute";
+var nx = x + m.dx, ny = y + m.dy;
+el.style.left = (frac ? Math.round(nx * 10) / 10 : Math.round(nx)) + "px";
+el.style.top = Math.round(ny) + "px";
+return m;
+} catch (e) {}
+}
 var stage = document.getElementById("stage");
 var ctx = stage.getContext("2d");
 var song = document.getElementById("songEl");

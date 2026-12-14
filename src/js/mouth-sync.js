@@ -34,8 +34,8 @@ try { ax = MORPHS[ai].x; ay = MORPHS[ai].y; } catch (e) {}
 try { dx = (typeof curDX === "number") ? curDX * 0.4 : 0; dy = (typeof curDY === "number") ? curDY * 0.4 : 0; } catch (e2) {}
 var sx = r.left + (ax * W + dx) / W * r.width;
 var sy = r.top + (ay * H + dy) / H * r.height;
-b.style.left = Math.min(window.innerWidth - 70, Math.max(70, sx)) + "px";
-b.style.top = Math.max(64, sy - 86) + "px";
+var lm = sfPlace(b, Math.min(window.innerWidth - 70, Math.max(70, sx)), sy - 86);
+try { if (lm && parseFloat(b.style.top) < 64) b.style.top = "64px"; } catch (eLT) {}
 } catch (e) {}
 }
 function maybeShowLipArrow() {

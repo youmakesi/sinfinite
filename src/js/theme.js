@@ -78,7 +78,6 @@ var bh = 34;
 try { bh = Math.max(30, b.offsetHeight || 34); } catch (eH) {}
 var gy = r.bottom - 14;
 var y = gy - 2 - bh;
-y = Math.min(window.innerHeight - bh - 4, Math.max(4, y));
 /* center on the stage's real horizontal center (the viewport center only matches it
    when the stage sits in the middle of the viewport) */
 var scx = r.left + r.width / 2;
@@ -89,8 +88,7 @@ var cbr = cbEl.getBoundingClientRect();
 scx -= cbr.left + (cbEl.clientLeft || 0);
 }
 } catch (eCB) {}
-b.style.left = (Math.round(scx * 10) / 10) + "px";
-b.style.top = Math.round(y) + "px";
+sfPlace(b, scx, y, true);
 b.style.transform = "translateX(-50%)";
 try { b.style.whiteSpace = "nowrap"; } catch (eW) {}
 } catch (e) {}

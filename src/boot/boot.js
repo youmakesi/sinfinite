@@ -2,7 +2,7 @@
    Used by both the GitHub Pages index.html and the thin Perchance loader. */
 (function () {
   "use strict";
-  var VERSION = "20261214f";
+  var VERSION = "20261214g";
   var PAGES_HOST = "youmakesi.github.io";
   var PAGES_PREFIX = "/sinfinite/";
   var PAGES_URL = "https://youmakesi.github.io/sinfinite/";
@@ -45,6 +45,7 @@
     "src/js/auto.js",
     "src/js/theme.js",
     "src/js/splash.js",
+    "src/js/overlay-anchor.js",
     "src/js/help-tips.js"
   ];
 

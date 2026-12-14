@@ -1048,9 +1048,7 @@ if (!r || r.width < 10) return;
 var s = 44, m = 10;
 var x = r.right - s - m, y = r.top + m;
 x = Math.min(window.innerWidth - s - 4, Math.max(4, x));
-y = Math.min(window.innerHeight - s - 4, Math.max(4, y));
-b.style.left = Math.round(x) + "px";
-b.style.top = Math.round(y) + "px";
+sfPlace(b, x, y);
 } catch (e) {}
 }
 function syncTrackBtn() {
@@ -2675,9 +2673,7 @@ if (!r || r.width < 10) return;
 var s = 44, m = 10;
 var x = r.left + m, y = r.top + m;
 x = Math.min(window.innerWidth - s - 4, Math.max(4, x));
-y = Math.min(window.innerHeight - s - 4, Math.max(4, y));
-b.style.left = Math.round(x) + "px";
-b.style.top = Math.round(y) + "px";
+sfPlace(b, x, y);
 } catch (e) {}
 }
 
@@ -2700,9 +2696,7 @@ if (!r || r.width < 10) return;
 var s = 44, m = 10;
 var x = r.left + m, y = r.top + m;
 x = Math.min(window.innerWidth - s - 4, Math.max(4, x));
-y = Math.min(window.innerHeight - s - 4, Math.max(4, y));
-b.style.left = Math.round(x) + "px";
-b.style.top = Math.round(y) + "px";
+sfPlace(b, x, y);
 } catch (e) {}
 }
 function syncGuidesBtn() {

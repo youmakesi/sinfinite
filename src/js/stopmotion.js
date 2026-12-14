@@ -1223,22 +1223,18 @@ if (!r || r.width < 10) return;
 var s = 33, m = 10, gap = 6;
 var x = r.right - s - m, y = r.bottom - s - m;
 x = Math.min(window.innerWidth - s - 4, Math.max(4, x));
-y = Math.min(window.innerHeight - s - 4, Math.max(4, y));
-b.style.left = Math.round(x) + "px";
-b.style.top = Math.round(y) + "px";
+sfPlace(b, x, y);
 try {
 var pb = document.getElementById("poseBackBtn");
 if (pb && !pb.hidden) {
 var x2 = Math.min(window.innerWidth - s - 4, Math.max(4, x - s - gap));
-pb.style.left = Math.round(x2) + "px";
-pb.style.top = Math.round(y) + "px";
+sfPlace(pb, x2, y);
 }
 } catch (eB) {}
 try {
 var ps = document.getElementById("pauseBtn");
 if (ps && !ps.hidden) {
-ps.style.left = Math.round(x) + "px";
-ps.style.top = Math.round(Math.min(window.innerHeight - s - 4, Math.max(4, y - s - gap))) + "px";
+sfPlace(ps, x, y - s - gap);
 }
 } catch (eP) {}
 try { if (typeof positionChatCorner === "function") positionChatCorner(); } catch (eC) {}
@@ -1273,9 +1269,7 @@ var m = 10, bw = 46, bh = 58;
 try { if (b.offsetWidth > 4) bw = b.offsetWidth; if (b.offsetHeight > 4) bh = b.offsetHeight; } catch (eM) {}
 var x = r.right - bw - m, y = r.bottom - bh - m;
 x = Math.min(window.innerWidth - bw - 4, Math.max(4, x));
-y = Math.min(window.innerHeight - bh - 4, Math.max(4, y));
-b.style.left = Math.round(x) + "px";
-b.style.top = Math.round(y) + "px";
+sfPlace(b, x, y);
 } catch (e) {}
 }
 function syncPhotoUploadBtn() {
@@ -1320,16 +1314,14 @@ if (multi) {
 var px = r.right - 33 - m - 33 - gap;
 try {
 var pb = document.getElementById("poseBackBtn");
-if (pb && !pb.hidden && pb.style.left) px = parseFloat(pb.style.left) || px;
+if (pb && !pb.hidden) { var pbr = pb.getBoundingClientRect(); if (pbr && pbr.width > 0) px = pbr.left; }
 } catch (eP) {}
 x = px - bw - gap;
 } else {
 x = r.right - bw - m;
 }
 x = Math.min(window.innerWidth - bw - 4, Math.max(4, x));
-y = Math.min(window.innerHeight - bh - 4, Math.max(4, y));
-b.style.left = Math.round(x) + "px";
-b.style.top = Math.round(y) + "px";
+sfPlace(b, x, y);
 } catch (e) {}
 }
 function syncChatCorner() {
@@ -1557,22 +1549,18 @@ if (!r || r.width < 10) return;
 var s = 33, m = 10, gap = 6;
 var x = r.left + m, y = r.bottom - s - m;
 x = Math.min(window.innerWidth - s - 4, Math.max(4, x));
-y = Math.min(window.innerHeight - s - 4, Math.max(4, y));
-b.style.left = Math.round(x) + "px";
-b.style.top = Math.round(y) + "px";
+sfPlace(b, x, y);
 try {
 var sb = document.getElementById("speedBackBtn");
 if (sb && !sb.hidden) {
 var x2 = Math.min(window.innerWidth - s - 4, Math.max(4, x + s + gap));
-sb.style.left = Math.round(x2) + "px";
-sb.style.top = Math.round(y) + "px";
+sfPlace(sb, x2, y);
 }
 } catch (eB) {}
 try {
 var sw = document.getElementById("swayBtn");
 if (sw && !sw.hidden) {
-sw.style.left = Math.round(x) + "px";
-sw.style.top = Math.round(Math.min(window.innerHeight - s - 4, Math.max(4, y - s - gap))) + "px";
+sfPlace(sw, x, y - s - gap);
 }
 } catch (eS) {}
 } catch (e) {}

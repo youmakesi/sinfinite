@@ -83,9 +83,7 @@ try { bw = Math.max(110, b.offsetWidth || 150); } catch (eM) {}
 try { bh = Math.max(30, b.offsetHeight || 34); } catch (eH) {}
 var x = r.left + (r.width - bw) / 2, y = r.top + 8;
 x = Math.min(window.innerWidth - bw - 4, Math.max(4, x));
-y = Math.min(window.innerHeight - bh - 4, Math.max(4, y));
-b.style.left = Math.round(x) + "px";
-b.style.top = Math.round(y) + "px";
+sfPlace(b, x, y);
 try { positionAutoProg(); } catch (eP2) {}
 } catch (e) {}
 }
@@ -99,8 +97,7 @@ var w = 300;
 try { w = Math.min(window.innerWidth - 16, Math.max(180, p.offsetWidth || 300)); } catch (eW) {}
 var x = r.left + (r.width - w) / 2;
 x = Math.min(window.innerWidth - w - 8, Math.max(8, x));
-p.style.left = Math.round(x) + "px";
-p.style.top = Math.round(r.bottom + 6) + "px";
+sfPlace(p, x, r.bottom + 6);
 p.style.maxWidth = Math.min(window.innerWidth - 16, 340) + "px";
 } catch (e) {}
 }

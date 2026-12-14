@@ -5,8 +5,7 @@ var s = document.getElementById("splashSilo"), st = document.getElementById("sta
 if (!s || !st) return;
 var r = st.getBoundingClientRect();
 if (!r || r.width < 10) return;
-s.style.left = Math.round(r.left) + "px";
-s.style.top = Math.round(r.top) + "px";
+sfPlace(s, r.left, r.top);
 s.style.width = Math.round(r.width) + "px";
 s.style.height = Math.round(r.height) + "px";
 } catch (e) {}

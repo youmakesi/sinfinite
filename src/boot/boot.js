@@ -2,7 +2,7 @@
    Used by both the GitHub Pages index.html and the thin Perchance loader. */
 (function () {
   "use strict";
-  var VERSION = "20261214b";
+  var VERSION = "20261214c";
   var PAGES_HOST = "youmakesi.github.io";
   var PAGES_PREFIX = "/sinfinite/";
   var PAGES_URL = "https://youmakesi.github.io/sinfinite/";
@@ -107,6 +107,12 @@
   function rebase(html) {
     return BASE ? html.replace(/(\s(?:src|href)=")src\//g, "$1" + BASE + "src/") : html;
   }
+  /* Media served from Pages is cross-origin inside the Perchance iframe. Without CORS mode the
+     Web Audio graph (createMediaElementSource) outputs silence, so request media with CORS.
+     Pages sends Access-Control-Allow-Origin: *, and on Pages the files are same-origin anyway. */
+  function corsMedia(html) {
+    return html.replace(/<(audio|video)\b(?![^>]*\scrossorigin[\s=>])/gi, '<$1 crossorigin="anonymous"');
+  }
   function loadCss(p) {
     return new Promise(function (res) {
       var l = document.createElement("link");
@@ -128,9 +134,9 @@
   var appP = getText("src/partials/app.html");
   var footP = getText("src/partials/footer.html");
   Promise.all(STYLES.map(loadCss)).then(function () { return appP; }).then(function (html) {
-    document.body.insertAdjacentHTML("beforeend", rebase(html));
+    document.body.insertAdjacentHTML("beforeend", rebase(corsMedia(html)));
     return SCRIPTS.reduce(function (chain, p) { return chain.then(function () { return loadJs(p); }); }, Promise.resolve());
   }).then(function () { return footP; }).then(function (html) {
-    document.body.insertAdjacentHTML("beforeend", rebase(html));
+    document.body.insertAdjacentHTML("beforeend", rebase(corsMedia(html)));
   }).catch(function (e) { try { console.error("Sinfinite boot failed", e); } catch (e2) {} });
 })();

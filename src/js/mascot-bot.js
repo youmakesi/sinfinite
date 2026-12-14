@@ -1,4 +1,5 @@
 var robot = new Image();
+try { robot.crossOrigin = "anonymous"; } catch (eCO) {}
 var ready = false;
 robot.onload = function () { ready = true; try { buildRobotDark(); } catch (eBDH) {} };
 
@@ -31,7 +32,7 @@ robot.src = mascotSrc;
 
 function preloadHeavyMedia() {
 try {
-MASCOT_IMAGES.forEach(function (s) { try { if (s === mascotSrc) return; var im = new Image(); im.src = s; } catch (e) {} });
+MASCOT_IMAGES.forEach(function (s) { try { if (s === mascotSrc) return; var im = new Image(); try { im.crossOrigin = "anonymous"; } catch (eCO) {} im.src = s; } catch (e) {} });
 } catch (e) {}
 try { if (typeof watermarkDecal !== "undefined" && watermarkDecal && !watermarkDecal.src) watermarkDecal.src = ((window.SINFINITE_BASE||"")+"src/assets/branding/watermark.png"); } catch (e) {}
 }

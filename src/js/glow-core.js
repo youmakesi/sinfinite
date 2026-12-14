@@ -115,6 +115,7 @@ var src = "";
 for (var i = 0; i < LIPARTS.length; i++) if (LIPARTS[i].id === id) src = LIPARTS[i].src;
 if (!src) return null;
 var im = new Image();
+try { im.crossOrigin = "anonymous"; } catch (eCO) {}
 try { im.decoding = "async"; } catch (eD) {}
 im.src = src;
 _lipArtCache[id] = im;

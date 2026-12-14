@@ -2,7 +2,7 @@
    Used by both the GitHub Pages index.html and the thin Perchance loader. */
 (function () {
   "use strict";
-  var VERSION = "20261214c";
+  var VERSION = "20261214d";
   var PAGES_HOST = "youmakesi.github.io";
   var PAGES_PREFIX = "/sinfinite/";
   var PAGES_URL = "https://youmakesi.github.io/sinfinite/";
@@ -131,12 +131,38 @@
     });
   }
 
+  /* The original single file ran every script as soon as it was parsed, so the page never showed an
+     un-scripted state. Loading from files takes longer (especially from Perchance), so keep the page
+     invisible until the last script has run; otherwise the splash image and unpositioned controls
+     flash at their natural, full size. A timeout always reveals the page. */
+  var hide = document.createElement("style");
+  hide.id = "sfBootHide";
+  hide.textContent = "body>*:not(script):not(link):not(style){opacity:0!important}";
+  document.head.appendChild(hide);
+  function reveal() {
+    try { if (hide.parentNode) hide.parentNode.removeChild(hide); } catch (e) {}
+  }
+  var revealTimer = setTimeout(reveal, 20000);
+
+  /* download everything in parallel while styles and the app partial load */
+  SCRIPTS.forEach(function (p) {
+    try {
+      var l = document.createElement("link");
+      l.rel = "preload"; l.as = "script"; l.href = u(p);
+      document.head.appendChild(l);
+    } catch (e) {}
+  });
+
   var appP = getText("src/partials/app.html");
   var footP = getText("src/partials/footer.html");
   Promise.all(STYLES.map(loadCss)).then(function () { return appP; }).then(function (html) {
     document.body.insertAdjacentHTML("beforeend", rebase(corsMedia(html)));
-    return SCRIPTS.reduce(function (chain, p) { return chain.then(function () { return loadJs(p); }); }, Promise.resolve());
+    /* script elements added with async=false download in parallel but execute in list order */
+    return Promise.all(SCRIPTS.map(loadJs));
   }).then(function () { return footP; }).then(function (html) {
     document.body.insertAdjacentHTML("beforeend", rebase(corsMedia(html)));
-  }).catch(function (e) { try { console.error("Sinfinite boot failed", e); } catch (e2) {} });
+  }).catch(function (e) { try { console.error("Sinfinite boot failed", e); } catch (e2) {} }).then(function () {
+    clearTimeout(revealTimer);
+    try { requestAnimationFrame(function () { requestAnimationFrame(reveal); }); } catch (e) { reveal(); }
+  });
 })();

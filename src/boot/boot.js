@@ -162,6 +162,12 @@
     return Promise.all(SCRIPTS.map(loadJs));
   }).then(function () { return footP; }).then(function (html) {
     document.body.insertAdjacentHTML("beforeend", rebase(corsMedia(html)));
+    /* the footer lives in the Perchance HTML panel; move it below the app, above the GitHub badge */
+    try {
+      var pf = document.querySelector("body > footer");
+      var gb = document.getElementById("ghBadge");
+      if (pf) { if (gb) document.body.insertBefore(pf, gb); else document.body.appendChild(pf); }
+    } catch (e) {}
   }).catch(function (e) { try { console.error("Sinfinite boot failed", e); } catch (e2) {} }).then(function () {
     clearTimeout(revealTimer);
     try { requestAnimationFrame(function () { requestAnimationFrame(reveal); }); } catch (e) { reveal(); }

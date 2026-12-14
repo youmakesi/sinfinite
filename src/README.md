@@ -3,7 +3,16 @@
 Talk-back avatar: chat + sing + export + visitor custom mode. No quote rotation.
 
 - `main.pjs`: title + plugin imports only (quotes removed).
-- `index.html`: single-file page (structure + all CSS in `<style>` + all JS in `<script>` blocks, in former load order bot-core → avatar-bot → … → help-tips). Split `src/js/` + `src/styles/` files were inlined back per owner request 2026-12-14 — `src/assets/` (audio/branding/lips/mascot/video/filter) still ships as files. Old split map kept below for reference:
+- `index.html` (repository root): Pages entry shell. It holds only a `<script>` tag for `src/boot/boot.js?v=...`.
+- Perchance HTML panel: exactly one line, the loader script tag for `https://youmakesi.github.io/sinfinite/src/boot/boot.js?v=...`.
+- `src/boot/boot.js`: shared boot loader for both hosts. It runs the host gate (only `youmakesi.github.io/sinfinite/` and the `perchance.org` slug `sinfinite` are allowed), sets `window.SINFINITE_BASE` (empty on Pages, the Pages URL on Perchance), loads the stylesheets, injects `src/partials/app.html`, loads the 31 scripts in the original order (bot-core, avatar-bot, ... help-tips), then injects `src/partials/footer.html`. The page stays hidden until the scripts have run. `VERSION` in this file, the `?v=` in `index.html`, and the `?v=` in the Perchance loader line must match and be bumped on every change.
+- `src/partials/app.html`: page markup (header, canvas, buttons, panels, audio/video elements), with no scripts or styles.
+- `src/partials/footer.html`: footer markup, injected after the scripts.
+- `src/styles/`: all page CSS in load order: `boot.css` (first paint), `base.css`, `components.css`, `themes.css`.
+- `src/js/`: the classic scripts, sharing window globals. `src/assets/proprietary_filter/filter.js` loads between `memory.js` and `voice.js`.
+- `src/assets/`: media kept as files: `audio/`, `branding/`, `lips/`, `mascot/`, `video/`, `proprietary_filter/`. Audio, video and canvas images are requested with `crossorigin="anonymous"` so they work inside Perchance.
+- `src/docs/`: debrief and how-to notes.
+- Module map (kept for reference):
   - `src/js/session.js` — session stash + sweeps (photo/track stash, stop + work
     progress holds, blob-URL hold/release, ↩ Restore-row sync).
   - `src/js/panels.js` — exclusive panels (show/home/back), parkOnPanel,
@@ -544,8 +553,7 @@ Talk-back avatar: chat + sing + export + visitor custom mode. No quote rotation.
     so the live canvas is the real preview.
     Recording a WebM hides the points for a clean take (hideGuidesForTake)
     and puts them back afterwards (manual taps cancel the restore).
-- License line (page footer): page CODE is CC0 1.0; DroidShane character + "Fill In The Blank" (+ "Crazy
-    (Remix)" are NOT free — WebM download is personal-viewing only.
+- License line (page footer): Code is open-source under the MIT License. The DroidShane / Mascot Si™ artwork, brand trade dress, and all music tracks in the playlist are original works of DroidShane / YouMake AI and are not free to reuse. Exported WebM videos are for personal viewing only—do not re-upload the mascot, app, or music as your own.
 - `🛡️ AI safety (same as Anime Gold Si)`: every AI word-path (chat replies, AI pictures from either card, AI voices, script writer, prompt polish, Auto demo) runs through the shared banned-words filter (`src/assets/proprietary_filter/filter.js` — the word list is base64-encoded in a tucked-away file, never plain text): unsafe terms auto-replace with safe ones + a ⚠️ correction note, picture prompts finished as fully-clothed modest attire. The SFW disclaimer (AI can misread prompts — use at your discretion) sits on a 🛡️ SFW? button in each AI card + a Safety section in the tutorial. Parrot echo + device-voice live playback stay verbatim (your own words, no AI output).
 - `⬇ Download MP4` / MP4 conversion: REMOVED per user request — takes
     record native MP4/WebM directly, and anything else can be uploaded

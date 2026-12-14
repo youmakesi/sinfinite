@@ -1311,4 +1311,7 @@ select { width:100%; background:#100a20; color:#fff; border:1px solid #6d4bd0; b
 #stopPanel .srow:has(#stopClipTrimBtn) { grid-template-columns:78px 1fr auto; }
 
 #stopClipOut { overflow:hidden; text-overflow:ellipsis; white-space:nowrap; max-width:130px; }
-
+#ghBadge { position:fixed; left:10px; bottom:10px; z-index:39; width:32px; height:32px; display:flex; align-items:center; justify-content:center; border-radius:50%; color:#efe9ff; background:rgba(23,16,42,.78); border:1px solid rgba(167,139,250,.55); box-shadow:0 2px 10px rgba(0,0,0,.45); opacity:.8; text-decoration:none; }
+#ghBadge:hover, #ghBadge:focus-visible { opacity:1; }
+body.retro-light #ghBadge { color:#000; background:#fff; border-color:#000; }
+@media (max-width:899px) { #ghBadge { left:4px; bottom:auto; top:414px; width:30px; height:30px; } }

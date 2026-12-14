@@ -3,14 +3,7 @@
 Talk-back avatar: chat + sing + export + visitor custom mode. No quote rotation.
 
 - `main.pjs`: title + plugin imports only (quotes removed).
-- `index.html`: page structure only (canvas, buttons, panels, footer) + twenty
-  script tags + three stylesheet links. All code lives in `src/` (classic scripts
-  sharing window globals, shipped comment-free — every note extracted verbatim
-  to `src/docs/debrief.md`; load order bot-core → avatar-bot → mascot-bot → streaming → session → panels →
-  uploads → stopmotion → calibrate → mouth-sync → page → memory →
-  proprietary_filter → voice →
-  chat → glow-core → glow-orbs → glow-draw → glow-ui → glow-slots →
-  glow-gestures → glow-frame):
+- `index.html`: single-file page (structure + all CSS in `<style>` + all JS in `<script>` blocks, in former load order bot-core → avatar-bot → … → help-tips). Split `src/js/` + `src/styles/` files were inlined back per owner request 2026-12-14 — `src/assets/` (audio/branding/lips/mascot/video/filter) still ships as files. Old split map kept below for reference:
   - `src/js/session.js` — session stash + sweeps (photo/track stash, stop + work
     progress holds, blob-URL hold/release, ↩ Restore-row sync).
   - `src/js/panels.js` — exclusive panels (show/home/back), parkOnPanel,

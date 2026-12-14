@@ -2,7 +2,7 @@ var robot = new Image();
 var ready = false;
 robot.onload = function () { ready = true; try { buildRobotDark(); } catch (eBDH) {} };
 
-var MASCOT_IMAGES = ["src/assets/mascot/mascot-1.jpg", "src/assets/mascot/mascot-2.jpg", "src/assets/mascot/mascot-3.jpg", "src/assets/mascot/mascot-4.jpg", "src/assets/mascot/mascot-5.jpg", "src/assets/mascot/mascot-6.jpg", "src/assets/mascot/mascot-7.jpg", "src/assets/mascot/mascot-8.jpg", "src/assets/mascot/mascot-9.jpg", "src/assets/mascot/mascot-10.jpg"];
+var MASCOT_IMAGES = [((window.SINFINITE_BASE||"")+"src/assets/mascot/mascot-1.jpg"), ((window.SINFINITE_BASE||"")+"src/assets/mascot/mascot-2.jpg"), ((window.SINFINITE_BASE||"")+"src/assets/mascot/mascot-3.jpg"), ((window.SINFINITE_BASE||"")+"src/assets/mascot/mascot-4.jpg"), ((window.SINFINITE_BASE||"")+"src/assets/mascot/mascot-5.jpg"), ((window.SINFINITE_BASE||"")+"src/assets/mascot/mascot-6.jpg"), ((window.SINFINITE_BASE||"")+"src/assets/mascot/mascot-7.jpg"), ((window.SINFINITE_BASE||"")+"src/assets/mascot/mascot-8.jpg"), ((window.SINFINITE_BASE||"")+"src/assets/mascot/mascot-9.jpg"), ((window.SINFINITE_BASE||"")+"src/assets/mascot/mascot-10.jpg")];
 var MASCOT_LS_KEY = "mascotPoseIdx";
 function mascotStoredIdx() {
 try {
@@ -33,7 +33,7 @@ function preloadHeavyMedia() {
 try {
 MASCOT_IMAGES.forEach(function (s) { try { if (s === mascotSrc) return; var im = new Image(); im.src = s; } catch (e) {} });
 } catch (e) {}
-try { if (typeof watermarkDecal !== "undefined" && watermarkDecal && !watermarkDecal.src) watermarkDecal.src = "src/assets/branding/watermark.png"; } catch (e) {}
+try { if (typeof watermarkDecal !== "undefined" && watermarkDecal && !watermarkDecal.src) watermarkDecal.src = ((window.SINFINITE_BASE||"")+"src/assets/branding/watermark.png"); } catch (e) {}
 }
 try {
 if ("requestIdleCallback" in window) requestIdleCallback(function () { preloadHeavyMedia(); }, { timeout: 9000 });

@@ -585,15 +585,15 @@ var __rMid = 0;
 try { __rMid = (typeof mascotIdx === "number" && mascotIdx >= 0) ? mascotIdx : 0; } catch (eMI) {}
 if (typeof showMascot === "function" && typeof MASCOT_IMAGES !== "undefined" && MASCOT_IMAGES && MASCOT_IMAGES.length) { showMascot(__rMid); }
 else if (typeof resetMascotPhoto === "function") { resetMascotPhoto(); }
-else { try { robot.src = "src/assets/mascot/mascot-1.jpg"; } catch (eM2) {} }
-} catch (eM) { try { robot.src = "src/assets/mascot/mascot-1.jpg"; } catch (eM2) {} }
+else { try { robot.src = ((window.SINFINITE_BASE||"")+"src/assets/mascot/mascot-1.jpg"); } catch (eM2) {} }
+} catch (eM) { try { robot.src = ((window.SINFINITE_BASE||"")+"src/assets/mascot/mascot-1.jpg"); } catch (eM2) {} }
 try { if (typeof setPhotoSource === "function") setPhotoSource("creator-mascot"); } catch (eS) {}
-} catch (e) { try { robot.src = "src/assets/mascot/mascot-1.jpg"; } catch (e2) {} }
+} catch (e) { try { robot.src = ((window.SINFINITE_BASE||"")+"src/assets/mascot/mascot-1.jpg"); } catch (e2) {} }
 customMode = false;
 
 try { setAvatarMode(false, { keepPanel: true }); } catch (e) { try { avatarMode = false; try { MODE = "mascot"; } catch (eM) {} } catch (e2) {} }
 ensureGraph();
-try { song.src = (typeof BUNDLED_PRIMARY_SRC !== "undefined") ? BUNDLED_PRIMARY_SRC : "src/assets/audio/fill_in_the_blank_Mastered.mp3"; } catch (eS) { song.src = "src/assets/audio/fill_in_the_blank_Mastered.mp3"; }
+try { song.src = (typeof BUNDLED_PRIMARY_SRC !== "undefined") ? BUNDLED_PRIMARY_SRC : ((window.SINFINITE_BASE||"")+"src/assets/audio/fill_in_the_blank_Mastered.mp3"); } catch (eS) { song.src = ((window.SINFINITE_BASE||"")+"src/assets/audio/fill_in_the_blank_Mastered.mp3"); }
 try { var pidx = 0; try { if (typeof playlistIdxFor === "function" && typeof BUNDLED_PRIMARY_SRC !== "undefined") pidx = playlistIdxFor(BUNDLED_PRIMARY_SRC); } catch (ePI) {} playlistPos = (pidx >= 0) ? pidx : 0; trackQueue = []; } catch (ePQ) {}
 try { if (typeof savePlaylistState === "function") savePlaylistState(); } catch (ePS) {}
 try { bundledFallbackTried = false; } catch (eFB) {}

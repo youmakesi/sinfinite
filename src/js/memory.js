@@ -384,7 +384,7 @@ if (applyMorphs(liveMorphs) && !quiet) { try { note("↩ Loaded " + (s.name || "
 var avatarDefaultHash = null, avatarDefaultHashPending = null;
 (function () {
 try {
-avatarDefaultHashPending = fetch("src/assets/branding/avatar.jpg").then(function (r) { return r.arrayBuffer(); }).then(function (buf) {
+avatarDefaultHashPending = fetch(((window.SINFINITE_BASE||"")+"src/assets/branding/avatar.jpg")).then(function (r) { return r.arrayBuffer(); }).then(function (buf) {
 var u8 = new Uint8Array(buf), sz = u8.length;
 var head = u8.subarray(0, 65536), tail = u8.subarray(Math.max(0, sz - 65536));
 var s = head.length + ":" + tail.length + ":";
@@ -398,7 +398,7 @@ return avatarDefaultHash;
 })();
 
 function enterAvatarDefault() {
-try { if (typeof robot !== "undefined") robot.src = "src/assets/branding/avatar.jpg"; } catch (e) {}
+try { if (typeof robot !== "undefined") robot.src = ((window.SINFINITE_BASE||"")+"src/assets/branding/avatar.jpg"); } catch (e) {}
 var applyIt = function () {
 try {
 currentPhotoHash = avatarDefaultHash || "avatar-default";

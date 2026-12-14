@@ -97,15 +97,15 @@ return "rgba(" + c[0] + "," + c[1] + "," + c[2] + "," + Math.max(0, Math.min(1, 
 var MLIP = "none";
 var LIPARTS = [
 {id: "none", n: "None (pill only)", src: ""},
-{id: "lip1", n: "1 · Line Pout", src: "src/assets/lips/lip-1-line-pout.png"},
-{id: "lip2", n: "2 · Armor Plates", src: "src/assets/lips/lip-2-armor-top.png"},
-{id: "lip3", n: "3 · Grill Teeth", src: "src/assets/lips/lip-3-grill-teeth.png"},
-{id: "lip4", n: "4 · Waveform", src: "src/assets/lips/lip-4-waveform.png"},
-{id: "lip5", n: "5 · Blade Smile", src: "src/assets/lips/lip-5-blade-smile.png"},
-{id: "lip6", n: "6 · Visor Eye", src: "src/assets/lips/lip-6-visor-eye.png"},
-{id: "lip7", n: "7 · LED Matrix", src: "src/assets/lips/lip-7-led-matrix.png"},
-{id: "lip8", n: "8 · Razor Grin", src: "src/assets/lips/lip-8-razor-grin.png"},
-{id: "lip9", n: "9 · Pixel Wave", src: "src/assets/lips/lip-9-pixel-wave.png"}
+{id: "lip1", n: "1 · Line Pout", src: ((window.SINFINITE_BASE||"")+"src/assets/lips/lip-1-line-pout.png")},
+{id: "lip2", n: "2 · Armor Plates", src: ((window.SINFINITE_BASE||"")+"src/assets/lips/lip-2-armor-top.png")},
+{id: "lip3", n: "3 · Grill Teeth", src: ((window.SINFINITE_BASE||"")+"src/assets/lips/lip-3-grill-teeth.png")},
+{id: "lip4", n: "4 · Waveform", src: ((window.SINFINITE_BASE||"")+"src/assets/lips/lip-4-waveform.png")},
+{id: "lip5", n: "5 · Blade Smile", src: ((window.SINFINITE_BASE||"")+"src/assets/lips/lip-5-blade-smile.png")},
+{id: "lip6", n: "6 · Visor Eye", src: ((window.SINFINITE_BASE||"")+"src/assets/lips/lip-6-visor-eye.png")},
+{id: "lip7", n: "7 · LED Matrix", src: ((window.SINFINITE_BASE||"")+"src/assets/lips/lip-7-led-matrix.png")},
+{id: "lip8", n: "8 · Razor Grin", src: ((window.SINFINITE_BASE||"")+"src/assets/lips/lip-8-razor-grin.png")},
+{id: "lip9", n: "9 · Pixel Wave", src: ((window.SINFINITE_BASE||"")+"src/assets/lips/lip-9-pixel-wave.png")}
 ];
 var _lipArtCache = {};
 function lipArtImg(id) {

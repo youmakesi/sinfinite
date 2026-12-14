@@ -1372,7 +1372,7 @@ try {
 if (typeof which === "number" && isFinite(which) && typeof BUNDLED_PLAYLIST !== "undefined" && BUNDLED_PLAYLIST[which]) src = BUNDLED_PLAYLIST[which].src;
 else if (which === "crazy" && typeof BUNDLED_ALT_SRC !== "undefined") src = BUNDLED_ALT_SRC;
 } catch (eS) {}
-try { if (typeof BUNDLED_PRIMARY_SRC === "undefined") src = "src/assets/audio/fill_in_the_blank_Mastered.mp3"; } catch (eS2) {}
+try { if (typeof BUNDLED_PRIMARY_SRC === "undefined") src = ((window.SINFINITE_BASE||"")+"src/assets/audio/fill_in_the_blank_Mastered.mp3"); } catch (eS2) {}
 song.src = src;
 try { song.load(); } catch (eL) {}
 try { if (typeof syncTrackUI === "function") syncTrackUI(); } catch (eT) {}
@@ -2419,7 +2419,7 @@ bundledFallbackTried = true;
 var wantCur = cur;
 var wantGen = 0;
 try { wantGen = (typeof bundledFallbackGen === "number") ? bundledFallbackGen : 0; } catch (eG) {}
-var fetchUrl = "src/assets/audio/fill_in_the_blank_Mastered.mp3";
+var fetchUrl = ((window.SINFINITE_BASE||"")+"src/assets/audio/fill_in_the_blank_Mastered.mp3");
 try { var fi0 = playlistIdxFor(cur); if (fi0 >= 0) fetchUrl = BUNDLED_PLAYLIST[fi0].src; } catch (eFI0) {}
 var getBuf = function () {
 try { if (bundledWarmBuf && bundledWarmBuf.byteLength && typeof bundledWarmUrl === "string" && bundledWarmUrl === fetchUrl) return Promise.resolve(bundledWarmBuf); } catch (eW) {}
@@ -2482,12 +2482,12 @@ if (typeof bundledFallbackUrl !== "undefined" && bundledFallbackUrl) return;
 if (bundledWarmBuf && bundledWarmBuf.byteLength) return;
 if (bundledWarmRunning) return;
 bundledWarmRunning = true;
-fetch("src/assets/audio/fill_in_the_blank_Mastered.mp3").then(function (r) {
+fetch(((window.SINFINITE_BASE||"")+"src/assets/audio/fill_in_the_blank_Mastered.mp3")).then(function (r) {
 if (!r || !r.ok) throw new Error("http " + (r && r.status));
 return r.arrayBuffer();
 }).then(function (buf) {
 try { if (buf && buf.byteLength) bundledWarmBuf = buf; } catch (e) {}
-try { bundledWarmUrl = "src/assets/audio/fill_in_the_blank_Mastered.mp3"; } catch (eWU2) {}
+try { bundledWarmUrl = ((window.SINFINITE_BASE||"")+"src/assets/audio/fill_in_the_blank_Mastered.mp3"); } catch (eWU2) {}
 }).catch(function () {}).then(function () { try { bundledWarmRunning = false; } catch (e) {} });
 } catch (e) { try { bundledWarmRunning = false; } catch (e2) {} }
 }

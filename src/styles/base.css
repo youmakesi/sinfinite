@@ -62,7 +62,7 @@ body.chatting #chatPanel { margin-top:15px; }
 
 #mp4Preview { width:min(calc(100vw - 32px), 289px); }
 
-#splashSilo { position:fixed; z-index:40; margin:0; padding:0; border-radius:20px; overflow:hidden; background:#ffffff; pointer-events:none; opacity:1; transition:opacity 1s ease; box-shadow:0 0 0 1px #d0d0d0; }
+#splashSilo { position:fixed; z-index:40; margin:0; padding:0; border-radius:20px; overflow:hidden; background:#ffffff; pointer-events:none; opacity:1; box-shadow:0 0 0 1px #d0d0d0; }
 
 #splashSilo[hidden] { display:none; }
 

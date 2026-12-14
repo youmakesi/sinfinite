@@ -50,8 +50,8 @@ setTimeout(function () {
 try {
 var s = document.getElementById("splashSilo");
 if (!s || splashDone) return;
-try { s.style.opacity = "0"; } catch (eO) {}
-setTimeout(function () { try { s.hidden = true; splashDone = true; } catch (eH) {} }, 1100);
+/* no fade: jump straight from the intro image to the mascot at 3s */
+try { s.hidden = true; splashDone = true; } catch (eH) {}
 } catch (e) {}
 }, 3000);
 } catch (eT) {}

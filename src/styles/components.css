@@ -1315,3 +1315,16 @@ select { width:100%; background:#100a20; color:#fff; border:1px solid #6d4bd0; b
 #ghBadge:hover, #ghBadge:focus-visible { opacity:1; }
 body.retro-light #ghBadge { color:#000; background:#fff; border-color:#000; }
 @media (max-width:899px) { #ghBadge { left:4px; bottom:auto; top:414px; width:30px; height:30px; } }
+
+/* thin store buttons at the top of the Playlist Builder */
+#trackPopStores { flex:0 0 auto; display:flex; flex-wrap:wrap; align-items:center; gap:4px; width:100%; min-width:0; box-sizing:border-box; }
+#trackPopStores .storeBtn { flex:1 1 0; min-width:0; box-sizing:border-box; display:inline-flex; align-items:center; justify-content:center; height:24px; min-height:24px; padding:0 6px; border-radius:999px; border:1px solid #6d4bd0; background:#2a1b52; color:#fff; font-size:11px; font-weight:700; line-height:1; letter-spacing:.01em; text-decoration:none; white-space:nowrap; overflow:hidden; text-overflow:ellipsis; }
+#trackPopStores .storeSpotify { border-color:#1db954; }
+#trackPopStores .storeYtm { border-color:#ff0033; }
+#trackPopStores .storeItunes { border-color:#fa57c1; }
+#trackPopStores .storeAmazon { border-color:#25d1da; }
+#trackPopStores .storeBtn:hover, #trackPopStores .storeBtn:focus-visible { background:#3a2670; }
+#trackPopStores .storeBtn:active { background:rgba(167,139,250,.35); }
+@media (max-width:340px) { #trackPopStores .storeBtn { flex:1 1 40%; } }
+body.retro-light #trackPopStores .storeBtn { background:#ffffff !important; color:#111111 !important; border-color:#000000 !important; }
+body.retro-dark #trackPopStores .storeBtn { background:#000000 !important; color:#ffffff !important; border-color:#ffffff !important; }

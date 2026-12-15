@@ -362,6 +362,25 @@ plDeckHookSong();
 try { setInterval(plDeckTick, 250); } catch (eI) {}
 try { setInterval(function () { plDeckHookSong(); plDeckSyncDeck(); }, 2000); } catch (eI2) {}
 
+/* ---------- Store buttons at the top of the Playlist Builder ----------
+   PLACEHOLDER LINKS for the album "Sinfinite" by DroidShane (not live yet).
+   Swap each value for the real album URL when the album is released.
+   The hrefs in src/partials/app.html (#trackPopStores) are the fallback and should match. */
+var SINFINITE_STORE_LINKS = {
+  spotify: "https://open.spotify.com/artist/62P0PtjqQStlYZIOFr9r1v",            /* DroidShane artist page */
+  youtubeMusic: "https://music.youtube.com/channel/UCTWX0uYqVnrQdDyZGr6idpQ",    /* DroidShane artist page */
+  itunes: "https://music.apple.com/us/artist/droidshane/6836955732",            /* DroidShane artist page (iTunes / Apple Music) */
+  amazonMusic: "https://music.amazon.com/search/DroidShane+Sinfinite"           /* search page, no artist page found */
+};
+try {
+  var storeBtns = document.querySelectorAll("#trackPopStores a[data-store]");
+  for (var sbi = 0; sbi < storeBtns.length; sbi++) {
+    var sbKey = storeBtns[sbi].getAttribute("data-store");
+    if (SINFINITE_STORE_LINKS[sbKey]) storeBtns[sbi].setAttribute("href", SINFINITE_STORE_LINKS[sbKey]);
+  }
+  window.SINFINITE_STORE_LINKS = SINFINITE_STORE_LINKS;
+} catch (eSB) {}
+
 } catch (eOuter) {}
 })();
 

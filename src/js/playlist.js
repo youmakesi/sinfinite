@@ -370,7 +370,7 @@ var SINFINITE_STORE_LINKS = {
   spotify: "https://open.spotify.com/artist/62P0PtjqQStlYZIOFr9r1v",            /* DroidShane artist page */
   youtubeMusic: "https://music.youtube.com/channel/UCTWX0uYqVnrQdDyZGr6idpQ",    /* DroidShane artist page */
   itunes: "https://music.apple.com/us/artist/droidshane/6836955732",            /* DroidShane artist page (iTunes / Apple Music) */
-  amazonMusic: "https://music.amazon.com/search/DroidShane+Sinfinite"           /* search page, no artist page found */
+  amazonMusic: "https://music.amazon.com/artists/B0HS981FMQ"           /* artist page */
 };
 try {
   var storeBtns = document.querySelectorAll("#trackPopStores a[data-store]");

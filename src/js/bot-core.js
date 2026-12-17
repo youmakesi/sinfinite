@@ -406,7 +406,7 @@ ctx.beginPath(); ctx.arc(x, y, r, 0, Math.PI * 2); ctx.fill();
 function frame() {
 analyze();
 
-try { if (typeof EXPORT_SONG_TAKE === "undefined" || !EXPORT_SONG_TAKE) { if (typeof legacyDrawFrame === "function" && legacyDrawFrame()) { requestAnimationFrame(frame); return; } } } catch (e) {}
+try { if (typeof legacyDrawFrame === "function" && legacyDrawFrame()) { requestAnimationFrame(frame); return; } } catch (e) {} /* takes render through the same glow renderer as the preview, so parked eye/mouth/orb spots never jump to the hardcoded mascot spots mid-take */
 var t = performance.now() / 1000;
 
 var spd = 1;

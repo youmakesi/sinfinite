@@ -367,7 +367,7 @@ try { setInterval(function () { plDeckHookSong(); plDeckSyncDeck(); }, 2000); } 
    Swap each value for the real album URL when the album is released.
    The hrefs in src/partials/app.html (#trackPopStores) are the fallback and should match. */
 var SINFINITE_STORE_LINKS = {
-  spotify: "https://open.spotify.com/artist/62P0PtjqQStlYZIOFr9r1v",            /* DroidShane artist page */
+  spotify: "https://open.spotify.com/album/0X1xvgvO9hxesqiUWPwrdE",             /* Sinfinite album on Spotify */
   youtubeMusic: "https://music.youtube.com/channel/UCTWX0uYqVnrQdDyZGr6idpQ",    /* DroidShane artist page */
   itunes: "https://music.apple.com/us/artist/droidshane/6836955732",            /* DroidShane artist page (iTunes / Apple Music) */
   amazonMusic: "https://music.amazon.com/artists/B0HS981FMQ"           /* artist page */

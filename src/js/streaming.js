@@ -299,24 +299,22 @@ try { mediaRecorder.start(); } catch (e) {}
 
 var tailT = null;
 var tailIv = null;
-function stopTakeSoon() {
+function stopTakeSoon(hardEnd) {
 if (!mediaRecorder || mediaRecorder.state !== "recording") return;
 if (tailT) return;
+var hard = (hardEnd === true);
 var t0s = 0;
 try { t0s = performance.now(); } catch (eT0s) {}
  tailIv = setInterval(function () {
  try {
- if (typeof analyser !== "undefined" && analyser && typeof td !== "undefined" && td) {
- analyser.getByteTimeDomainData(td);
- var pks = 0;
- for (var qs = 0; qs < td.length; qs += 9) { var vs2 = Math.abs(td[qs] - 128) / 128; if (vs2 > pks) pks = vs2; }
- if (pks > 0.03) t0s = performance.now();
- }
+  var intended = false;
+  try { var fa = document.getElementById("frameAudioEl"); if (fa && !fa.paused && !fa.ended) intended = true; } catch (eFa) {}
+  if (intended && !hard) t0s = performance.now();
  } catch (ePs) {}
  var els = 0;
  try { els = performance.now() - t0s; } catch (eEs) {}
- // 3s tail padding so the last words are never clipped
- if (els > 3000) {
+ // ~1s flush after the intended audio stops (or after a trim end) so the encoder tail survives, but unrelated audio afterwards is not captured or allowed to extend the take
+ if (els > 1200) {
  try { clearInterval(tailIv); } catch (eCis) {}
  tailIv = null;
  try { clearTimeout(tailT); } catch (eCts) {}
@@ -325,13 +323,14 @@ try { t0s = performance.now(); } catch (eT0s) {}
  try { if (mediaRecorder && mediaRecorder.state === "recording") mediaRecorder.stop(); } catch (eSt) {}
  }
  }, 150);
+ // Safety cap only - the rule above normally ends the take. Audio can legitimately keep playing long past a song pause (frame clips when a pose step pauses the song, long yell tails), so this must never cut a take that is still audibly playing.
  tailT = setTimeout(function () {
  tailT = null;
  try { if (tailIv) clearInterval(tailIv); } catch (eCi2) {}
  tailIv = null;
  try { try { mediaRecorder.requestData(); } catch (eRq3) {} } catch (eRq4) {}
  try { if (mediaRecorder && mediaRecorder.state === "recording") mediaRecorder.stop(); } catch (e) {}
- }, 6500);
+ }, 120000);
 }
 song.addEventListener("pause", stopTakeSoon);
 song.addEventListener("ended", stopTakeSoon);
@@ -510,7 +509,7 @@ try { t = song.currentTime || 0; } catch (eCT) { return; }
  try { song.pause(); } catch (ePX) {}
  // 3s tail padding on trimmed takes too — let the recorder run on
  // silence so encoder latency can't eat the last word.
- try { if (typeof stopTakeSoon === "function") stopTakeSoon(); else if (typeof mediaRecorder !== "undefined" && mediaRecorder && mediaRecorder.state === "recording") { var _padT = null; try { _padT = setTimeout(function () { try { try { mediaRecorder.requestData(); } catch (eRQW2) {} } catch (e2) {} try { if (mediaRecorder && mediaRecorder.state === "recording") mediaRecorder.stop(); } catch (eSTW2) {} }, 3000); } catch (ePT) { try { mediaRecorder.requestData(); } catch (eRQW) {} try { mediaRecorder.stop(); } catch (eSTW) {} } } } catch (eMRW) {}
+ try { if (typeof stopTakeSoon === "function") stopTakeSoon(true); else if (typeof mediaRecorder !== "undefined" && mediaRecorder && mediaRecorder.state === "recording") { var _padT = null; try { _padT = setTimeout(function () { try { try { mediaRecorder.requestData(); } catch (eRQW2) {} } catch (e2) {} try { if (mediaRecorder && mediaRecorder.state === "recording") mediaRecorder.stop(); } catch (eSTW2) {} }, 3000); } catch (ePT) { try { mediaRecorder.requestData(); } catch (eRQW) {} try { mediaRecorder.stop(); } catch (eSTW) {} } } } catch (eMRW) {}
  }
 } catch (eWW) {}
 };

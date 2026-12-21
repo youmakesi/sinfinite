@@ -2094,7 +2094,7 @@ function clipMinLenSec(d, w) {
 try {
 var px = 0.25;
 try { if (d > 0 && w > 0) px = 28 / w * d; } catch (eP) { px = 0.25; }
-var m = Math.max(0.25, px);
+var m = Math.max(0.25, Math.min(px, 1)); /* cap at 1s: long tracks used to force a ~15s minimum window */
 if (d > 0 && m > d) m = Math.max(0.1, d);
 return m;
 } catch (e) { return 0.25; }
@@ -2321,9 +2321,27 @@ if (lc && !lc._wired) { lc._wired = true; lc.addEventListener("change", function
 var wrap = document.getElementById("clipWaveWrap");
 if (wrap && !wrap._wired) {
 wrap._wired = true;
+try { wrap.style.touchAction = "none"; } catch (eTa) {}
+var pinchMap = {}, pinchStart = null;
 wrap.addEventListener("pointerdown", function (e) {
 try {
 if (!clipTrim.open || clipBufLoading) return;
+try {
+if (e && e.pointerId !== undefined) {
+pinchMap[e.pointerId] = { x: e.clientX || 0, y: e.clientY || 0 };
+var pkIds = Object.keys(pinchMap);
+if (pkIds.length >= 2 && !pinchStart) {
+var pa = pinchMap[pkIds[0]], pb = pinchMap[pkIds[1]];
+var pd0 = Math.hypot((pa.x||0)-(pb.x||0), (pa.y||0)-(pb.y||0));
+if (pd0 > 8) {
+pinchStart = { d0: pd0, len0: Math.max(0.05, clipTrim.selE - clipTrim.selS), c0: (clipTrim.selS + clipTrim.selE) / 2 };
+try { clipTrim.drag = null; } catch (ePd) {}
+if (e.cancelable) e.preventDefault();
+return;
+}
+}
+}
+} catch (ePk) {}
 var q = clipWaveT(e);
 if (!q) return;
 var s = clipTrim.selS, en = clipTrim.selE, d = q.d;
@@ -2386,6 +2404,36 @@ if (e.cancelable) e.preventDefault();
 });
 wrap.addEventListener("pointermove", function (e) {
 try {
+try {
+if (pinchStart && e && e.pointerId !== undefined && pinchMap[e.pointerId]) {
+pinchMap[e.pointerId] = { x: e.clientX || 0, y: e.clientY || 0 };
+var pmIds = Object.keys(pinchMap);
+if (pmIds.length >= 2) {
+var qa = pinchMap[pmIds[0]], qb = pinchMap[pmIds[1]];
+var pd1 = Math.hypot((qa.x||0)-(qb.x||0), (qa.y||0)-(qb.y||0));
+var ddur = clipTrim.dur;
+try { var pel2 = previewElForTrim(); if (pel2 && pel2.duration && isFinite(pel2.duration) && pel2.duration > 0) ddur = pel2.duration; } catch (eD2) {}
+if (ddur > 0 && pinchStart.d0 > 8) {
+var rrect = null;
+try { rrect = wrap.getBoundingClientRect(); } catch (eR2) {}
+var pMin = 0.25;
+try { pMin = clipMinLenSec(ddur, rrect ? rrect.width : 0); } catch (eM2) { pMin = 0.25; }
+var nLen = pinchStart.len0 * (pd1 / pinchStart.d0);
+if (nLen < pMin) nLen = pMin;
+if (nLen > ddur) nLen = ddur;
+var ns3 = pinchStart.c0 - nLen / 2;
+if (ns3 < 0) ns3 = 0;
+if (ns3 + nLen > ddur) ns3 = Math.max(0, ddur - nLen);
+clipTrim.selS = ns3;
+clipTrim.selE = Math.min(ddur, ns3 + nLen);
+try { positionClipWin(); } catch (eP3) {}
+try { drawClipWave(); } catch (eW3) {}
+}
+}
+if (e.cancelable) e.preventDefault();
+return;
+}
+} catch (ePk2) {}
 if (!clipTrim.open || !clipTrim.drag) return;
 var drg = clipTrim.drag, d = clipTrim.dur;
 try { var elx = previewElForTrim(); if (elx && elx.duration && isFinite(elx.duration) && elx.duration > 0) d = elx.duration; } catch (eD) {}
@@ -2422,8 +2470,14 @@ try { drawClipWave(); } catch (eW) {}
 if (e.cancelable) e.preventDefault();
 } catch (er) {}
 });
-var endD = function () {
+var endD = function (e) {
 try {
+var wasPinch = false;
+try {
+if (e && e.pointerId !== undefined && pinchMap[e.pointerId]) delete pinchMap[e.pointerId];
+if (pinchStart && Object.keys(pinchMap).length < 2) { pinchStart = null; wasPinch = true; }
+} catch (ePe) {}
+if (wasPinch) { try { clipTrimSaveLive(); } catch (eSv) {} try { positionClipWin(); } catch (ePp) {} try { drawClipWave(); } catch (eWp) {} return; }
 if (!clipTrim.open || !clipTrim.drag) return;
 clipTrim.drag = null;
 try { var rel = previewElForTrim(); if (rel && typeof seekPreviewTo === "function") seekPreviewTo(rel, clipTrim.selS); } catch (eRS) {}

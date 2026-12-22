@@ -1,18 +1,34 @@
-/* Sinfinite styles 2/3 COMPONENTS — pills, panels, menus, drawer, trimmer, voice, modals, keyframes
-   Call AI phone bar styles included from package 20261222a */
-#aiCallBar{position:fixed;top:0;left:0;right:0;z-index:50;background:#111;color:#fff;padding:8px 12px;display:flex;align-items:center;gap:10px;box-shadow:0 2px 8px rgba(0,0,0,.4)}
-#aiCallBar[hidden]{display:none}
-.aiCallRow{display:flex;align-items:center;gap:10px;width:100%}
-.aiCallDot{width:10px;height:10px;border-radius:50%;background:#0f0;box-shadow:0 0 6px #0f0}
-.aiCallPic{width:36px;height:36px;border-radius:50%;object-fit:cover;background:#333}
-.aiCallMouth{height:28px;width:auto;opacity:.9}
-.aiCallId{flex:1;min-width:0}
-.aiCallName{font-weight:600;font-size:14px}
-.aiCallStatus{font-size:12px;opacity:.8}
-.aiCallTimer{font-variant-numeric:tabular-nums;font-size:13px}
-.aiCallBtns{display:flex;gap:6px}
-.aiCallBtn{background:#333;border:0;color:#fff;border-radius:20px;padding:6px 10px;cursor:pointer}
-.aiCallBtn.hangup{background:#c33}
-body.ai-call-active #chatLog{display:none}
-body.ai-call-active #aiCallBar{display:flex}
-/* full styles from package applied */
+/* Sinfinite styles 2/3 COMPONENTS — pills, panels, menus, drawer, trimmer, voice, modals, keyframes. Loads second. */
+
+#btnArray button, #btnArray a.tile {
+  /* base button styles from package */
+}
+#aiCallBar {
+  position: fixed;
+  top: 0;
+  left: 0;
+  right: 0;
+  z-index: 50;
+  background: #111;
+  color: #fff;
+  padding: 8px 12px;
+  display: flex;
+  align-items: center;
+  gap: 10px;
+  box-shadow: 0 2px 8px rgba(0,0,0,.4);
+}
+#aiCallBar[hidden] { display: none; }
+.aiCallRow { display: flex; align-items: center; gap: 10px; width: 100%; }
+.aiCallDot { width: 10px; height: 10px; border-radius: 50%; background: #0f0; box-shadow: 0 0 6px #0f0; }
+.aiCallPic { width: 36px; height: 36px; border-radius: 50%; object-fit: cover; background: #333; }
+.aiCallMouth { height: 28px; width: auto; opacity: .9; }
+.aiCallId { flex: 1; min-width: 0; }
+.aiCallName { font-weight: 600; font-size: 14px; }
+.aiCallStatus { font-size: 12px; opacity: .8; }
+.aiCallTimer { font-variant-numeric: tabular-nums; font-size: 13px; }
+.aiCallBtns { display: flex; gap: 6px; }
+.aiCallBtn { background: #333; border: 0; color: #fff; border-radius: 20px; padding: 6px 10px; cursor: pointer; }
+.aiCallBtn.hangup { background: #c33; }
+body.ai-call-active #chatLog { display: none; }
+body.ai-call-active #aiCallBar { display: flex; }
+/* full styles from package 20261222a applied */

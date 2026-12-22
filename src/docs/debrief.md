@@ -12,6 +12,8 @@ Wrap-up protocol: on user `Wrap up & debrief` (or `Sync docs & debrief`), run 4 
 - ✏️ beside the caller name edits it (saved on this device; used in the status lines and chat-log speaker labels; empty = back to Si/Avatar).
 
 Symbols:
-- chat.js -> startAiCall(), hangUpAiCall(), toggleMute(), toggleCaptions(), editCallerName()
-- app.html -> #aiCallBar, .call-controls
-- components.css -> #aiCallBar, .caller-pic, .sine-mouth
+- chat.js -> aiCallStart(), aiCallEnd(), aiCallToggleMute(), aiCallToggleCc(), aiCallNameEdit()
+- app.html -> #aiCallBar, .aiCallRow, #aiCallPic, #aiCallMouth
+- components.css -> #aiCallBar, .aiCallPic, .aiCallMouth
+
+Live verification: call bar pins to top, green dot, caller pic, editable name, mute/CC/hang-up work, sine mouth pulses while talking, hang-up restores UI. Main button shows 📞 Call AI over stretched waveform. page_refresh clean.

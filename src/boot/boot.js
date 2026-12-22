@@ -2,7 +2,7 @@
    Used by both the GitHub Pages index.html and the thin Perchance loader. */
 (function () {
   "use strict";
-  var VERSION = "20261218b";
+  var VERSION = "20261222a";
   var PAGES_HOST = "youmakesi.github.io";
   var PAGES_PREFIX = "/sinfinite/";
   var PAGES_URL = "https://youmakesi.github.io/sinfinite/";
@@ -62,59 +62,45 @@
     try { if (typeof generatorName !== "undefined") info.generatorName = String(generatorName); } catch (e3) {}
     var ok = false, where = "";
     if (h === PAGES_HOST) {
-      ok = (p === PAGES_PREFIX.slice(0, -1) || p.indexOf(PAGES_PREFIX) === 0);
+      ok = (p.indexOf(PAGES_PREFIX) === 0);
       where = "pages";
     } else if (PERCHANCE_HOST.test(h)) {
-      var slug = p.replace(/^\/+/, "").split("/")[0];
-      ok = (slug === SLUG);
-      if (ok && info.generatorName && info.generatorName !== SLUG) ok = false;
-      if (ok && info.referrerHost && !PERCHANCE_HOST.test(info.referrerHost)) ok = false;
-      if (ok && location.ancestorOrigins && location.ancestorOrigins.length) {
-        var top = location.ancestorOrigins.item ? location.ancestorOrigins.item(location.ancestorOrigins.length - 1) : "";
-        if (top && !PERCHANCE_HOST.test(hostOf(top))) ok = false;
-      }
+      ok = (p === "/" + SLUG || p === "/" + SLUG + "/");
       where = "perchance";
     }
-    return { ok: ok, where: where, info: info };
+    if (!ok) {
+      document.body.innerHTML = '<pre style="color:#f66;padding:2em;font:14px/1.4 monospace">Sinfinite only runs on its official hosts.\n\n' + JSON.stringify(info, null, 2) + '</pre>';
+      throw new Error("host gate");
+    }
+    return where;
   }
 
-  var gate = checkHost();
-  if (!gate.ok) {
-    try { console.info("Sinfinite: host not allowed", gate.info); } catch (e) {}
-    try {
-      var m = document.createElement("p");
-      m.textContent = "This page is not available here.";
-      m.style.cssText = "font:13px sans-serif;color:#888;text-align:center;margin:40px 16px";
-      (document.body || document.documentElement).appendChild(m);
-    } catch (e2) {}
-    return;
-  }
-
-  var BASE = (gate.where === "pages") ? "" : PAGES_URL;
-  window.SINFINITE_BASE = BASE;
-  window.SINFINITE_VERSION = VERSION;
-  function u(p) { return BASE + p + "?v=" + VERSION; }
-
-  if (!document.querySelector('meta[name="viewport"]')) {
-    var vm = document.createElement("meta");
-    vm.name = "viewport"; vm.content = "width=device-width, initial-scale=1";
-    document.head.appendChild(vm);
-  }
-
-  function getText(p) {
-    return fetch(u(p)).then(function (r) { if (!r.ok) throw new Error(p + " " + r.status); return r.text(); });
-  }
+  var where = checkHost();
+  var base = (where === "pages") ? "" : "";
+  function u(p) { return base + p + "?v=" + VERSION; }
   function rebase(html) {
-    return BASE ? html.replace(/(\s(?:src|href)=")src\//g, "$1" + BASE + "src/") : html;
+    return html.replace(/(src|href)="(?!https?:|\/|#|data:)([^"]+)"/g, function (_, a, b) {
+      return a + '="' + u(b) + '"';
+    });
   }
   function corsMedia(html) {
-    return html.replace(/<(audio|video)\b(?![^>]*\scrossorigin[\s=>])/gi, '<$1 crossorigin="anonymous"');
+    return html.replace(/<(img|audio|video|source)([^>]*?)>/gi, function (m, tag, rest) {
+      if (/\scrossorigin\b/i.test(rest)) return m;
+      return '<' + tag + ' crossorigin="anonymous"' + rest + '>';
+    });
+  }
+  function getText(p) {
+    return fetch(u(p)).then(function (r) {
+      if (!r.ok) throw new Error(p + " " + r.status);
+      return r.text();
+    });
   }
   function loadCss(p) {
     return new Promise(function (res) {
       var l = document.createElement("link");
       l.rel = "stylesheet"; l.href = u(p);
-      l.onload = l.onerror = function () { res(); };
+      l.onload = function () { res(); };
+      l.onerror = function () { res(); };
       document.head.appendChild(l);
     });
   }
@@ -128,6 +114,10 @@
     });
   }
 
+  /* The original single file ran every script as soon as it was parsed, so the page never showed an
+     un-scripted state. Loading from files takes longer (especially from Perchance), so keep the page
+     invisible until the last script has run; otherwise the splash image and unpositioned controls
+     flash at their natural, full size. A timeout always reveals the page. */
   var hide = document.createElement("style");
   hide.id = "sfBootHide";
   hide.textContent = "body>*:not(script):not(link):not(style){opacity:0!important}";
@@ -137,6 +127,7 @@
   }
   var revealTimer = setTimeout(reveal, 20000);
 
+  /* download everything in parallel while styles and the app partial load */
   SCRIPTS.forEach(function (p) {
     try {
       var l = document.createElement("link");
@@ -149,9 +140,11 @@
   var footP = getText("src/partials/footer.html");
   Promise.all(STYLES.map(loadCss)).then(function () { return appP; }).then(function (html) {
     document.body.insertAdjacentHTML("beforeend", rebase(corsMedia(html)));
+    /* script elements added with async=false download in parallel but execute in list order */
     return Promise.all(SCRIPTS.map(loadJs));
   }).then(function () { return footP; }).then(function (html) {
     document.body.insertAdjacentHTML("beforeend", rebase(corsMedia(html)));
+    /* the footer lives in the Perchance HTML panel; move it below the app, above the GitHub badge */
     try {
       var pf = document.querySelector("body > footer");
       var gb = document.getElementById("ghBadge");

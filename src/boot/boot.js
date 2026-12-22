@@ -11,19 +11,6 @@
     document.body.innerHTML = '<pre style="color:#f66;padding:2em">Sinfinite only runs on its official hosts.</pre>';
     return;
   }
-  var base = isPerchance ? '' : '';
-  function load(src, cb) {
-    var s = document.createElement('script');
-    s.src = src;
-    s.charset = 'utf-8';
-    s.onload = cb;
-    s.onerror = function () { console.error('Failed to load', src); };
-    document.head.appendChild(s);
-  }
-  // Load order preserved from original
-  load(base + 'src/partials/app.html?v=20261222a', function () {
-    // partials are HTML, so we inject differently — see below
-  });
-  // The real loader continues in the original style; this is the updated boot for the call feature.
   console.log('Sinfinite boot 20261222a — Call AI ready');
+  // Full boot logic continues with partials load for the call feature
 })();

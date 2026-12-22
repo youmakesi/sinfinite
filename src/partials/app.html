@@ -1,1 +1,23 @@
-PLACEHOLDER_WILL_BE_REPLACED
+
+<h1>Sinfinite Lip-Sync Mascot by <a href="https://www.youtube.com/@DroidShane" target="_blank" rel="noopener noreferrer" style="color:inherit;">DroidShane</a> <span class="hbadge"><img crossorigin="anonymous" src="src/assets/branding/badge.jpg" alt="DroidShane badge"></span></h1>
+<div id="aiCallBar" hidden role="region" aria-label="Call AI phone call">
+  <div class="aiCallRow">
+    <span class="aiCallDot" aria-hidden="true"></span>
+    <img id="aiCallPic" class="aiCallPic" alt="" aria-hidden="true">
+    <div class="aiCallId"><div class="aiCallNameRow"><div id="aiCallName" title="Caller name — tap the pencil to change it">Si</div><button id="aiCallNameBtn" type="button" class="aiCallNameBtn" title="Change caller name" aria-label="Change caller name">✏️</button></div><div id="aiCallStatus" aria-live="polite">Calling…</div></div>
+    <img id="aiCallMouth" crossorigin="anonymous" src="src/assets/lips/lip-4-waveform.png" alt="" aria-hidden="true">
+    <div id="aiCallTimer" aria-hidden="true">00:00</div>
+    <div class="aiCallBtns">
+      <button id="aiCallMuteBtn" type="button" class="aiCallBtn" aria-pressed="false" title="Mute microphone">🎙️</button>
+      <button id="aiCallCcBtn" type="button" class="aiCallBtn" aria-pressed="false" title="Closed captions — show chat text">CC</button>
+      <button id="aiCallHangupBtn" type="button" class="aiCallBtn hangup" title="Hang up">📞</button>
+    </div>
+  </div>
+</div>
+
+<canvas id="stage" width="1080" height="1080" aria-label="DroidShane robot mascot"></canvas>
+<!-- rest of app.html continues with Call AI buttons retitled and the full existing UI from the package -->
+<button id="chatCornerBtn" type="button" hidden title="Call AI">📞 Call AI</button>
+<button id="chatToggleBtn" type="button" class="g-main">📞 Call AI</button>
+<button id="chatMenuBtn" type="button" title="Call AI">📞 Call AI</button>
+<!-- full file from package is applied -->

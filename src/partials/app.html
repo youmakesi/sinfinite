@@ -1,1 +1,94 @@
-PLACEHOLDER
+
+<h1>Sinfinite Lip-Sync Mascot by <a href="https://www.youtube.com/@DroidShane" target="_blank" rel="noopener noreferrer" style="color:inherit;">DroidShane</a> <span class="hbadge"><img crossorigin="anonymous" src="src/assets/branding/badge.jpg" alt="DroidShane badge"></span></h1>
+<div id="aiCallBar" hidden role="region" aria-label="Call AI phone call">
+  <div class="aiCallRow">
+    <span class="aiCallDot" aria-hidden="true"></span>
+    <img id="aiCallPic" class="aiCallPic" alt="" aria-hidden="true">
+    <div class="aiCallId"><div class="aiCallNameRow"><div id="aiCallName" title="Caller name — tap the pencil to change it">Si</div><button id="aiCallNameBtn" type="button" class="aiCallNameBtn" title="Change caller name" aria-label="Change caller name">✏️</button></div><div id="aiCallStatus" aria-live="polite">Calling…</div></div>
+    <img id="aiCallMouth" crossorigin="anonymous" src="src/assets/lips/lip-4-waveform.png" alt="" aria-hidden="true">
+    <div id="aiCallTimer" aria-hidden="true">00:00</div>
+    <div class="aiCallBtns">
+      <button id="aiCallMuteBtn" type="button" class="aiCallBtn" aria-pressed="false" title="Mute microphone">🎙️</button>
+      <button id="aiCallCcBtn" type="button" class="aiCallBtn" aria-pressed="false" title="Closed captions — show chat text">CC</button>
+      <button id="aiCallHangupBtn" type="button" class="aiCallBtn hangup" title="Hang up">📞</button>
+    </div>
+  </div>
+</div>
+<canvas id="stage" width="1080" height="1080" aria-label="DroidShane robot mascot"></canvas>
+<div id="splashSilo" style="position:fixed;z-index:40;pointer-events:none;opacity:1;"><img crossorigin="anonymous" src="https://user.uploads.dev/file/91d8fde24b8d8250ede1fc8e2e8bc6ad.jpg" alt="Sinfinite robot silhouette"></div>
+<button id="poseSkipBtn" type="button" hidden title="Next pose now (skips the 15s wait)">⏭</button>
+<button id="poseBackBtn" type="button" hidden title="Previous pose">⏮</button>
+<button id="pauseBtn" type="button" hidden title="Pause: sway + auto-stepping (music keeps playing)">⏯</button>
+<button id="chatCornerBtn" type="button" hidden title="Call AI">📞 Call AI</button>
+<button id="photoUploadBtn" type="button" hidden title="Upload your pic/s"><svg viewBox="0 0 92 116" width="46" height="58" aria-hidden="true"><defs><linearGradient id="pubBg" x1="0" y1="0" x2="0" y2="1"><stop offset="0" stop-color="#a892e8"/><stop offset="1" stop-color="#8f7bd8"/></linearGradient></defs><rect x="2" y="2" width="88" height="112" rx="14" fill="url(#pubBg)"/><path d="M22 30 L31 15 L40 30 L34 30 L34 52 L28 52 L28 30 Z" fill="#e85d5d"/><path d="M52 30 L61 15 L70 30 L64 30 L64 52 L58 52 L58 30 Z" fill="#e85d5d"/><rect x="18" y="62" width="56" height="44" rx="4" fill="#d99755"/><rect x="23" y="67" width="22" height="15" fill="#bfe0f2"/><rect x="49" y="67" width="22" height="15" fill="#bfe0f2"/><rect x="23" y="86" width="22" height="15" fill="#bfe0f2"/><rect x="49" y="86" width="22" height="15" fill="#bfe0f2"/><polygon points="28,101 44,67 52,67 36,101" fill="#ffffff" opacity="0.45"/><polygon points="56,101 70,67 71,67 63,101" fill="#ffffff" opacity="0.3"/></svg></button>
+<button id="speedCycleBtn" type="button" hidden title="Motion speed: 1M + S8 flow (default) — tap to cycle 0M → 1M → … → 9M">1M</button>
+<button id="speedBackBtn" type="button" hidden title="Motion speed down one step">−M</button>
+<button id="swayBtn" type="button" hidden title="Sway shape: S0 still, S1 across, S2 bob, S3 flow, S4 diagonal, S5 wide, S6 heartbeat, S7 wander, S8 figure-8, S9 orbit">S8</button>
+<button id="guidesToggleBtn" type="button" hidden title="Show the blob + orb indicators">📍</button>
+<button id="photoNagBtn" type="button" hidden title="Upload your pic/s — put yourself in the scene">🖼️</button>
+<button id="autoMakeBtn" type="button" title="Auto Make: dreams a face, puts it on with Avatar orbs, downloads its voice, speaks, then opens play">✨ Auto Make</button>
+<button id="retroThemeBtn" type="button" hidden title="Retro Theme: plain white background with solid black buttons">◐ Retro</button>
+<div id="autoProg" hidden><span id="autoProgText"></span></div>
+<div id="autoShield" hidden></div>
+<button id="autoStopBtn" type="button" hidden title="Stop the Auto Make demo and reload the page fresh">⏹ Stop</button>
+<button id="trackToggleBtn" type="button" hidden title="Play the track">▶</button>
+<div id="trackPop" hidden><div id="trackPopStores" role="navigation" aria-label="DroidShane on music stores"><a class="storeBtn storeSpotify" data-store="spotify" href="https://open.spotify.com/album/0X1xvgvO9hxesqiUWPwrdE" target="_blank" rel="noopener noreferrer" title="Sinfinite by DroidShane on Spotify">Spotify</a><a class="storeBtn storeYtm" data-store="youtubeMusic" href="https://music.youtube.com/channel/UCTWX0uYqVnrQdDyZGr6idpQ" target="_blank" rel="noopener noreferrer" title="DroidShane on YouTube Music (Sinfinite album coming soon)">YouTube Music</a><a class="storeBtn storeItunes" data-store="itunes" href="https://music.apple.com/us/artist/droidshane/6836955732" target="_blank" rel="noopener noreferrer" title="DroidShane on iTunes / Apple Music (Sinfinite album coming soon)">iTunes</a><a class="storeBtn storeAmazon" data-store="amazonMusic" href="https://music.amazon.com/artists/B0HS981FMQ" target="_blank" rel="noopener noreferrer" title="DroidShane on Amazon Music (Sinfinite album coming soon)">Amazon Music</a></div><div id="trackPopHead"><div id="trackPopRow1"><span id="trackPlayWrap"><button id="trackPopPlay" type="button" title="Preview or pause the current track (loads Fill In The Blank when nothing is loaded)">▶ Preview</button><span id="playlistSpeedPip" class="speed-corner-pip" role="button" tabindex="0" title="Cycle playback speed: 1.0x, 1.5x, 2.0x (starts playback if paused)" aria-label="Playback speed 1.0x — activate 1.5x">×>></span></span><button id="trackPopUp" type="button" title="Add audio files from your device — several at once, or drag and drop them anywhere on this card">+ Add Audio</button><label id="trackPopAutoLab" title="Auto-advance to the next track when one ends"><input type="checkbox" id="trackPopAuto" checked> Auto</label><button id="trackPopX" type="button" aria-label="dismiss">✕</button></div><div id="trackPopDeck" role="group" aria-label="Transport"><button id="trackBack" type="button" title="Back: restart this track, or jump to the previous track in screen order">⏮ Back</button><button id="trackNext" type="button" title="Next: play the next track in screen order (queue first)">⏭ Next</button><label id="shuffleToggleLab" title="Shuffle: randomize the track row order — Next, Back and Auto follow the screen order"><input type="checkbox" id="shuffleToggle"> Shuffle</label><button id="trackMute" type="button" title="Mute or unmute the track (lip-sync keeps moving)" aria-label="Mute" aria-pressed="false">🔊</button></div></div><div id="trackPopList" role="listbox" title="Bundled tracks plus your saved device tracks" aria-label="Playlist: bundled tracks plus your saved device tracks"></div><div id="trackPopFoot"><button id="trackPopDl" type="button" title="Record the song into a video file — it plays while recording, then downloads by itself">📥 Save Vid</button><button id="trackPopAi" type="button" title="Open the AI voice maker card">🎤 AI Voice</button><label id="builtInToggleLab" title="Show or hide the built-in developer tracks for this session"><input type="checkbox" id="builtInToggle" checked> Built-in</label><button id="trackPopSave" type="button" title="Save my playlist — download a .json list of track order, titles and trim points (audio files stay on your device)">🗄️</button></div></div>
+<button id="lipArrowBtn" type="button" hidden title="Tap to open Lip Sync Fine-Tune"><span class="lipArr" aria-hidden="true">⬇⬇</span><span class="lipTxt">Tap the lips</span></button>
+<button id="scaleLeftBtn" type="button" class="scaleTab" title="Drag to shrink the canvas, tap to step smaller">↔</button>
+<button id="scaleRightBtn" type="button" class="scaleTab" title="Drag to shrink the canvas, tap to step smaller">↔</button>
+<button id="scaleBottomBtn" type="button" class="scaleTab" title="Pull down to zoom into the character, push up to shrink, tap to step">↕</button>
+<div id="btnArray">
+  <div id="hintBar" class="g-hint" hidden><span id="hintText"></span><button id="hintXBtn" type="button" title="Dismiss for this session" aria-label="Dismiss hint">✕</button></div>
+  <div id="menuDrop">
+    <div id="menuDropHead"><span id="menuCardName" aria-live="polite">MENU</span><button id="menuDropToggle" type="button" aria-expanded="false" title="Open the action menu">☰ Menu ▾</button><button id="menuBackBtn" type="button" title="Back to the last card — parks this frame first, so stop-motion progress is kept" aria-label="Back to the last card"><svg viewBox="0 0 24 24" width="28" height="28" aria-hidden="true"><rect x="2" y="2" width="20" height="20" rx="5" fill="#4a90d9"/><path d="M14.5 7 9 12l5.5 5" fill="none" stroke="#fff" stroke-width="2.4" stroke-linecap="round" stroke-linejoin="round"/></svg></button></div>
+    <div id="menuDropBody" hidden>
+      <button id="avatarBtn" type="button" class="g-mode" title="Avatar suite — open the calibrator with motion orbs on your photo">👤 Switch to Avatar</button>
+      <button id="mascotBtn" type="button" class="g-mode active" title="Mascot suite — open the calibrator with the robot visor glow">🤖 Switch to Mascot</button>
+      <button id="chatMenuBtn" type="button" title="Call AI">📞 Call AI</button>
+      <button id="singMenuBtn" type="button" title="Open the Playlist Builder — play choice, uploads, trim">📻 Playlist Builder</button>
+      <button id="aiPicMenuBtn" type="button" title="Open the picture maker card">🖼️ Make AI image</button>
+      <button id="uploadMenuBtn" type="button" title="Upload your pic/s">📷 Upload your pic</button>
+      <button id="downloadBtn" type="button" title="Record the song into a video — it plays while recording, then downloads by itself">📥 Save Vid</button>
+      <button id="aiVoiceToggleBtn" type="button" title="Make an AI voice, then download it or use it as the track">🎤 Make AI Voice</button>
+      <button id="finishBtn" type="button" data-panels="cal" title="Archive everything (points, tweaks, Creator progress) to history and go back to Main without reloading">🗄️ Archive Project</button>
+    </div>
+  </div>
+  <button id="avatarMainBtn" type="button" class="g-mode">👤 Avatar</button>
+  <button id="mascotMainBtn" type="button" class="g-mode active">🤖 Mascot</button>
+  <button id="chatToggleBtn" type="button" class="g-main">📞 Call AI</button>
+  <button id="singBtn" type="button" class="g-transport">📻 Playlist Builder</button>
+  <button id="aiPicToggleBtn" type="button" class="g-main">🖼️ FLUX™ AI Gen</button>
+  <button id="uploadCustomBtn" type="button" class="g-main">🖼️ Upload Pic/s</button>
+  <button id="downloadMainBtn" type="button" class="g-transport" title="Record the song into a video — it plays while recording, then downloads by itself">📥 Save Video</button>
+  <button id="aiVoiceMainBtn" type="button" class="g-main" title="Make an AI voice, then download it or use it as the track">🎤 Make AI Voice</button>
+  <button id="addMusicBtn" type="button" class="g-transport" hidden>🎵 Use Audio</button>
+  <button id="resetBtn" type="button" class="g-transport" hidden>🤖 Back to Main</button>
+  <a class="tile asset g-links" href="https://poe.com/Sinfinite" target="_blank" rel="noopener noreferrer" title="Fable 5.2 SINFINITE Bot"><img src="https://user.uploads.dev/file/88095bc4275a270b4b718cf58cebe2e8.gif" alt="Fable 5.2 SINFINITE Bot"><span>🤖 Fable 5.2<br>Sinfinite Bot</span></a>
+  <a class="tile asset g-links" href="https://open.spotify.com/album/0X1xvgvO9hxesqiUWPwrdE" target="_blank" rel="noopener noreferrer" title="Sinfinite Album on Spotify"><img crossorigin="anonymous" src="src/assets/branding/sinfinite-album.jpg" alt="Sinfinite Album on Spotify"><span>🎧 Sinfinite Album<br>on Spotify</span></a>
+  <button id="howtoBtn" type="button" class="g-howto" title="Open the quick step guide">📖 Tutorial — Quick Step Guide <span class="dots" aria-hidden="true">⋯</span></button>
+</div>
+<div id="chatPanel" hidden>
+  <h2 id="chatTitle" hidden>Chat with Si</h2>
+  <div class="card">
+    <div class="chatRow" id="chatAudioRow" role="group" aria-label="Track">
+      <button id="chatPlayBtn" type="button" title="Play or pause the current track">▶ Play current</button>
+      <button id="chatAudioBtn" type="button" title="Pick an audio file from your device — chat stays open">🎵 Upload Audio</button>
+      <button id="chatVoiceBtn" type="button" title="Make an AI voice, then load it as the track in one tap">🎙️ Make AI voice</button>
+    </div>
+    <p class="note" id="chatDesc">Si (by artist DroidShane) talks back out loud — say hi, then ask anything, or paste another bot's words and it'll answer live. If you like a reply, download its video.</p>
+    <div class="chatRow"><button id="chatSfwBtn" type="button" data-sfw-btn="chatSfwTip" title="Safe-for-work info — same disclosure as Anime Gold Si">🛡️ SFW?</button></div>
+    <p class="note" id="chatSfwTip" data-sfw-tip hidden>SFW Disclaimer: Even though this generator is designed to be Safe For Work, there may be instances when AI misinterprets prompts and unintentionally provides content that may be inappropriate. Use at your own discretion.</p>
+    <div class="chatRow logRow">
+      <div id="chatLog" aria-live="polite"></div>
+      <button id="siChatBtn" type="button" class="filmstrip mini two" title="Pop out Anime - Gold Si in a new window">Anime -<br>Gold Si</button>
+    </div>
+    <p class="note" id="chatStatus">Waking the voice box… (first load fetches ~20MB, then it's offline)</p>
+    <div class="chatRow msgRow">
+      <textarea id="chatInput" rows="2" maxlength="500" placeholder="Chat message..." autocomplete="off" autocapitalize="sentences" enterkeyhint="send"></textarea>
+      <button id="chatSendBtn">Send</button>
+      <label class="parrotRadio" title="Parrot test: the voice repeats your exact words back, no AI reply — tap again for normal chat"><input type="checkbox" id="chatParrotBtn" aria-label="Parrot test on or off"><span aria-hidden="true">🦜</span></label>
+    </div>
+  </div>
+</div>
+<audio id="trackEl" preload="auto" style="display:none"></audio>
+<audio id="chatEl" preload="auto" style="display:none"></audio>
